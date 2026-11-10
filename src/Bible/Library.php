@@ -17,6 +17,22 @@ defined( 'ABSPATH' ) || exit;
 
 /** The annual providers never replace their official text with this library. */
 final class Library {
+	/**
+	 * One decoded edition per request, never a persistent or cross-site object cache.
+	 *
+	 * @var array
+	 */
+	private static array $read_cache = array();
+
+	/**
+	 * Discard the sole decoded edition after a mutation or site-context change.
+	 *
+	 * @return void
+	 */
+	public static function clear_cache(): void {
+		self::$read_cache = array();
+	}
+
 	/** Input and decompressed payload limit. */
 	public const MAX_BYTES = 10000000;
 	/**
@@ -30,6 +46,7 @@ final class Library {
 	 */
 	public function install( string $id, bool $replace = false, string $upload = '' ): void {
 		$edition = TranslationManager::edition( $id );
+		self::clear_cache();
 		if ( '' !== $upload && ( ! is_file( $upload ) || filesize( $upload ) > self::MAX_BYTES ) ) {
 			throw new \RuntimeException( esc_html__( 'The Bible download is too large or unreadable.', 'daily-scripture' ) );
 		}
@@ -82,9 +99,9 @@ final class Library {
 				if ( ! preg_match( '/^([A-Z0-9]{3}) ([1-9]\d{0,2}):([1-9]\d{0,2}) (.*)$/uD', $line, $match ) ) {
 					throw new \RuntimeException( esc_html__( 'Invalid verse line in the Bible package.', 'daily-scripture' ) );
 				}
-				if ( 'schlachter-1951' === $id && 'MAT' === $match[1] && '21' === $match[2] && '44' === $match[3] && '' === $match[4] ) {
-					// The fingerprinted eBible source has an empty versification marker here.
-					$books['MAT'][21][44] = '';
+				if ( '' === $match[4] && ( ( 'schlachter-1951' === $id && 'MAT' === $match[1] && '21' === $match[2] && '44' === $match[3] ) || in_array( array( $match[1], (int) $match[2], (int) $match[3] ), $edition['empty_verses'] ?? array(), true ) ) ) {
+					// Only explicitly reviewed coordinates in a fingerprinted source may contain an empty marker.
+					$books[ $match[1] ][ (int) $match[2] ][ (int) $match[3] ] = '';
 				} else {
 					$this->add( $books, $match[1], (int) $match[2], (int) $match[3], $match[4] );
 				}
@@ -188,14 +205,10 @@ final class Library {
 		if ( ! class_exists( '\ZipArchive' ) ) {
 			throw new \RuntimeException( esc_html__( 'ZIP support is missing. Please upload the original TXT/XML file.', 'daily-scripture' ) );
 		}
-		$file   = LocalFiles::directory( 'downloads' ) . '/.bible-' . wp_generate_uuid4() . '.bin';
+		$file   = LocalFiles::temporary( 'bible', $body );
 		$zip    = new \ZipArchive();
 		$opened = false;
 		try {
-			if ( strlen( $body ) !== file_put_contents( $file, $body, LOCK_EX ) ) {
-				throw new \RuntimeException( esc_html__( 'Temporary storage failed.', 'daily-scripture' ) );
-			}
-			chmod( $file, 0600 );
 			$opened = true === $zip->open( $file );
 			if ( ! $opened || $zip->numFiles > 12 ) {
 				throw new \RuntimeException( esc_html__( 'Invalid Bible archive.', 'daily-scripture' ) );
@@ -233,19 +246,36 @@ final class Library {
 	 * @throws \RuntimeException On corrupt storage.
 	 */
 	public function read( string $id ): ?array {
-		$edition = TranslationManager::edition( $id );
-		$file    = LocalFiles::directory( 'bibles' ) . '/' . $id . '.json.php';
+		$edition   = TranslationManager::edition( $id );
+		$directory = LocalFiles::directory( 'bibles', false );
+		if ( '' === $directory ) {
+			self::clear_cache();
+			return null;
+		}
+		$file = $directory . '/' . $id . '.json.php';
+		clearstatcache( true, $file );
 		if ( is_link( $file ) ) {
 			throw new \RuntimeException( esc_html__( 'Unsafe Bible file.', 'daily-scripture' ) ); }
 		if ( ! file_exists( $file ) ) {
 			return null; }
 		if ( ! is_file( $file ) || filesize( $file ) > 16000000 ) {
 			throw new \RuntimeException( esc_html__( 'Invalid Bible storage.', 'daily-scripture' ) ); }
+		$stat = stat( $file );
+		$key  = get_current_blog_id() . ':' . $file . ':' . wp_json_encode( array_intersect_key( is_array( $stat ) ? $stat : array(), array_flip( array( 'dev', 'ino', 'size', 'mtime', 'ctime', 'mode' ) ) ) );
+		if ( ( self::$read_cache['key'] ?? '' ) === $key ) {
+			return self::$read_cache['record'];
+		}
+		// Evict before decoding, so different editions never accumulate in memory.
+		self::clear_cache();
 		$data   = file_get_contents( $file );
 		$record = is_string( $data ) && str_starts_with( $data, LocalFiles::GUARD ) ? json_decode( substr( $data, strlen( LocalFiles::GUARD ) ), true ) : null;
 		if ( ! is_array( $record ) || 1 !== ( $record['schema'] ?? null ) || ( $record['id'] ?? '' ) !== $id || ( $record['sha256'] ?? '' ) !== $edition['sha256'] || ! is_array( $record['books'] ?? null ) || 66 !== count( $record['books'] ) ) {
 			throw new \RuntimeException( esc_html__( 'Bible data is damaged or outdated. Please reinstall the edition.', 'daily-scripture' ) );
 		}
+		self::$read_cache = array(
+			'key'    => $key,
+			'record' => $record,
+		);
 		return $record;
 	}
 	/**
@@ -274,11 +304,15 @@ final class Library {
 		if ( $combined && ( ( $from <= 14 && 14 === $to ) || 15 === $from ) ) {
 			throw new \RuntimeException( esc_html__( 'This Menge edition combines Ezekiel 33:14–15. Please select both verses together.', 'daily-scripture' ) );
 		}
-		$items = array();
+		$english = 'en' === ( TranslationManager::edition( $id )['language'] ?? 'de' );
+		$items   = array();
 		for ( $verse = $from; $verse <= $to; ++$verse ) {
 			if ( $combined && 15 === $verse && $from <= 14 ) {
 				continue; }
 			$text = $record['books'][ $book ][ $chapter ][ $verse ] ?? null;
+			if ( $english && ( ! is_string( $text ) || '' === trim( $text ) ) ) {
+				throw new \RuntimeException( esc_html__( 'This edition does not contain verse text at one or more selected verse numbers. Please choose a range without these positions or compare the original source.', 'daily-scripture' ) );
+			}
 			if ( ! is_string( $text ) || '' === trim( $text ) ) {
 				throw new \RuntimeException( esc_html__( 'The selected passage is incomplete in this edition. Please check the verse numbering.', 'daily-scripture' ) );
 			}
@@ -293,6 +327,7 @@ final class Library {
 	 * @return void
 	 */
 	public function delete( string $id ): void {
+		self::clear_cache();
 		TranslationManager::edition( $id );
 		LocalFiles::locked(
 			$id,

@@ -51,6 +51,9 @@ final class YearStore {
 			if ( is_link( $path ) || ( ! is_dir( $path ) && ( ! $prepare || ! wp_mkdir_p( $path ) ) ) || realpath( $path ) !== $path ) {
 				throw new \RuntimeException( esc_html__( 'Data storage is unavailable or redirected by a symbolic link.', 'daily-scripture' ) );
 			}
+			if ( $prepare && 'uploads' !== $part ) {
+				LocalFiles::protect( $path );
+			}
 		}
 		if ( $prepare ) {
 			$this->protect( $path );
@@ -59,41 +62,14 @@ final class YearStore {
 	}
 
 	/**
-	 * Add defense in depth for Apache/IIS and prevent directory listings.
+	 * Add local defense in depth without changing pre-existing host rules.
 	 *
-	 * PHP guards remain the portable fallback; nginx requires a host-level deny
-	 * rule when PHP handling is disabled for uploads. Existing rules are preserved.
-	 *
-	 * @param string $path Validated local source directory.
+	 * @param string $path Validated plugin-owned source directory.
 	 * @return void
-	 * @throws \RuntimeException For unsafe or unwritable protection files.
+	 * @throws \RuntimeException For unsafe protection files or a real filesystem failure.
 	 */
 	private function protect( string $path ): void {
-		$files = array(
-			'.htaccess'  => "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n",
-			'web.config' => '<?xml version="1.0"?><configuration><system.webServer><security><authorization><remove users="*" roles="" verbs=""/><add accessType="Deny" users="*"/></authorization></security></system.webServer></configuration>',
-			'index.php'  => '<?php exit;',
-		);
-		foreach ( $files as $name => $content ) {
-			$file = $path . '/' . $name;
-			if ( is_link( $file ) || ( file_exists( $file ) && ! is_file( $file ) ) ) {
-				throw new \RuntimeException( esc_html__( 'Unsafe protection file in data storage.', 'daily-scripture' ) );
-			}
-			if ( is_file( $file ) ) {
-				continue;
-			}
-			// Exclusive creation prevents overwriting pre-existing host rules.
-			$handle = fopen( $file, 'x' );
-			if ( false === $handle ) {
-				throw new \RuntimeException( esc_html__( 'Data storage could not be protected. Please try again.', 'daily-scripture' ) );
-			}
-			$written = fwrite( $handle, $content );
-			fclose( $handle );
-			if ( strlen( $content ) !== $written ) {
-				wp_delete_file( $file );
-				throw new \RuntimeException( esc_html__( 'The protection file could not be written completely.', 'daily-scripture' ) );
-			}
-		}
+		LocalFiles::protect( $path );
 	}
 
 	/**
@@ -109,6 +85,7 @@ final class YearStore {
 		if ( 1 !== ( $record['schema'] ?? null ) || ( $record['source'] ?? null ) !== $source || ( $record['year'] ?? null ) !== $year || ! is_array( $record['days'] ?? null ) || ! is_string( $record['sha256'] ?? null ) || ! preg_match( '/^[a-f0-9]{64}$/D', $record['sha256'] ) ) {
 			throw new \RuntimeException( esc_html__( 'Invalid storage format. Please import the official annual file again.', 'daily-scripture' ) );
 		}
+		AnnualEditions::validate_record( $record );
 		YearValidator::text( $record['edition'] ?? null, 1000 );
 		YearValidator::text( $record['copyright'] ?? null );
 		YearValidator::text( $record['imported_at'] ?? null, 100 );
@@ -116,22 +93,24 @@ final class YearStore {
 	}
 
 	/**
-	 * Read data without executing the PHP guard.
-	 * Pass false for diagnostics that must not create storage or protection files.
+	 * Read existing data without executing the PHP guard or preparing storage.
 	 *
 	 * @param string $source Source identifier.
 	 * @param int    $year Calendar year.
-	 * @param bool   $prepare Whether to prepare storage (false for diagnostics).
+	 * @param bool   $prepare Legacy argument retained for callers; reads never prepare storage.
+	 * @param string $edition Explicit annual edition ID; empty uses the preserved default.
 	 * @return array|null Null when absent; errors are explicit.
 	 * @throws \RuntimeException For damaged or unsafe files.
 	 */
-	public function read( string $source, int $year, bool $prepare = true ): ?array {
+	public function read( string $source, int $year, bool $prepare = false, string $edition = '' ): ?array {
+		$edition = AnnualEditions::resolve_id( $source, $edition );
 		YearValidator::identity( $source, $year );
-		$directory = $this->directory( $source, $prepare );
+		unset( $prepare );
+		$directory = $this->directory( $source, false );
 		if ( '' === $directory ) {
 			return null;
 		}
-		$path = $directory . '/' . $year . '.json.php';
+		$path = $directory . '/' . $year . ( 'legacy' === $edition ? '' : '--' . $edition ) . '.json.php';
 		if ( is_link( $path ) ) {
 			throw new \RuntimeException( esc_html__( 'Symbolic links are not allowed in data storage.', 'daily-scripture' ) );
 		}
@@ -150,6 +129,9 @@ final class YearStore {
 			throw new \RuntimeException( esc_html__( 'Annual file contains invalid JSON.', 'daily-scripture' ) );
 		}
 		$this->validate( $record, $source, $year );
+		if ( ( $record['annual_id'] ?? 'legacy' ) !== $edition ) {
+			throw new \RuntimeException( esc_html__( 'The annual edition identity does not match its file.', 'daily-scripture' ) );
+		}
 		return $record;
 	}
 
@@ -157,10 +139,12 @@ final class YearStore {
 	 * List annual filenames without loading texts or creating storage.
 	 *
 	 * @param string $source Source identifier.
+	 * @param string $edition Explicit annual edition ID; empty uses the preserved default.
 	 * @return int[] Years present; their contents are not validated here.
 	 * @throws \RuntimeException For unsafe or unreadable storage.
 	 */
-	public function existing_years( string $source ): array {
+	public function existing_years( string $source, string $edition = '' ): array {
+		$edition   = AnnualEditions::resolve_id( $source, $edition );
 		$directory = $this->directory( $source, false );
 		if ( '' === $directory ) {
 			return array();
@@ -170,7 +154,7 @@ final class YearStore {
 		}
 		$years = array();
 		foreach ( new \DirectoryIterator( $directory ) as $file ) {
-			if ( preg_match( '/^((?:19|20|21)[0-9]{2})\.json\.php$/D', $file->getFilename(), $match ) ) {
+			if ( preg_match( '/^((?:19|20|21)[0-9]{2})' . ( 'legacy' === $edition ? '' : '--' . preg_quote( $edition, '/' ) ) . '\.json\.php$/D', $file->getFilename(), $match ) ) {
 				$years[] = (int) $match[1];
 			}
 		}
@@ -184,12 +168,14 @@ final class YearStore {
 	 * @param string   $source Source identifier.
 	 * @param int      $year Calendar year.
 	 * @param callable $operation Mutation receiving the target path.
+	 * @param string   $edition Explicit annual edition ID; empty uses the preserved default.
 	 * @return void
 	 * @throws \RuntimeException When locking fails.
 	 */
-	private function locked( string $source, int $year, callable $operation ): void {
+	private function locked( string $source, int $year, callable $operation, string $edition = 'legacy' ): void {
+		$edition = AnnualEditions::resolve_id( $source, $edition );
 		YearValidator::identity( $source, $year );
-		$path = $this->directory( $source ) . '/' . $year;
+		$path = $this->directory( $source ) . '/' . $year . ( 'legacy' === $edition ? '' : '--' . $edition );
 		if ( is_link( $path . '.lock' ) || is_link( $path . '.json.php' ) ) {
 			throw new \RuntimeException( esc_html__( 'Unsafe storage path.', 'daily-scripture' ) );
 		}
@@ -218,8 +204,9 @@ final class YearStore {
 	 * @throws \RuntimeException On validation, collision or write failure.
 	 */
 	public function save( array $record, bool $replace = false ): void {
-		$source = $record['source'] ?? '';
-		$year   = $record['year'] ?? 0;
+		$source  = $record['source'] ?? '';
+		$year    = $record['year'] ?? 0;
+		$edition = AnnualEditions::resolve_id( $source, $record['annual_id'] ?? 'legacy' );
 		$this->validate( $record, $source, $year );
 		if ( ! YearValidator::allowed( $source, $year ) ) {
 			throw new \RuntimeException( esc_html__( 'This Losungen year is outside the permitted range.', 'daily-scripture' ) );
@@ -263,7 +250,8 @@ final class YearStore {
 						wp_delete_file( $temp );
 					}
 				}
-			}
+			},
+			$edition
 		);
 	}
 
@@ -272,10 +260,12 @@ final class YearStore {
 	 *
 	 * @param string $source Source identifier.
 	 * @param int    $year Calendar year.
+	 * @param string $edition Explicit annual edition ID; empty uses the preserved default.
 	 * @return void
 	 * @throws \RuntimeException When deletion fails.
 	 */
-	public function delete( string $source, int $year ): void {
+	public function delete( string $source, int $year, string $edition = '' ): void {
+		$edition = AnnualEditions::resolve_id( $source, $edition );
 		$this->locked(
 			$source,
 			$year,
@@ -297,7 +287,8 @@ final class YearStore {
 						}
 					}
 				}
-			}
+			},
+			$edition
 		);
 	}
 
@@ -305,18 +296,24 @@ final class YearStore {
 	 * List files with validation status, including broken and prototype data.
 	 *
 	 * @param string $source Source identifier.
+	 * @param string $edition Explicit annual edition ID; empty uses the preserved default.
 	 * @return array Year-keyed rows.
 	 */
-	public function inventory( string $source ): array {
-		$rows  = array();
-		$files = glob( $this->directory( $source ) . '/*' );
+	public function inventory( string $source, string $edition = '' ): array {
+		$edition   = AnnualEditions::resolve_id( $source, $edition );
+		$rows      = array();
+		$directory = $this->directory( $source, false );
+		if ( '' === $directory ) {
+			return $rows;
+		}
+		$files = glob( $directory . '/*' );
 		foreach ( is_array( $files ) ? $files : array() as $path ) {
-			if ( ! preg_match( '/^(\d{4})\.json(?:\.php)?$/D', basename( $path ), $match ) ) {
+			if ( ! preg_match( '/^(\d{4})' . ( 'legacy' === $edition ? '' : '--' . preg_quote( $edition, '/' ) ) . '\.json(?:\.php)?$/D', basename( $path ), $match ) ) {
 				continue;
 			}
 			$year = (int) $match[1];
 			try {
-				$record        = $this->read( $source, $year );
+				$record        = $this->read( $source, $year, false, $edition );
 				$rows[ $year ] = array(
 					'record' => $record,
 					'error'  => $record ? '' : __( 'Legacy data from 0.1.0: please import again or delete.', 'daily-scripture' ),
@@ -330,5 +327,47 @@ final class YearStore {
 		}
 		ksort( $rows );
 		return $rows;
+	}
+
+	/**
+	 * Enumerate edition identities without loading full texts or writing files.
+	 *
+	 * @param string $source Provider identity.
+	 * @return string[] Known safe edition IDs, including the legacy slot when present.
+	 */
+	public function edition_ids( string $source ): array {
+		$directory = $this->directory( $source, false );
+		$ids       = array();
+		if ( '' === $directory ) {
+			return $ids;
+		}
+		foreach ( new \DirectoryIterator( $directory ) as $file ) {
+			if ( preg_match( '/^\d{4}(?:--(a-[a-f0-9]{20}))?\.json(?:\.php)?$/D', $file->getFilename(), $match ) ) {
+				$ids[ $match[1] ?? 'legacy' ] = true;
+			}
+		}
+		return array_keys( $ids );
+	}
+
+	/**
+	 * Inspect all annual editions for administration and lifecycle operations.
+	 *
+	 * @param string $source Provider identity.
+	 * @return array Rows with explicit year and edition identity.
+	 */
+	public function all_inventory( string $source ): array {
+		$all = array();
+		foreach ( $this->edition_ids( $source ) as $edition ) {
+			foreach ( $this->inventory( $source, $edition ) as $year => $row ) {
+				$all[] = array_merge(
+					$row,
+					array(
+						'year'      => $year,
+						'annual_id' => $edition,
+					)
+				);
+			}
+		}
+		return $all;
 	}
 }

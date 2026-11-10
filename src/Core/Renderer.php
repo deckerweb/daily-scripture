@@ -22,10 +22,13 @@ final class Renderer {
 	 */
 	public function render( string $source = '', ?\DateTimeInterface $date = null, array $display = array(), ?bool $admin = null ): string {
 		$source = '' !== $source ? $source : (string) Settings::get( 'default_source', 'herrnhuter' );
+		if ( 'aolab' === $source ) {
+			return ( new \Deckerweb\DailyScripture\Bible\DailyVerse() )->render( $display, $date, $admin );
+		}
 		if ( ! in_array( $source, array( 'herrnhuter', 'bible2', 'both' ), true ) ) {
 			$source = 'herrnhuter';
 		}
-		return $this->render_sets( ( new DataManager() )->get( $source, $date ), $display, $admin, $source );
+		return $this->render_sets( ( new DataManager() )->get( $source, $date, $display ), $display, $admin, $source );
 	}
 
 	/**
@@ -59,15 +62,15 @@ final class Renderer {
 		echo '<div class="' . esc_attr( $presentation['classes'] ) . '" style="' . esc_attr( $presentation['style'] ) . '" data-ds-component="1" data-source="' . esc_attr( $source ) . '">';
 		foreach ( $sets as $set ) {
 			$day = new \DateTimeImmutable( $set['date'] . ' 12:00:00', wp_timezone() );
-			echo '<section class="daily-scripture__source"><header class="daily-scripture__header"><h3 class="daily-scripture__title">' . esc_html( ! empty( $set['preview_sample'] ) ? $set['label'] : Presentation::heading( $set['source'], $display ) ) . '</h3>';
+			echo '<section class="daily-scripture__source"><header class="daily-scripture__header"><h3 class="daily-scripture__title">' . esc_html( ! empty( $set['preview_sample'] ) ? $set['label'] : Presentation::heading( $set['source'], $display ) . ( ! empty( $set['selected_edition'] ) ? ' · ' . ( $set['edition'] ?? '' ) : '' ) ) . '</h3>';
 			echo '<time class="daily-scripture__date" datetime="' . esc_attr( $set['date'] ) . '">' . esc_html( wp_date( $presentation['format'], $day->getTimestamp(), wp_timezone() ) ) . '</time></header>';
 			if ( 'ok' !== $set['status'] || 2 !== count( $set['items'] ) ) {
-				echo '<p>' . esc_html__( 'No approved local data is available for this date.', 'daily-scripture' ) . '</p></section>';
+				echo '<p>' . esc_html( 'language_missing' === $set['status'] ? __( 'No annual edition is assigned to this page language. Configure its edition under Data sources.', 'daily-scripture' ) : __( 'No approved local data is available for this date.', 'daily-scripture' ) ) . '</p></section>';
 				continue;
 			}
 			echo '<div class="daily-scripture__verses">';
 			foreach ( $set['items'] as $item ) {
-				echo '<blockquote class="daily-scripture__item">';
+				echo '<blockquote class="daily-scripture__item"' . ( ! empty( $set['language'] ) && 'und' !== $set['language'] ? ' lang="' . esc_attr( $set['language'] ) . '"' : '' ) . '>';
 				if ( ! empty( $item['intro'] ) ) {
 					echo '<p class="daily-scripture__text">' . esc_html( $item['intro'] ) . '</p>';
 				}

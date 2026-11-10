@@ -4,6 +4,15 @@
 
 Daily Scripture adds daily readings, selected Bible passages and personal dashboard widgets to your WordPress website. Choose your sources, shape the design and display readings with Gutenberg, shortcodes, Elementor or Bricks. Website features also work in Multisite, with an additional Network Admin reading view.
 
+## New in 1.2.0 – quick answers
+
+- **Two English Bibles:** BSB and WEB British are optional local full Bibles alongside four German editions, not English Losungen packages.
+- **One daily passage, two editions:** AO Lab selects one reference per day. The two dashboard slots display it in different translations; identical editions appear once. Complete repeated notices are grouped within the widget.
+- **Parallel annual packages:** German and English Bible 2.0 editions of the same year coexist. Replacement and deletion affect only the selected edition.
+- **Page language:** Polylang/WPML are optional. Automatic selection uses explicit edition assignments; fixed editions remain possible. Bible texts are never automatically translated.
+- **Herrnhuter Losungen:** The source “Die Losungen” refers to the Herrnhuter Losungen. Original wording, paired verses and source rights are retained. No English Losungen download is offered.
+
+
 ## Topics
 
 - [Getting started](#getting-started)
@@ -15,7 +24,7 @@ Daily Scripture adds daily readings, selected Bible passages and personal dashbo
 - [Updates and troubleshooting](#updates-and-troubleshooting)
 - [Year overview, diagnostics and preview](#year-overview-diagnostics-and-preview)
 
-<a name="getting-started"></a>
+- [Languages and the AO Lab daily verse](#languages-and-the-ao-lab-daily-verse)
 
 ## Getting started
 
@@ -37,12 +46,16 @@ No. Start with an annual package under Data sources or an edition under Bible li
 
 ### Can I use multisite?
 
-Daily Scripture 1.1.2 includes Library 1.1.0 with version-aware network approval and a verified handoff during first activation beside an older Library. Website data remains separate; the Network Admin widget uses the selected reference website.
+Daily Scripture 1.2.0 includes Library 1.3.0 with version-aware network approval and a verified handoff during first activation beside an older Library. Website data remains separate; the Network Admin widget uses the selected reference website.
 
-
-<a name="annual-data-and-downloads"></a>
 
 ## Annual data and downloads
+
+### Do manual imports require a loopback or folder-access test?
+
+No. Downloads and manual imports work independently of loopback requests. File validation, permissions/nonces and local storage safeguards still apply. [Folder and import security](Annual-packages.md#local-folder-and-import-security).
+
+
 
 ### Does checking availability import anything?
 
@@ -65,21 +78,19 @@ The active year follows the WordPress timezone. Install the next package in adva
 Import and display are limited to the previous, current and next year. Annual packages must include the full year and complete daily pairs.
 
 
-<a name="bible-editions-and-rights-notices"></a>
-
 ## Bible editions and rights notices
 
 ### Which editions are supported?
 
-Luther 1912, unrevised Elberfelder 1905, Menge 1939 and Schlachter 1951. Install them individually from the reviewed sources listed in the library.
+Luther 1912, unrevised Elberfelder 1905, Menge 1939, Schlachter 1951, Berean Standard Bible (English) and World English Bible British Edition (English). Install them individually from the reviewed sources listed in the library.
 
-### Are all four sources public domain?
+### Are all Bible editions public domain?
 
-No. The reviewed Luther, Elberfelder and Menge sources are designated public domain. The used Schlachter 1951 source is CC BY 4.0 and retains attribution and its license link.
+No. The reviewed Luther, Elberfelder, Menge, BSB and WEB sources are designated public domain. The used Schlachter 1951 source is CC BY 4.0 and retains attribution and its license link.
 
 ### Does selecting a Bible edition translate the Losungen?
 
-No. Official daily texts stay unchanged and paired. Your chosen local translation is used only for independent passage selections.
+No. Official daily texts stay unchanged and paired. Your chosen local translation is used for independent passage selections and the AO Lab daily reference, never to rewrite imported annual texts.
 
 ### Why can a verse number be missing?
 
@@ -90,7 +101,19 @@ Edition numbering differs. Menge combines Ezekiel 33:14–15; select both togeth
 Keep the notices supplied with each source accessible. Bible 2.0 can present the detailed information in a dialog, with an expandable fallback without JavaScript. Software licensing does not replace text permissions.
 
 
-<a name="layouts-and-typography"></a>
+### How do I use English Bible editions?
+
+The Bible library offers **Berean Standard Bible (BSB)** and **World English Bible – British Edition** alongside the four German editions. Both English texts are public domain; the WEB name identifies the unchanged source edition. Install an edition under **Daily Scripture → Bible library**. Bible texts are downloaded only on request and are not bundled with the plugin. No account or API key is required.
+
+Select the installed edition in a passage shortcode, block, builder element or dashboard reading. The interface follows your WordPress language; English Bible text stays English and uses references such as **John 3:16**. Existing German readings and saved choices stay unchanged. Official Losungen and Bible 2.0 daily readings remain separate and are not translated.
+
+Examples: `[daily_scripture_passage translation="bsb-2026" book="JOH" chapter="3" from="16" to="17"]` and `[daily_scripture_passage translation="webbritish-2020" book="PSA" chapter="23" from="1" to="6"]`.
+
+Some verse numbers are absent or empty in the original English files. The plugin preserves their numbering and wording. A passage containing such a position shows a notice instead of silently skipping or borrowing a verse. Bibleserver now also offers ESV, NIV and KJV as **external link destinations only**; the selected link destination is independent of the local edition.
+
+Sources and terms: [BSB](https://berean.bible/terms.htm), [WEB British](https://ebible.org/engwebpb/copyright.htm). These permissions do not change the CC BY 4.0 attribution requirements of Schlachter 1951.
+
+[Plugin website](https://deckerwebplugins.com/en/plugins/daily-scripture/)
 
 ## Layouts and typography
 
@@ -115,8 +138,6 @@ em, rem and % are relative to their font context, not automatic device breakpoin
 The preview is isolated from theme CSS and external variables. Check actual theme and builder overrides, element settings and caches. The strict spacing simulation helps, but cannot reproduce every theme.
 
 
-<a name="editors-links-and-dashboard"></a>
-
 ## Editors, links and dashboard
 
 ### Where are Gutenberg controls?
@@ -140,9 +161,13 @@ Use Display options in the widget to choose compact spacing and a 14, 16 or 18 p
 No. References link to Bibleserver. The target translation is independently configurable and does not change local text.
 
 
-<a name="backups-and-stored-data"></a>
-
 ## Backups and stored data
+
+### Must text directories be writable to read installed texts?
+
+No. Existing valid, readable files are read without additional writes. Imports, replacements and deletion still need appropriate filesystem permissions. Permissions are never automatically widened.
+
+
 
 ### What is included in JSON exports?
 
@@ -164,8 +189,6 @@ No. Deactivation preserves texts and settings. Uninstalling clears temporary cac
 
 No. Also back up the WordPress database, local text directory and any builder templates through your normal backup system. JSON helps transfer settings.
 
-
-<a name="updates-and-troubleshooting"></a>
 
 ## Updates and troubleshooting
 
@@ -192,21 +215,19 @@ Plugin, WordPress and PHP versions, editor and theme, affected source/year or pa
 
 ## How do I choose widget readings and their website?
 
-Define available readings in **Daily Scripture → Dashboard readings**: Die Losungen, Bible 2.0 and up to six passages from installed local Bible editions (up to 50 verses in one chapter). Save the website settings, then open **Display options** in the widget. Select one or more readings and use **Move up / Move down** to order them. Without JavaScript, numeric positions remain available. No configured readings produces a quiet notice; missing yearly data or an unavailable edition is reported per reading. Personal choices do not change website output. Full JSON settings exports include the reading definitions; design-only and older exports leave them unchanged. Install the required editions on the destination website before saving imported passage definitions.
+Define available readings in **Daily Scripture → Design → Dashboard**: Die Losungen, Bible 2.0 and up to six passages from installed local Bible editions (up to 50 verses in one chapter). Save the website settings, then open **Display options** in the widget. Select one or more readings and use **Move up / Move down** to order them. Without JavaScript, numeric positions remain available. No configured readings produces a quiet notice; missing yearly data or an unavailable edition is reported per reading. Personal choices do not change website output. Full JSON settings exports include the reading definitions; design-only and older exports leave them unchanged. Install the required editions on the destination website before saving imported passage definitions.
 
 The Network Admin widget uses a personally selected active website in the current network and visibly names it. When only the main website is active, it is used automatically. With multiple active websites or network activation, select the source website; save once after changing it to load its configured readings, then choose your personal selection. An unavailable previous website falls back with a notice. The network widget is available when the plugin is active on the main website or network-wide; activation only on a subsite does not load it in Network Admin. The website widget switch affects that website's dashboard; the network reading view is independent. Website choices are paginated in groups of 50. No separate network Bible storage is created.
 
 Color controls use the modern WordPress color picker in a WordPress modal, with direct hex entry and optional text-color inheritance. Changes remain in the form until you save the settings.
 
 
-For first network activation beside an older Library catalog that still blocks its card, open **Network Admin → Plugins → Daily Scripture → Network Activate**. The new Library takes over during that native activation. Hosts already running Library 1.1.0 offer activation directly in the catalog.
+For network activation, use **Network Admin → Plugins → Daily Scripture → Network Activate**. Website data stays separate.
 
 
 ## Why does a Losungen download fail while it works in my browser?
 
 A browser may complete an incomplete publisher certificate chain from its cache or by fetching an intermediate certificate. Server-side downloads can reject the same incomplete chain. Daily Scripture retries missing-issuer errors for its approved Losungen endpoints once using official bundled intermediates verified against the WordPress trust roots. It keeps HTTPS verification enabled, uses no external certificate service and removes its temporary certificate bundle after the request. Manual upload remains available if the chain cannot be verified.
-
-<a name="year-overview-diagnostics-and-preview"></a>
 
 ## Year overview, diagnostics and preview
 
@@ -219,3 +240,26 @@ The year overview reads local data and the last source check. It starts no downl
 No. Today, tomorrow and custom dates apply only to the preview. Tomorrow and custom dates need installed local annual data; otherwise a notice appears. Saved settings, annual files and public output remain unchanged.
 
 Leading `/…:/` introduction markers in Die Losungen are displayed in italics without visible slashes; wording and stored originals remain unchanged. **Help → Support diagnostics** offers a copyable local technical report. The same information appears under **Tools → Site Health → Info**: component versions, installation mode, extensions, installed years and safe codes from source checks still in the temporary cache. No new connection is tested and nothing is sent automatically. Since WordPress 6.9, the native Command Palette automatically includes accessible plugin menus; no extra Daily Scripture commands are registered. WordPress 6.6–6.8 retains the regular plugin menus.
+
+
+## Languages and the AO Lab daily verse
+
+### Can German and English annual packages coexist?
+
+Yes. Bible 2.0 editions for the same year are stored independently. Replacing or deleting one leaves the other intact. Install supported original packages, then explicitly assign the German and English editions under **Data sources → Annual editions and page languages**. Older packages without language metadata need an explicit assignment. [Annual packages](Annual-packages.md).
+
+### How do Polylang and WPML choose the reading language?
+
+Choose **Use page language** in the block or `edition_bible2="auto"` in a shortcode. The German page uses the German assignment and its English translation uses the English assignment. Fixed selections and two separate language blocks remain possible. Missing assignments produce a notice rather than another language's text. These plugins are optional; no Bible text is translated automatically. Without either plugin, automatic selection uses the website language. [Setup and tested scope](Multilingual-pages.md).
+
+### Does AO Lab need an annual package or a daily connection?
+
+No. Its local reference selection uses one of 750 candidates and reads the unchanged text from an installed Bible edition. Install a Bible, then choose a default edition and optional German/English assignments under **Data sources → Verse of the Day · AO Lab**. Select the source in your block, shortcode or builder. [Bible library and AO Lab](Bible-library-and-daily-verse.md).
+
+### Why do the two AO Lab dashboard editions show the same passage?
+
+AO Lab selects **one passage per day**. The two slots let you read it in different translations, for example Luther 1912 and BSB. Identical editions appear only once. Complete repeated edition notices and the selection credit are grouped within the widget; independent blocks keep their own notices. Set a heading under **Design → Sources & daily readings**; blocks and builders can override it.
+
+### Can I upload an English Losungen package?
+
+No English Losungen download or approved English package is offered. The multi-edition storage does not grant text permissions. Only use supported original packages whose terms permit the intended use. The English BSB and WEB British Bibles are separate sources, not translations of the Herrnhuter Losungen. [Languages and source limits](Multilingual-pages.md).

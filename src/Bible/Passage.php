@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 final class Passage {
 	/** Register frontend shortcode and dynamic Gutenberg block. @return void */
 	public function register(): void {
-		add_shortcode( 'daily_scripture_passage', array( $this, 'render' ) );
+		add_shortcode( 'daily_scripture_passage', array( $this, 'shortcode' ) );
 		add_action( 'init', array( $this, 'block' ) );
 	}
 	/** Register the editor-only script and REST-validated block attributes. @return void */
@@ -67,20 +67,47 @@ final class Passage {
 				'api_version'     => 3,
 				'editor_script'   => 'daily-scripture-passage',
 				'attributes'      => $attributes,
-				'render_callback' => array( $this, 'render' ),
+				'render_callback' => array( $this, 'render_block' ),
 				'supports'        => array( 'html' => false ),
 			)
 		);
 	}
 	/**
+	 * Adapt WordPress shortcode arguments without forwarding content or tag as context.
+	 *
+	 * @param array|string $attributes Parsed shortcode attributes.
+	 * @param string|null  $content Enclosed content, intentionally unused.
+	 * @param string       $tag Shortcode tag, intentionally unused.
+	 * @return string
+	 */
+	public function shortcode( $attributes = array(), $content = null, $tag = '' ): string {
+		unset( $content, $tag );
+		return $this->render( $attributes );
+	}
+
+	/**
+	 * Adapt the dynamic block callback; inner content and WP_Block are not credits.
+	 *
+	 * @param array          $attributes Validated block attributes.
+	 * @param string         $content Inner markup, intentionally unused.
+	 * @param \WP_Block|null $block WordPress block context, intentionally unused.
+	 * @return string
+	 */
+	public function render_block( $attributes = array(), $content = '', $block = null ): string {
+		unset( $content, $block );
+		return $this->render( $attributes );
+	}
+
+	/**
 	 * Render one local range using the established semantic component markup.
 	 *
-	 * @param mixed     $attributes Shortcode or block attributes.
-	 * @param bool|null $admin Explicit dashboard presentation context.
+	 * @param mixed               $attributes Shortcode or block attributes.
+	 * @param bool|null           $admin Explicit dashboard presentation context.
+	 * @param ReadingCredits|null $credits Optional widget-local collection; null retains independent notices.
 	 * @return string Escaped component output.
 	 * @throws \RuntimeException Caught locally and converted to a display notice.
 	 */
-	public function render( $attributes = array(), ?bool $admin = null ): string {
+	public function render( $attributes = array(), ?bool $admin = null, ?ReadingCredits $credits = null ): string {
 		( new \Deckerweb\DailyScripture\Core\Plugin() )->styles();
 		$attributes = is_array( $attributes ) ? $attributes : array();
 		$defaults   = array(
@@ -109,14 +136,20 @@ final class Passage {
 			$edition   = TranslationManager::edition( (string) $args['translation'] );
 			$book      = strtoupper( (string) $args['book'] );
 			$verses    = ( new Library() )->passage( (string) $args['translation'], $book, (int) $args['chapter'], (int) $args['from'], (int) $args['to'] );
-			$reference = TranslationManager::books()[ $book ] . ' ' . $args['chapter'] . ',' . $args['from'] . ( (int) $args['from'] !== (int) $args['to'] ? '–' . $args['to'] : '' );
+			$reference = TranslationManager::reference( (string) $args['translation'], $book, (int) $args['chapter'], (int) $args['from'], (int) $args['to'] );
 			$title     = Presentation::sanitize_heading( (string) $args['title'] );
 			$title     = '' === $title ? $reference : $title;
 			$style     = Presentation::resolve( array_merge( $args, array_intersect_key( $attributes, Presentation::defaults() ) ), $admin ?? false );
-			$html      = '<div class="' . esc_attr( $style['classes'] ) . '" style="' . esc_attr( $style['style'] ) . '" data-ds-component="1" data-source="passage"><section class="daily-scripture__source"><header class="daily-scripture__header"><h3 class="daily-scripture__title">' . esc_html( $title ) . '</h3></header><div class="daily-scripture__verses"><blockquote class="daily-scripture__item">';
+			$html      = '<div class="' . esc_attr( $style['classes'] ) . '" style="' . esc_attr( $style['style'] ) . '" data-ds-component="1" data-source="passage"><section class="daily-scripture__source"><header class="daily-scripture__header"><h3 class="daily-scripture__title">' . esc_html( $title ) . '</h3></header><div class="daily-scripture__verses"><blockquote class="daily-scripture__item" lang="' . esc_attr( $edition['language'] ?? 'de' ) . '">';
 			foreach ( $verses as $number => $text ) {
 				$html .= '<p class="daily-scripture__text"><sup>' . esc_html( (string) $number ) . '</sup> ' . esc_html( $text ) . '</p>'; }
-			$html .= '<cite class="daily-scripture__reference"><a href="' . esc_url( ReferenceLink::url( $reference ) ) . '">' . esc_html( $reference ) . '</a></cite></blockquote></div><footer class="daily-scripture__meta"><p>' . esc_html( $edition['label'] . ' · ' . TranslationManager::license_label( $edition ) ) . '</p><p><a href="' . esc_url( $edition['source'] ) . '">' . esc_html__( 'Text source & edition', 'daily-scripture' ) . '</a></p>' . TranslationManager::attribution_html( $edition ) . '</footer></section></div>';
+			$html .= '<cite class="daily-scripture__reference"><a href="' . esc_url( ReferenceLink::url( $reference ) ) . '">' . esc_html( $reference ) . '</a></cite></blockquote></div>';
+			if ( null === $credits ) {
+				$html .= '<footer class="daily-scripture__meta">' . ReadingCredits::edition_html( (string) $args['translation'] ) . '</footer>';
+			} else {
+				$credits->edition( (string) $args['translation'] );
+			}
+			$html .= '</section></div>';
 			return $html;
 		} catch ( \RuntimeException $error ) {
 			return '<div class="daily-scripture-passage-notice" role="status"><p>' . esc_html( $error->getMessage() ) . '</p></div>';

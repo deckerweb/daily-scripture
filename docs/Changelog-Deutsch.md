@@ -2,6 +2,20 @@
 
 [ Deutsch ](Deutsch.md) · [ English ](Changelog-English.md)
 
+### 1.2.0
+
+
+- **Neu:** Zwei optionale englische Bibelausgaben: Berean Standard Bible und World English Bible British Edition, zusätzlich zu den vier deutschen Ausgaben.
+- **Neu:** Parallele deutsche/englische Jahrespakete, ausdrückliche Zuordnung zur Seitensprache und optionale Polylang-/WPML-Unterstützung für Blöcke und Shortcodes; weitere Dashboard-Lesungen mit fester Jahresausgabe.
+- **Neu:** Lokale AO-Lab-Tagesstellenauswahl mit wählbarer Bibelausgabe, deutscher/englischer Sprachzuordnung und zwei optionalen Dashboard-Ausgaben derselben Tagesstelle.
+- **Verbessert:** Begrenzter Anfragecache mit Website-Trennung; lokaler DS-Ordnerschutz, exklusive temporäre Dateien und geschützte atomare Schreibvorgänge. Downloads und manuelle Importe bleiben unabhängig von Loopback-Prüfungen.
+- **Verbessert:** Jahresübersicht je Ausgabe, sicheres Ersetzen/Löschen einzelner Ausgaben, einstellbare AO-Lab-Überschriften, verständlichere Quellenwahl, kopierbare Shortcodes und Markierung ungespeicherter Änderungen. Identische Dashboard-Ausgaben und wiederholte vollständige Lizenzhinweise werden zusammengefasst.
+- **Verbessert:** Englische Stellenangaben und Sprachkennzeichnung, ausgabengerechte AO-Lab-Versnummerierung einschließlich Menge 1939, überarbeitete deutsche Banner und erweiterte bebilderte Dokumentation.
+- **Behoben:** Vorhandene Jahresdaten und Bibelausgaben werden ohne neue Verzeichnis-/Schutzdatei-Schreibvorgänge gelesen; schreibgeschützte DS-Elternordner verhindern das Lesen gültiger Dateien nicht mehr.
+- **Behoben:** WordPress-kompatible Bibelstellen-Shortcode-/Block-Callbacks und native Blockvorschau; Netzwerk-Deaktivierung entfernt Zeitpläne nur im betroffenen Netzwerk.
+- **Behoben:** Jahresdaten-Diagnosen erzeugen keine fehlenden Speicherverzeichnisse; der Supportbericht nennt auch neben älteren Updatern die eingebundene Updater-Version.
+- **Sonstiges:** deckerweb Library 1.3.0 und Updater V2 2.4.0; MIT-Hinweise für AO-Lab-Auswahl und SIL-Stellenzuordnung. Mindestanforderungen WordPress 6.6 / PHP 8.1 unverändert. Kein englischer Losungen-Download.
+
 ### 1.1.2
 
 - **Behoben:** Der eingebettete deckerweb Updater 2.2.1 bleibt auch dann wirksam, wenn ein anderes Plugin zuerst einen älteren Updater lädt; Update-Caches bleiben getrennt und werden bei der Deinstallation bereinigt.

@@ -38,9 +38,10 @@ abstract class LocalProvider implements SourceInterface {
 	 * Load a date using the common envelope.
 	 *
 	 * @param \DateTimeInterface $date Requested date.
+	 * @param string             $edition Optional explicit annual edition ID.
 	 * @return array
 	 */
-	public function get_for_date( \DateTimeInterface $date ): array {
+	public function get_for_date( \DateTimeInterface $date, string $edition = '' ): array {
 		$result = array(
 			'source' => $this->id(),
 			'label'  => $this->label(),
@@ -54,12 +55,14 @@ abstract class LocalProvider implements SourceInterface {
 			return $result;
 		}
 		try {
-			$record = ( new YearStore() )->read( $this->id(), $year, false );
+			$record = ( new YearStore() )->read( $this->id(), $year, false, $edition );
 			if ( $record ) {
-				$result['items']     = $record['days'][ $result['date'] ] ?? array();
-				$result['edition']   = $record['edition'];
-				$result['copyright'] = $record['copyright'];
-				$result['status']    = $result['items'] ? 'ok' : 'missing';
+				$result['items']            = $record['days'][ $result['date'] ] ?? array();
+				$result['edition']          = $record['edition'];
+				$result['language']         = \Deckerweb\DailyScripture\Data\AnnualEditions::language( $record['language'] ?? ( 'herrnhuter' === $this->id() ? 'de' : '' ) );
+				$result['selected_edition'] = '' !== $edition;
+				$result['copyright']        = $record['copyright'];
+				$result['status']           = $result['items'] ? 'ok' : 'missing';
 			}
 		} catch ( \RuntimeException $error ) {
 			$result['status'] = 'invalid';

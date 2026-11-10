@@ -1,8 +1,12 @@
 <?xml version="1.0"?>
 <ruleset name="Daily Scripture">
     <description>WordPress standards; original namespace autoloader preserves its class filenames.</description>
-    <!-- Legacy V1 retained unchanged for compatibility; active V2 is checked. -->
+    <!-- Legacy V1 retained unchanged; shared runtimes are checked separately. -->
     <exclude-pattern>*/includes/deckerweb-github-release-updater-v1.php</exclude-pattern>
+    <!-- Pinned shared runtimes are verified by their own suites and manifest hashes.
+         Host integration files remain covered; do not reformat vendored components. -->
+    <exclude-pattern>*/includes/deckerweb-plugin-library/*</exclude-pattern>
+    <exclude-pattern>*/includes/deckerweb-github-release-updater-v2.php</exclude-pattern>
     <file>includes</file>
     <file>daily-scripture.php</file>
     <file>uninstall.php</file>

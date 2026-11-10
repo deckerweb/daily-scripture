@@ -27,7 +27,8 @@ final class BuilderSettings {
 				'options' => $inherit + array(
 					'herrnhuter' => 'Die Losungen',
 					'bible2'     => 'Bible 2.0',
-					'both'       => __( 'Both sources', 'daily-scripture' ),
+					'aolab'      => __( 'Verse of the Day · AO Lab', 'daily-scripture' ),
+					'both'       => __( 'Die Losungen + Bible 2.0', 'daily-scripture' ),
 				),
 				'group'   => 'source',
 			),
@@ -35,6 +36,7 @@ final class BuilderSettings {
 		foreach ( array(
 			'herrnhuter' => __( 'Heading for Die Losungen', 'daily-scripture' ),
 			'bible2'     => __( 'Heading for Bible 2.0', 'daily-scripture' ),
+			'aolab'      => __( 'Heading for Verse of the Day · AO Lab', 'daily-scripture' ),
 		) as $provider => $label ) {
 			$fields[ 'title_' . $provider ] = array(
 				'label'       => $label,
@@ -53,6 +55,21 @@ final class BuilderSettings {
 				'group'   => 'display',
 			);
 		}
+		foreach ( \Deckerweb\DailyScripture\Admin\AnnualEditionControls::choices() as $source => $choices ) {
+			$fields[ 'edition_' . $source ] = array(
+				'label'   => ( 'bible2' === $source ? 'Bible 2.0' : 'Die Losungen' ) . ' · ' . __( 'Annual edition', 'daily-scripture' ),
+				'options' => $choices,
+				'default' => '',
+				'group'   => 'source',
+			);
+		}
+
+		$fields['translation_aolab'] = array(
+			'label'   => __( 'Daily-verse Bible edition', 'daily-scripture' ),
+			'options' => \Deckerweb\DailyScripture\Bible\DailyVerse::choices(),
+			'default' => '',
+			'group'   => 'source',
+		);
 		return $fields;
 	}
 
@@ -67,7 +84,9 @@ final class BuilderSettings {
 		$display  = array();
 		foreach ( self::controls() as $key => $definition ) {
 			$value = $settings[ $key ] ?? '';
-			if ( isset( $definition['options'] ) ) {
+			if ( str_starts_with( $key, 'edition_' ) || 'translation_aolab' === $key ) {
+				$display[ $key ] = is_string( $value ) ? $value : 'invalid';
+			} elseif ( isset( $definition['options'] ) ) {
 				$display[ $key ] = is_string( $value ) && isset( $definition['options'][ $value ] ) ? $value : '';
 			} else {
 				$display[ $key ] = Presentation::sanitize_heading( $value );

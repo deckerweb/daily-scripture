@@ -32,6 +32,38 @@ final class DashboardReadings {
 				$output[ $id ] = array( 'enabled' => 1 );
 			}
 		}
+
+		for ( $i = 1; $i <= 2; ++$i ) {
+			$id  = 'aolab_' . $i;
+			$row = $input[ $id ] ?? null;
+			if ( is_array( $row ) && ! empty( $row['enabled'] ) && is_string( $row['translation'] ?? null ) && isset( ( new TranslationManager() )->bundled()[ $row['translation'] ] ) ) {
+				$output[ $id ] = array(
+					'enabled'     => 1,
+					'translation' => $row['translation'],
+				);
+			}
+		}
+
+		for ( $i = 1; $i <= 6; ++$i ) {
+			$id  = 'annual_' . $i;
+			$row = $input[ $id ] ?? null;
+			if ( ! is_array( $row ) || empty( $row['enabled'] ) ) {
+				continue;
+			}
+			if ( is_string( $row['choice'] ?? null ) ) {
+				$parts                 = explode( '|', $row['choice'], 2 );
+				$row['source']         = $parts[0];
+				$row['annual_edition'] = $parts[1] ?? '';
+			}
+			if ( in_array( $row['source'] ?? null, array( 'herrnhuter', 'bible2' ), true ) && is_string( $row['annual_edition'] ?? null ) && preg_match( '/^(?:legacy|a-[a-f0-9]{20})$/D', $row['annual_edition'] ) ) {
+				$output[ $id ] = array(
+					'enabled'        => 1,
+					'source'         => $row['source'],
+					'annual_edition' => $row['annual_edition'],
+				);
+			}
+		}
+
 		$editions = ( new TranslationManager() )->bundled();
 		for ( $i = 1; $i <= 6; ++$i ) {
 			$id  = 'passage_' . $i;
@@ -74,6 +106,16 @@ final class DashboardReadings {
 		$clean = self::sanitize( $input );
 		$input = is_array( $input ) ? $input : array();
 		$old   = self::all();
+		for ( $i = 1; $i <= 2; ++$i ) {
+			$id = 'aolab_' . $i;
+			if ( ! empty( $input[ $id ]['enabled'] ) && ! isset( $clean[ $id ] ) ) {
+				add_settings_error( self::OPTION, $id, __( 'Choose a Bible edition for the enabled daily verse. The previous reading has been retained.', 'daily-scripture' ) );
+				if ( isset( $old[ $id ] ) ) {
+					$clean[ $id ] = $old[ $id ];
+				}
+			}
+		}
+
 		for ( $i = 1; $i <= 6; ++$i ) {
 			$id = 'passage_' . $i;
 			if ( empty( $input[ $id ]['enabled'] ) ) {
@@ -114,6 +156,13 @@ final class DashboardReadings {
 	 * @return string Plain display label.
 	 */
 	public static function label( string $id, array $row ): string {
+		if ( str_starts_with( $id, 'aolab_' ) ) {
+			return __( 'Verse of the Day', 'daily-scripture' ) . ' · ' . TranslationManager::edition( $row['translation'] )['label'];
+		}
+		if ( str_starts_with( $id, 'annual_' ) ) {
+			$labels = AnnualEditionControls::choices();
+			return ( 'bible2' === $row['source'] ? 'Bible 2.0' : 'Die Losungen' ) . ' · ' . ( $labels[ $row['source'] ][ $row['annual_edition'] ] ?? __( 'Previously selected edition is unavailable', 'daily-scripture' ) );
+		}
 		if ( 'herrnhuter' === $id ) {
 			return 'Die Losungen';
 		}
@@ -121,7 +170,7 @@ final class DashboardReadings {
 			return 'Bible 2.0';
 		}
 		$edition = TranslationManager::edition( $row['translation'] );
-		return ( '' !== $row['title'] ? $row['title'] : TranslationManager::books()[ $row['book'] ] . ' ' . $row['chapter'] . ',' . $row['from'] . ( $row['from'] !== $row['to'] ? '–' . $row['to'] : '' ) ) . ' · ' . $edition['label'];
+		return ( '' !== $row['title'] ? $row['title'] : TranslationManager::reference( $row['translation'], $row['book'], $row['chapter'], $row['from'], $row['to'] ) ) . ' · ' . $edition['label'];
 	}
 
 	/** Render definitions within the website settings form. @return void */
@@ -133,6 +182,40 @@ final class DashboardReadings {
 			'bible2'     => 'Bible 2.0',
 		) as $id => $label ) {
 			echo '<p><label><input type="checkbox" name="daily_scripture_dashboard_readings[' . esc_attr( $id ) . '][enabled]" value="1" ' . checked( isset( $saved[ $id ] ), true, false ) . '> ' . esc_html( $label ) . '</label></p>';
+		}
+		echo '<p class="description">' . esc_html__( 'AO Lab selects one Bible passage per day. These two slots show that same passage in different editions, for example German and English. Identical editions are displayed only once in the widget.', 'daily-scripture' ) . '</p>';
+		for ( $i = 1; $i <= 2; ++$i ) {
+			$id  = 'aolab_' . $i;
+			$row = $saved[ $id ] ?? array( 'translation' => '' );
+			/* translators: %d: daily-verse reading slot number. */
+			echo '<details data-ds-reading-slot><summary>' . esc_html( sprintf( __( 'AO Lab daily verse · Edition %d', 'daily-scripture' ), $i ) ) . '</summary><p><label><input type="checkbox" name="daily_scripture_dashboard_readings[' . esc_attr( $id ) . '][enabled]" value="1" ' . checked( isset( $saved[ $id ] ), true, false ) . '> ' . esc_html__( 'Make this reading available', 'daily-scripture' ) . '</label></p><p><label>' . esc_html__( 'Daily-verse Bible edition', 'daily-scripture' ) . ' <select name="daily_scripture_dashboard_readings[' . esc_attr( $id ) . '][translation]"><option value="">' . esc_html__( 'Choose a Bible edition', 'daily-scripture' ) . '</option>';
+			foreach ( ( new TranslationManager() )->bundled() as $edition_id => $edition ) {
+				echo '<option value="' . esc_attr( $edition_id ) . '" ' . selected( $row['translation'], $edition_id, false ) . '>' . esc_html( $edition['label'] ) . '</option>';
+			}
+			echo '</select></label></p></details>';
+		}
+		$annual_choices = AnnualEditionControls::choices();
+		for ( $i = 1; $i <= 6; ++$i ) {
+			$id    = 'annual_' . $i;
+			$row   = $saved[ $id ] ?? array();
+			$value = isset( $row['source'], $row['annual_edition'] ) ? $row['source'] . '|' . $row['annual_edition'] : '';
+			/* translators: %d: annual-reading slot number. */
+			echo '<details data-ds-reading-slot><summary>' . esc_html( sprintf( __( 'Annual reading %d', 'daily-scripture' ), $i ) ) . '</summary><p><label><input type="checkbox" name="daily_scripture_dashboard_readings[' . esc_attr( $id ) . '][enabled]" value="1" ' . checked( isset( $saved[ $id ] ), true, false ) . '> ' . esc_html__( 'Make this reading available', 'daily-scripture' ) . '</label></p><p><label>' . esc_html__( 'Annual edition', 'daily-scripture' ) . ' <select name="daily_scripture_dashboard_readings[' . esc_attr( $id ) . '][choice]"><option value="">' . esc_html__( 'Choose an installed edition', 'daily-scripture' ) . '</option>';
+			$available = array();
+			foreach ( $annual_choices as $source => $choices ) {
+				foreach ( $choices as $edition => $label ) {
+					if ( '' === $edition || 'auto' === $edition ) {
+						continue;
+					}
+					$key         = $source . '|' . $edition;
+					$available[] = $key;
+					echo '<option value="' . esc_attr( $key ) . '" ' . selected( $value, $key, false ) . '>' . esc_html( ( 'bible2' === $source ? 'Bible 2.0' : 'Die Losungen' ) . ' · ' . $label ) . '</option>';
+				}
+			}
+			if ( '' !== $value && ! in_array( $value, $available, true ) ) {
+				echo '<option value="' . esc_attr( $value ) . '" selected>' . esc_html__( 'Previously selected edition is unavailable', 'daily-scripture' ) . '</option>';
+			}
+			echo '</select></label></p></details>';
 		}
 		$editions = array();
 		foreach ( ( new TranslationManager() )->bundled() as $id => $edition ) {

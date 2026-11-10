@@ -8,7 +8,7 @@
 namespace Deckerweb\DailyScripture\Admin;
 
 use Deckerweb\DailyScripture\Core\{Settings, Renderer};
-use Deckerweb\DailyScripture\Bible\{Passage, Library};
+use Deckerweb\DailyScripture\Bible\{Passage, Library, DailyVerse, ReadingCredits};
 
 defined( 'ABSPATH' ) || exit;
 
@@ -229,14 +229,30 @@ final class DashboardWidget {
 		} elseif ( ! $selection ) {
 			echo '<p class="ds-dashboard-empty">' . esc_html__( 'Choose the readings you would like to see in Display options.', 'daily-scripture' ) . '</p>';
 		}
+		$credits    = new ReadingCredits();
+		$seen_daily = array();
 		foreach ( $selection as $id ) {
 			$row = $definitions[ $id ];
-			if ( in_array( $id, array( 'herrnhuter', 'bible2' ), true ) ) {
+			if ( str_starts_with( $id, 'aolab_' ) ) {
+				if ( isset( $seen_daily[ $row['translation'] ] ) ) {
+					continue;
+				}
+				$seen_daily[ $row['translation'] ] = true;
+				$display                           = self::display( $preferences );
+				$display['translation_aolab']      = $row['translation'];
+				echo ( new DailyVerse() )->render( $display, null, true, $credits ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared local renderer escapes text, headings and credits.
+			} elseif ( str_starts_with( $id, 'annual_' ) ) {
+				$display                                = self::display( $preferences );
+				$display[ 'edition_' . $row['source'] ] = $row['annual_edition'];
+				echo ( new Renderer() )->render( $row['source'], null, $display, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared renderer escapes complete local pairs.
+			} elseif ( in_array( $id, array( 'herrnhuter', 'bible2' ), true ) ) {
 				echo ( new Renderer() )->render( $id, null, self::display( $preferences ), true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared renderer escapes output and preserves complete pairs.
 			} else {
-				echo ( new Passage() )->render( array_merge( $row, self::display( $preferences ) ), true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared passage renderer escapes text and rights notices.
+				echo ( new Passage() )->render( array_merge( $row, self::display( $preferences ) ), true, $credits ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared passage renderer escapes text and rights notices.
 			}
 		}
+
+		echo $credits->render( self::display( $preferences ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared scoped collector escapes all complete edition and selection notices.
 
 		echo '<div class="ds-dashboard-brand"><img src="' . esc_url( DAILY_SCRIPTURE_URL . 'assets/brand/icon.svg' ) . '" width="24" height="24" alt=""><span>Daily Scripture</span>';
 		if ( current_user_can( 'manage_options' ) ) {
@@ -296,10 +312,10 @@ final class DashboardWidget {
 			return array_slice( array_keys( $definitions ), 0, 1 );
 		}
 		$chosen = array();
-		foreach ( array_slice( is_array( $input['readings'] ) ? $input['readings'] : array(), 0, 9 ) as $id ) {
+		foreach ( array_slice( is_array( $input['readings'] ) ? $input['readings'] : array(), 0, 17 ) as $id ) {
 			if ( is_string( $id ) && isset( $definitions[ $id ] ) && ! isset( $chosen[ $id ] ) ) {
 				$order         = $input['order'][ $id ] ?? null;
-				$chosen[ $id ] = is_scalar( $order ) && preg_match( '/^[1-8]$/D', (string) $order ) ? (int) $order : count( $chosen ) + 1;
+				$chosen[ $id ] = is_scalar( $order ) && preg_match( '/^(?:[1-9]|1[0-4])$/D', (string) $order ) ? (int) $order : count( $chosen ) + 1;
 			}
 		}
 		asort( $chosen, SORT_NUMERIC );
@@ -320,7 +336,7 @@ final class DashboardWidget {
 		foreach ( $ids as $id ) {
 			++$i;
 			$label = DashboardReadings::label( $id, $definitions[ $id ] );
-			echo '<div class="ds-dashboard-reading"><label><input type="checkbox" name="preferences[readings][]" value="' . esc_attr( $id ) . '" ' . checked( in_array( $id, $selection, true ), true, false ) . '> ' . esc_html( $label ) . '</label><label class="ds-reading-order">' . esc_html__( 'Order', 'daily-scripture' ) . '<input type="number" min="1" max="8" name="preferences[order][' . esc_attr( $id ) . ']" value="' . esc_attr( (string) $i ) . '"></label><button type="button" class="button ds-reading-up" aria-label="' . esc_attr( $label . ': ' . __( 'Move up', 'daily-scripture' ) ) . '" hidden>' . esc_html__( 'Move up', 'daily-scripture' ) . '</button><button type="button" class="button ds-reading-down" aria-label="' . esc_attr( $label . ': ' . __( 'Move down', 'daily-scripture' ) ) . '" hidden>' . esc_html__( 'Move down', 'daily-scripture' ) . '</button></div>';
+			echo '<div class="ds-dashboard-reading"><label><input type="checkbox" name="preferences[readings][]" value="' . esc_attr( $id ) . '" ' . checked( in_array( $id, $selection, true ), true, false ) . '> ' . esc_html( $label ) . '</label><label class="ds-reading-order">' . esc_html__( 'Order', 'daily-scripture' ) . '<input type="number" min="1" max="16" name="preferences[order][' . esc_attr( $id ) . ']" value="' . esc_attr( (string) $i ) . '"></label><button type="button" class="button ds-reading-up" aria-label="' . esc_attr( $label . ': ' . __( 'Move up', 'daily-scripture' ) ) . '" hidden>' . esc_html__( 'Move up', 'daily-scripture' ) . '</button><button type="button" class="button ds-reading-down" aria-label="' . esc_attr( $label . ': ' . __( 'Move down', 'daily-scripture' ) ) . '" hidden>' . esc_html__( 'Move down', 'daily-scripture' ) . '</button></div>';
 		}
 		echo '<p class="ds-reading-status screen-reader-text" role="status" aria-live="polite"></p></fieldset>';
 	}

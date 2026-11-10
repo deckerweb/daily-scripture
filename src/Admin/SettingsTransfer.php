@@ -59,8 +59,8 @@ final class SettingsTransfer {
 		}
 		$expected = 'design' === $data['kind'] ? Presentation::defaults() : Settings::defaults();
 		$input    = $data['settings'];
-		// Schema 1 from 0.4 did not include headings; preserve current site choices.
-		foreach ( array( 'title_herrnhuter', 'title_bible2' ) as $key ) {
+		// Older schema-1 exports may predate a source heading; preserve current site choices.
+		foreach ( array( 'title_herrnhuter', 'title_bible2', 'title_aolab' ) as $key ) {
 			if ( ! array_key_exists( $key, $input ) ) {
 				$input[ $key ] = Presentation::sanitize_heading( Settings::get( $key, '' ) );
 			}

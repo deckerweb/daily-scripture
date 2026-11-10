@@ -50,46 +50,60 @@ final class DataDownloads {
 	 */
 	public function readiness(): void {
 		$year = (int) wp_date( 'Y' );
-		echo '<section class="ds-year-readiness"><h2>' . esc_html__( 'Your annual data at a glance', 'daily-scripture' ) . '</h2><p>' . esc_html__( 'Only the sources you use need annual data. This overview reads local files and the last source check; it does not download anything.', 'daily-scripture' ) . '</p><div class="ds-admin-table"><table class="widefat striped"><caption class="screen-reader-text">' . esc_html__( 'Readiness for the current and next year', 'daily-scripture' ) . '</caption><thead><tr><th scope="col">' . esc_html__( 'Source', 'daily-scripture' ) . '</th><th scope="col">' . esc_html( (string) $year ) . '</th><th scope="col">' . esc_html( (string) ( $year + 1 ) ) . '</th></tr></thead><tbody>';
+		echo '<section class="ds-year-readiness"><h2>' . esc_html__( 'Your annual data at a glance', 'daily-scripture' ) . '</h2><p>' . esc_html__( 'Only the sources you use need annual data. This overview reads local files and the last source check; it does not download anything.', 'daily-scripture' ) . '</p><div class="ds-admin-table"><table class="widefat striped"><caption class="screen-reader-text">' . esc_html__( 'Readiness for the current and next year', 'daily-scripture' ) . '</caption><thead><tr><th scope="col">' . esc_html__( 'Source', 'daily-scripture' ) . '</th><th scope="col">' . esc_html__( 'Edition / language', 'daily-scripture' ) . '</th><th scope="col">' . esc_html( (string) $year ) . '</th><th scope="col">' . esc_html( (string) ( $year + 1 ) ) . '</th></tr></thead><tbody>';
 		foreach ( array(
 			'herrnhuter' => 'Die Losungen',
 			'bible2'     => 'Bible 2.0',
 		) as $source => $label ) {
 			$catalogue = ( new AnnualPackages() )->catalogue( $source );
-			echo '<tr><th scope="row">' . esc_html( $label ) . '</th>';
-			foreach ( array( $year, $year + 1 ) as $target ) {
-				$action = '';
-				try {
-					$record = ( new YearStore() )->read( $source, $target, false );
-					$status = $record ? __( 'Installed and complete', 'daily-scripture' ) : __( 'Not installed', 'daily-scripture' );
-					if ( ! $record ) {
-						$available = false;
-						foreach ( $catalogue['items'] ?? array() as $item ) {
-							if ( ( $item['year'] ?? null ) === $target ) {
-								$available = true;
-								break; }
-						}
-						if ( $available && empty( $catalogue['error'] ) ) {
-							$status = __( 'Available in the last source check', 'daily-scripture' );
-							$action = __( 'Select package', 'daily-scripture' );
-						} elseif ( $target > $year && $catalogue && empty( $catalogue['error'] ) ) {
-							$status = __( 'Not listed in the last source check', 'daily-scripture' );
-						}
-						$action = $action ? $action : __( 'Check source or upload', 'daily-scripture' );
-					}
-				} catch ( \RuntimeException $error ) {
-					$status = __( 'Check the local annual file', 'daily-scripture' );
-					$action = __( 'Check source or upload', 'daily-scripture' );
-				}
-				echo '<td><span>' . esc_html( $status ) . '</span>';
-				if ( $action ) {
-					/* translators: 1: action, 2: source name, 3: year. */
-					$labelled = sprintf( __( '%1$s: %2$s, %3$d', 'daily-scripture' ), $action, $label, $target );
-					echo '<br><a href="#ds-download-' . esc_attr( $source ) . '" aria-label="' . esc_attr( $labelled ) . '">' . esc_html( $action ) . '</a>';
-				}
-				echo '</td>';
+			try {
+				$editions = \Deckerweb\DailyScripture\Data\AnnualEditions::installed( $source );
+			} catch ( \RuntimeException $error ) {
+				$editions = array();
 			}
-			echo '</tr>';
+			if ( ! $editions ) {
+				$editions = array( '' => array( 'label' => __( 'No annual data is installed yet.', 'daily-scripture' ) ) );
+			}
+			foreach ( $editions as $id => $edition ) {
+				$edition_label = $edition['label'];
+				if ( str_starts_with( $edition_label, $label . ' · ' ) ) {
+					$edition_label = substr( $edition_label, strlen( $label . ' · ' ) );
+				}
+				echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td>' . esc_html( $edition_label ) . '</td>';
+				foreach ( array( $year, $year + 1 ) as $target ) {
+					$action = '';
+					try {
+						$record = ( new YearStore() )->read( $source, $target, false, $id );
+						$status = $record ? __( 'Installed and complete', 'daily-scripture' ) : __( 'Not installed', 'daily-scripture' );
+						if ( ! $record ) {
+							$available = false;
+							foreach ( $catalogue['items'] ?? array() as $item ) {
+								if ( ( $item['year'] ?? null ) === $target ) {
+									$available = true;
+									break; }
+							}
+							if ( $available && empty( $catalogue['error'] ) ) {
+								$status = '' !== $id && 'bible2' === $source ? __( 'Not installed; packages for this year are listed. Check the edition.', 'daily-scripture' ) : __( 'Available in the last source check', 'daily-scripture' );
+								$action = __( 'Select package', 'daily-scripture' );
+							} elseif ( $target > $year && $catalogue && empty( $catalogue['error'] ) ) {
+								$status = __( 'Not listed in the last source check', 'daily-scripture' );
+							}
+							$action = $action ? $action : __( 'Check source or upload', 'daily-scripture' );
+						}
+					} catch ( \RuntimeException $error ) {
+						$status = __( 'Check the local annual file', 'daily-scripture' );
+						$action = __( 'Check source or upload', 'daily-scripture' );
+					}
+					echo '<td><span>' . esc_html( $status ) . '</span>';
+					if ( $action ) {
+						/* translators: 1: action, 2: source name, 3: year. */
+						$labelled = sprintf( __( '%1$s: %2$s, %3$d', 'daily-scripture' ), $action, $label . ' · ' . $edition_label, $target );
+						echo '<br><a href="#ds-download-' . esc_attr( $source ) . '" aria-label="' . esc_attr( $labelled ) . '">' . esc_html( $action ) . '</a>';
+					}
+					echo '</td>';
+				}
+				echo '</tr>';
+			}
 		}
 		echo '</tbody></table></div></section>';
 	}
@@ -136,11 +150,18 @@ final class DataDownloads {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You do not have permission.', 'daily-scripture' ) ); }
 		echo '<div class="wrap ds-admin">';
-		PageChrome::header( 'daily-scripture-bibles', __( 'Bible library', 'daily-scripture' ), __( 'Install historical translations and display selected Bible passages on your site.', 'daily-scripture' ) );
+		PageChrome::header( 'daily-scripture-bibles', __( 'Bible library', 'daily-scripture' ), __( 'Install German and English translations and display selected Bible passages on your site.', 'daily-scripture' ) );
 		$this->notice();
-		echo '<p>' . esc_html__( 'Four historical, freely usable editions for selected passages. They are installed only on request and stored entirely locally. Official Losungen and Bible 2.0 daily readings stay unchanged.', 'daily-scripture' ) . '</p><p>' . esc_html__( 'Each edition includes the 66 books of the Old and New Testaments. Additional apocrypha and editorial headings are not imported. Verse numbering may differ between translations.', 'daily-scripture' ) . '</p>';
+		echo '<p>' . esc_html__( 'Six freely usable German and English editions for selected passages. They are installed only on request and stored entirely locally. Official Losungen and Bible 2.0 daily readings stay unchanged.', 'daily-scripture' ) . '</p><p>' . esc_html__( 'Each edition includes the 66 books of the Old and New Testaments. Additional apocrypha and editorial headings are not imported. Verse numbering may differ between translations.', 'daily-scripture' ) . '</p>';
 		foreach ( ( new TranslationManager() )->bundled() as $id => $edition ) {
 			echo '<section class="card"><h2>' . esc_html( $edition['label'] ) . '</h2>';
+			echo '<p>' . esc_html( 'en' === ( $edition['language'] ?? 'de' ) ? __( 'Text language: English', 'daily-scripture' ) : __( 'Text language: German', 'daily-scripture' ) ) . '</p>';
+			if ( 'en-GB' === ( $edition['variant'] ?? '' ) ) {
+				echo '<p>' . esc_html__( 'British/International English; 66-book edition.', 'daily-scripture' ) . '</p>';
+			}
+			if ( 'en' === ( $edition['language'] ?? 'de' ) ) {
+				echo '<p>' . esc_html__( 'Some verse numbers have no text in this edition. A selection containing these positions shows a notice; the plugin never fills them from another translation.', 'daily-scripture' ) . '</p>';
+			}
 			try {
 				$record = ( new Library() )->read( $id );
 				echo '<p><strong>' . esc_html( $record ? __( 'Installed locally', 'daily-scripture' ) : __( 'Not installed yet', 'daily-scripture' ) ) . '</strong>';
@@ -150,6 +171,9 @@ final class DataDownloads {
 			} catch ( \RuntimeException $error ) {
 				echo '<p>' . esc_html( $error->getMessage() ) . '</p>'; }
 			echo '<p>' . esc_html( TranslationManager::license_label( $edition ) ) . ' · <a href="' . esc_url( $edition['source'] ) . '">' . esc_html__( 'Source & package', 'daily-scripture' ) . '</a> · <a href="' . esc_url( $edition['url'] ) . '">' . esc_html__( 'Download original package', 'daily-scripture' ) . '</a></p>';
+			if ( 'Public Domain' === $edition['license'] && ! empty( $edition['rights_url'] ) ) {
+				echo '<p><a href="' . esc_url( $edition['rights_url'] ) . '">' . esc_html__( 'Publisher usage terms', 'daily-scripture' ) . '</a></p>';
+			}
 			echo TranslationManager::attribution_html( $edition ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Registry renderer escapes every value.
 			if ( 'schlachter-1951' === $id ) {
 				echo '<p>' . esc_html__( 'This source file leaves Matthew 21:44 empty and numbers the following verses differently. Selecting the empty verse displays a notice.', 'daily-scripture' ) . '</p>';
@@ -218,7 +242,15 @@ final class DataDownloads {
 		$error      = false;
 		$diagnostic = array();
 		try {
-			if ( 'check' === $operation ) {
+			if ( 'daily_verse_settings' === $operation && 'aolab' === $id ) {
+				$assignments = isset( $_POST['daily_verse_settings'] ) && is_array( $_POST['daily_verse_settings'] ) ? wp_unslash( $_POST['daily_verse_settings'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- DailyVerse validates each allowed edition and language.
+				\Deckerweb\DailyScripture\Bible\DailyVerse::save( $assignments );
+				$message = __( 'Daily-verse assignments saved.', 'daily-scripture' );
+			} elseif ( 'annual_settings' === $operation ) {
+				$assignments = isset( $_POST['annual_settings'] ) && is_array( $_POST['annual_settings'] ) ? wp_unslash( $_POST['annual_settings'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- AnnualEditions validates every allowed key and installed identity.
+				\Deckerweb\DailyScripture\Data\AnnualEditions::save( $id, $assignments );
+				$message = __( 'Annual edition assignments saved.', 'daily-scripture' );
+			} elseif ( 'check' === $operation ) {
 				$result = ( new AnnualPackages() )->catalogue( $id, true );
 				if ( $result['error'] ) {
 					throw new \RuntimeException( $result['error'] ); }

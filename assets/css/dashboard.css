@@ -24,3 +24,5 @@
 #daily_scripture_widget .ds-dashboard > .daily-scripture + .daily-scripture { margin-block-start:var(--ds-widget-section-gap)!important; }
 
 #daily_scripture_widget .ds-dashboard-readings [hidden] { display:none!important; }
+
+.ds-dashboard .ds-reading-credit + .ds-reading-credit { margin-top:1em; padding-top:1em; border-top:1px solid currentColor; }

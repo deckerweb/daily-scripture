@@ -1,15 +1,24 @@
-**Daily Scripture**
+[Daily Scripture](Home.md)
 
-[Home](Home.md)
-
-**Deutsch**
-
-- [Anleitung](Deutsch.md)
-- [Häufige Fragen](FAQ-Deutsch.md)
-- [Änderungsverlauf](Changelog-Deutsch.md)
-
-**English**
+## English
 
 - [User guide](English.md)
+- [Sources and annual packages](Annual-packages.md)
+- [Bible library and AO Lab daily verse](Bible-library-and-daily-verse.md)
+- [Multilingual pages](Multilingual-pages.md)
+- [Dashboard and Multisite](Dashboard-and-Multisite.md)
+- [Design, editors and settings transfer](Design-and-editors.md)
 - [FAQ](FAQ-English.md)
 - [Changelog](Changelog-English.md)
+
+## Deutsch
+
+- [Anleitung](Deutsch.md)
+- [Quellen und Jahrespakete](Jahrespakete.md)
+- [Bibelbibliothek und AO-Lab-Tagesvers](Bibelbibliothek-und-Tagesvers.md)
+- [Mehrsprachige Seiten](Mehrsprachige-Seiten.md)
+- [Dashboard und Multisite](Dashboard-und-Multisite.md)
+- [Gestaltung, Editoren und Einstellungsübertragung](Gestaltung-und-Editoren.md)
+- [FAQ](FAQ-Deutsch.md)
+- [Änderungsverlauf](Changelog-Deutsch.md)
+

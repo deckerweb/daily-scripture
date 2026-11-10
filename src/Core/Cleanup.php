@@ -15,10 +15,11 @@ final class Cleanup {
 	 * Visit sites in bounded batches, restoring the caller's site after each visit.
 	 *
 	 * @param callable $operation Operation in the current site's context.
-	 * @param bool     $all_sites Whether to include every site in Multisite.
+	 * @param bool     $all_sites Whether to visit sites beyond the current site.
+	 * @param int      $network_id Network scope; zero intentionally visits all networks for uninstall.
 	 * @return void
 	 */
-	public static function sites( callable $operation, bool $all_sites ): void {
+	public static function sites( callable $operation, bool $all_sites, int $network_id = 0 ): void {
 		if ( ! is_multisite() || ! $all_sites ) {
 			$operation();
 			return;
@@ -27,11 +28,12 @@ final class Cleanup {
 		do {
 			$ids = get_sites(
 				array(
-					'fields'  => 'ids',
-					'number'  => 100,
-					'offset'  => $offset,
-					'orderby' => 'id',
-					'order'   => 'ASC',
+					'network_id' => $network_id,
+					'fields'     => 'ids',
+					'number'     => 100,
+					'offset'     => $offset,
+					'orderby'    => 'id',
+					'order'      => 'ASC',
 				)
 			);
 			foreach ( $ids as $id ) {
@@ -62,7 +64,8 @@ final class Cleanup {
 			static function (): void {
 				wp_clear_scheduled_hook( 'daily_scripture_year_check' );
 			},
-			is_multisite() && is_plugin_active_for_network( plugin_basename( DAILY_SCRIPTURE_FILE ) )
+			is_multisite() && is_plugin_active_for_network( plugin_basename( DAILY_SCRIPTURE_FILE ) ),
+			is_multisite() ? get_current_network_id() : 0
 		);
 	}
 
@@ -106,8 +109,8 @@ final class Cleanup {
 			foreach ( array( 'herrnhuter', 'bible2' ) as $source ) {
 				try {
 					$store = new \Deckerweb\DailyScripture\Data\YearStore();
-					foreach ( $store->existing_years( $source ) as $year ) {
-						$store->delete( $source, $year );
+					foreach ( $store->all_inventory( $source ) as $row ) {
+						$store->delete( $source, $row['year'], $row['annual_id'] );
 					}
 				} catch ( \RuntimeException $error ) {
 					// Leave unsafe paths untouched rather than following links or recursing.
@@ -124,6 +127,8 @@ final class Cleanup {
 				}
 			}
 		}
+		delete_option( \Deckerweb\DailyScripture\Data\AnnualEditions::OPTION );
+		delete_option( \Deckerweb\DailyScripture\Bible\DailyVerse::OPTION );
 		delete_option( 'daily_scripture_settings' );
 		delete_option( \Deckerweb\DailyScripture\Admin\DashboardReadings::OPTION );
 		delete_metadata( 'user', 0, $wpdb->get_blog_prefix() . 'daily_scripture_dashboard', '', true );

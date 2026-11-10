@@ -2,6 +2,20 @@
 
 [Readme](README.md) · [Deutsch](docs/Changelog-Deutsch.md)
 
+### 1.2.0
+
+
+- **New:** Two optional English Bible editions: Berean Standard Bible and World English Bible British Edition, alongside the four German editions.
+- **New:** Parallel German/English annual packages, explicit page-language assignments and optional Polylang/WPML integration for blocks and shortcodes; additional dashboard readings with fixed annual editions.
+- **New:** Local AO Lab daily-reference selection with a selectable Bible edition, German/English assignments and two optional dashboard editions of the same daily passage.
+- **Improved:** Bounded one-edition request cache with site isolation; local DS directory protection, exclusive temporary files and guarded atomic writes. Downloads and manual imports remain independent of loopback checks.
+- **Improved:** Edition-aware year overview, safe replacement/deletion per edition, configurable AO Lab headings, clearer source choices, copyable shortcode examples and an unsaved-changes marker. Duplicate dashboard editions and repeated complete license notices are grouped.
+- **Improved:** English reference formatting and text-language markup, edition-aware AO Lab verse numbering including Menge 1939, refreshed German banners and expanded illustrated documentation.
+- **Fixed:** Existing annual data and Bible editions are read without creating directories/protection files; write-protected DS parents no longer prevent reading valid files.
+- **Fixed:** WordPress-compatible passage shortcode/block callbacks and native block previews; network deactivation clears schedules only in its own network.
+- **Fixed:** Annual diagnostics do not create missing storage directories; support diagnostics report the pinned updater version beside older updater copies.
+- **Misc:** deckerweb Library 1.3.0 and Updater V2 2.4.0; MIT notices for AO Lab selection and SIL reference mapping. WordPress 6.6 / PHP 8.1 minimums unchanged. No English Losungen download.
+
 ### 1.1.2
 
 - **Fixed:** Pinned deckerweb Updater 2.2.1 remains effective when another plugin loads an older updater first; update caches stay separate and are cleaned during uninstall.

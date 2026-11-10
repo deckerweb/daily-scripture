@@ -56,13 +56,12 @@ final class SiteHealth {
 		$installed = false;
 		foreach ( $this->sources() as $source => $label ) {
 			try {
-				if ( ! $store->existing_years( $source ) ) {
-					continue;
-				}
-				$installed = true;
-				$record    = $store->read( $source, (int) $today->format( 'Y' ), false );
-				if ( null === $record || empty( $record['days'][ $today->format( 'Y-m-d' ) ] ) ) {
-					$issues[] = $label;
+				foreach ( $store->edition_ids( $source ) as $edition ) {
+					$installed = true;
+					$record    = $store->read( $source, (int) $today->format( 'Y' ), false, $edition );
+					if ( null === $record || empty( $record['days'][ $today->format( 'Y-m-d' ) ] ) ) {
+						$issues[] = $label . ' · ' . $edition;
+					}
 				}
 			} catch ( \RuntimeException $error ) {
 				$issues[] = $label;
@@ -101,6 +100,7 @@ final class SiteHealth {
 	 */
 	public function information( array $information ): array {
 		$runtime               = $GLOBALS['deckerweb_library_runtime_v1'] ?? null;
+		$updater_class         = require DAILY_SCRIPTURE_DIR . 'includes/deckerweb-github-release-updater-v2.php';
 		$fields                = array(
 			'version'  => array(
 				'label' => __( 'Plugin version', 'daily-scripture' ),
@@ -134,7 +134,7 @@ final class SiteHealth {
 		);
 		$fields['updater']     = array(
 			'label' => 'deckerweb Updater V2',
-			'value' => defined( '\Deckerweb\GitHubReleaseUpdater\V2\Updater::IMPLEMENTATION_VERSION' ) ? \Deckerweb\GitHubReleaseUpdater\V2\Updater::IMPLEMENTATION_VERSION : __( 'Not loaded', 'daily-scripture' ),
+			'value' => is_string( $updater_class ) && defined( $updater_class . '::IMPLEMENTATION_VERSION' ) ? constant( $updater_class . '::IMPLEMENTATION_VERSION' ) : __( 'Not loaded', 'daily-scripture' ),
 		);
 		foreach ( array(
 			'DOM/XML' => class_exists( '\DOMDocument' ),
@@ -150,8 +150,12 @@ final class SiteHealth {
 
 		foreach ( $this->sources() as $source => $label ) {
 			try {
-				$years = ( new YearStore() )->existing_years( $source );
-				$value = $years ? implode( ', ', $years ) : __( 'None', 'daily-scripture' );
+				$rows    = ( new YearStore() )->all_inventory( $source );
+				$summary = array();
+				foreach ( $rows as $row ) {
+					$summary[] = $row['year'] . ' · ' . $row['annual_id'] . ' · ' . ( $row['record']['language'] ?? 'und' ) . ( $row['record'] ? '' : ' · ' . __( 'Unavailable', 'daily-scripture' ) );
+				}
+				$value = $summary ? implode( '; ', $summary ) : __( 'None', 'daily-scripture' );
 			} catch ( \RuntimeException $error ) {
 				$value = __( 'Storage could not be read', 'daily-scripture' );
 			}
@@ -166,6 +170,15 @@ final class SiteHealth {
 			);
 
 		}
+		$daily_verse   = \Deckerweb\DailyScripture\Bible\DailyVerse::settings();
+		$daily_summary = array();
+		foreach ( $daily_verse as $language => $edition_id ) {
+			$daily_summary[] = $language . ': ' . ( '' !== $edition_id ? $edition_id : __( 'Not assigned', 'daily-scripture' ) );
+		}
+		$fields['daily_verse']          = array(
+			'label' => __( 'Verse of the Day · AO Lab', 'daily-scripture' ),
+			'value' => implode( '; ', $daily_summary ),
+		);
 		$information['daily-scripture'] = array(
 			'label'       => 'Daily Scripture',
 			'description' => __( 'Local support information only. Source checks use the existing temporary cache and may have expired; they do not test a new connection. Only the status test validates current annual data. Verse texts, addresses and server paths are excluded.', 'daily-scripture' ),

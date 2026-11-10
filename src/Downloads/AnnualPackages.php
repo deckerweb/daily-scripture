@@ -147,18 +147,16 @@ final class AnnualPackages {
 			throw new \RuntimeException( esc_html__( 'The package is no longer approved.', 'daily-scripture' ) );
 		}
 		$body = Remote::get( $item['url'], Importer::MAX_BYTES );
-		$file = LocalFiles::directory( 'downloads' ) . '/.annual-' . wp_generate_uuid4() . '.bin';
+		$file = LocalFiles::temporary( 'annual', $body );
 		try {
-			if ( strlen( $body ) !== file_put_contents( $file, $body, LOCK_EX ) ) {
-				throw new \RuntimeException( esc_html__( 'The download could not be stored temporarily.', 'daily-scripture' ) );
-			}
-			chmod( $file, 0600 );
 			try {
 				$record = ( new Importer() )->parse( $file, $source, $item['year'] );
 			} catch ( \RuntimeException $error ) {
 				throw new DownloadError( 'content' );
 			}
+			$record = \Deckerweb\DailyScripture\Data\AnnualEditions::identify( $record );
 			( new YearStore() )->save( $record, $replace );
+			\Deckerweb\DailyScripture\Data\AnnualEditions::registered( $record );
 		} finally {
 			if ( is_file( $file ) ) {
 				wp_delete_file( $file );

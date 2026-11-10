@@ -256,9 +256,11 @@ final class Importer {
 			$this->append( $days, $day->getAttribute( 'date' ), $items );
 		}
 		return array(
-			'days'      => $days,
-			'edition'   => $this->field( $heads[0], 'biblename' ),
-			'copyright' => $this->field( $heads[0], 'copyright' ),
+			'days'        => $days,
+			'edition'     => $this->field( $heads[0], 'biblename' ),
+			'language'    => AnnualEditions::language( $root->getAttributeNS( 'http://www.w3.org/XML/1998/namespace', 'lang' ) ),
+			'edition_key' => $root->getAttribute( 'bible' ),
+			'copyright'   => $this->field( $heads[0], 'copyright' ),
 		);
 	}
 }

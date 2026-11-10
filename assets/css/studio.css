@@ -83,3 +83,8 @@
 .ds-color-modal .components-color-picker { width:280px; max-width:100%; }
 .ds-color-modal .react-colorful { max-width:100%; }
 .ds-color-modal { width:360px; max-width:calc(100vw - 32px); }
+
+/* Keep the native source menu compact within the full-width form. */
+#ds-default_source { width:100%; max-width:26rem; }
+.ds-actionbar .ds-save-dot { display:inline; margin:0 .45em 0 0; font-size:inherit; color:inherit; }
+.ds-actionbar .ds-save-dot[hidden] { display:none; }

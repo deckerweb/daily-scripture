@@ -108,7 +108,7 @@ final class Admin {
 		return array_merge(
 			Presentation::sanitize( $input ),
 			array(
-				'default_source'           => in_array( $input['default_source'] ?? '', array( 'herrnhuter', 'bible2', 'both' ), true ) ? $input['default_source'] : 'herrnhuter',
+				'default_source'           => in_array( $input['default_source'] ?? '', array( 'herrnhuter', 'bible2', 'both', 'aolab' ), true ) ? $input['default_source'] : 'herrnhuter',
 				'dashboard_widget'         => empty( $input['dashboard_widget'] ) ? 0 : 1,
 				'bibleserver_translation'  => isset( ReferenceLink::translations()[ $code ] ) ? $code : 'LUT',
 				'remove_data_on_uninstall' => empty( $input['remove_data_on_uninstall'] ) ? 0 : 1,
@@ -153,14 +153,14 @@ final class Admin {
 		<?php if ( is_array( $notice ) ) : ?>
 			<div class="notice <?php echo ! empty( $notice['error'] ) ? 'notice-error' : 'notice-success'; ?>"><p><?php echo esc_html( $notice['message'] ); ?></p><?php DownloadDiagnostics::render( is_array( $notice['diagnostic'] ?? null ) ? $notice['diagnostic'] : array() ); ?></div>
 		<?php endif; ?>
-		<p><?php esc_html_e( 'Verse data is stored exclusively under wp-content/uploads/daily-scripture/. One edition is stored per source and year. Existing years are replaced only when explicitly selected.', 'daily-scripture' ); ?></p>
+		<p><?php esc_html_e( 'Verse data is stored exclusively under wp-content/uploads/daily-scripture/. Several editions of the same source and year can coexist. Replacement and deletion affect only the selected edition. Existing files and default output are preserved.', 'daily-scripture' ); ?></p>
 		<?php ( new DataDownloads() )->readiness(); ?>
-		<h2><?php esc_html_e( 'Installed years', 'daily-scripture' ); ?></h2>
+		<h2><?php esc_html_e( 'Manage installed annual packages', 'daily-scripture' ); ?></h2>
 		<?php foreach ( $this->sources() as $source => $label ) : ?>
 			<h3><?php echo esc_html( $label ); ?></h3>
 			<?php
 			try {
-				$rows = ( new YearStore() )->inventory( $source );
+				$rows = ( new YearStore() )->all_inventory( $source );
 			} catch ( \RuntimeException $error ) {
 				echo '<p>' . esc_html( $error->getMessage() ) . '</p>';
 				continue;
@@ -173,19 +173,27 @@ final class Admin {
 			if ( ! $rows ) :
 				?>
 				<tr><td colspan="5"><?php esc_html_e( 'No annual data is installed yet.', 'daily-scripture' ); ?></td></tr><?php endif; ?>
-			<?php foreach ( $rows as $year => $row ) : ?>
-				<tr><td><?php echo esc_html( (string) $year ); ?></td><td><?php echo esc_html( $row['record'] ? $row['record']['edition'] . ' / ' . count( $row['record']['days'] ) : '—' ); ?></td>
+			<?php
+			foreach ( $rows as $row ) :
+				$year = $row['year'];
+				?>
+				<tr><td><?php echo esc_html( (string) $year ); ?></td><td><?php echo esc_html( $row['record'] ? $row['record']['edition'] . ' · ' . \Deckerweb\DailyScripture\Data\AnnualEditions::language_label( $row['record']['language'] ?? ( 'herrnhuter' === $source ? 'de' : 'und' ) ) . ' / ' . count( $row['record']['days'] ) : '—' ); ?></td>
 				<td><?php echo esc_html( $row['record']['imported_at'] ?? '—' ); ?></td>
 				<td><?php echo esc_html( '' !== $row['error'] ? $row['error'] : ( YearValidator::allowed( $source, $year ) ? __( 'Complete / available', 'daily-scripture' ) : __( 'Outside the permitted year range; display is blocked. Please delete this year.', 'daily-scripture' ) ) ); ?></td>
 				<td><form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="daily_scripture_delete"><input type="hidden" name="source" value="<?php echo esc_attr( $source ); ?>"><input type="hidden" name="year" value="<?php echo esc_attr( (string) $year ); ?>">
-				<?php wp_nonce_field( 'daily_scripture_delete_' . $source . '_' . $year ); ?>
+				<input type="hidden" name="annual_id" value="<?php echo esc_attr( $row['annual_id'] ); ?>">
+				<?php wp_nonce_field( 'daily_scripture_delete_' . $source . '_' . $year . '_' . $row['annual_id'] ); ?>
 				<label><input type="checkbox" name="confirm_delete" value="1" required> <?php esc_html_e( 'Confirm deletion', 'daily-scripture' ); ?></label>
 				<button class="button" type="submit"><?php esc_html_e( 'Delete year', 'daily-scripture' ); ?></button></form></td></tr>
 			<?php endforeach; ?>
 			</tbody></table></div>
 		<?php endforeach; ?>
-		<?php ( new DataDownloads() )->annual(); ?>
+		<?php
+		AnnualEditionControls::settings();
+		DailyVerseSettings::fields();
+		( new DataDownloads() )->annual();
+		?>
 		<h2><?php esc_html_e( 'Import an official annual file', 'daily-scripture' ); ?></h2>
 		<p><a href="https://www.losungen.de/download/">Die Losungen: <?php esc_html_e( 'Download', 'daily-scripture' ); ?></a> · <a href="https://bible2.net/de/downloadtheword">Bible 2.0: <?php esc_html_e( 'Download', 'daily-scripture' ); ?></a> · <a href="https://bible2.net/service/TheWord/twd11/current?format=html"><?php esc_html_e( 'Bible 2.0 file directory (alternative)', 'daily-scripture' ); ?></a></p>
 		<p><?php esc_html_e( 'Supported: official Losungen XML/ZIP and Bible 2.0 TWD 1.1/XML/ZIP, up to 8 MiB. The entire file is checked before saving. No texts are fetched from Bibleserver.', 'daily-scripture' ); ?></p>
@@ -251,8 +259,9 @@ final class Admin {
 			if ( ! is_array( $file ) || UPLOAD_ERR_OK !== ( $file['error'] ?? null ) || ! is_string( $file['tmp_name'] ?? null ) || ! is_uploaded_file( $file['tmp_name'] ) ) {
 				throw new \RuntimeException( esc_html__( 'Upload failed. Please choose a file and check the PHP upload limits.', 'daily-scripture' ) );
 			}
-			$record = ( new Importer() )->parse( $file['tmp_name'], $source, $year );
+			$record = \Deckerweb\DailyScripture\Data\AnnualEditions::identify( ( new Importer() )->parse( $file['tmp_name'], $source, $year ) );
 			( new YearStore() )->save( $record, $this->post_flag( 'replace' ) );
+			\Deckerweb\DailyScripture\Data\AnnualEditions::registered( $record );
 			$this->finish( __( 'The complete year was imported successfully.', 'daily-scripture' ) );
 		} catch ( \RuntimeException $error ) {
 			$this->finish( $error->getMessage(), true );
@@ -269,11 +278,13 @@ final class Admin {
 	public function delete(): void {
 		try {
 			list( $source, $year ) = $this->request();
-			check_admin_referer( 'daily_scripture_delete_' . $source . '_' . $year );
+			// The edition only selects the nonce and is strictly validated before deletion.
+			$edition = isset( $_POST['annual_id'] ) && is_string( $_POST['annual_id'] ) ? sanitize_key( wp_unslash( $_POST['annual_id'] ) ) : '';
+			check_admin_referer( 'daily_scripture_delete_' . $source . '_' . $year . ( '' !== $edition ? '_' . $edition : '' ) );
 			if ( ! $this->post_flag( 'confirm_delete' ) ) {
 				throw new \RuntimeException( esc_html__( 'Please confirm deletion of this year.', 'daily-scripture' ) );
 			}
-			( new YearStore() )->delete( $source, $year );
+			( new YearStore() )->delete( $source, $year, $edition );
 			$this->finish( __( 'The annual data was deleted.', 'daily-scripture' ) );
 		} catch ( \RuntimeException $error ) {
 			$this->finish( $error->getMessage(), true );

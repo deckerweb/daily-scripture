@@ -32,7 +32,7 @@ final class GitHubUpdates {
 				DAILY_SCRIPTURE_FILE,
 				self::REPOSITORY,
 				'Daily Scripture',
-				__( 'Daily verses from Die Losungen and Bible 2.0, plus selected passages from four local Bible editions. Includes live previews, ten layouts, flexible typography, Gutenberg, Elementor, Bricks, shortcodes, a compact dashboard widget and JSON settings transfer.', 'daily-scripture' ),
+				__( 'Daily verses from Die Losungen and Bible 2.0, plus selected passages from German and English local Bible editions. Includes live previews, ten layouts, flexible typography, Gutenberg, Elementor, Bricks, shortcodes, a compact dashboard widget and JSON settings transfer.', 'daily-scripture' ),
 				$this->artwork(),
 				array( 'translate' => require DAILY_SCRIPTURE_DIR . 'includes/updater-translations.php' )
 			);

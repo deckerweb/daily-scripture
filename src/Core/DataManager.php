@@ -47,20 +47,45 @@ final class DataManager {
 	 *
 	 * @param string                  $source Source key or both.
 	 * @param \DateTimeInterface|null $date Requested date, defaulting to site time.
+	 * @param array                   $selection Optional per-provider edition choices.
 	 * @return array
 	 */
-	public function get( string $source, ?\DateTimeInterface $date = null ): array {
+	public function get( string $source, ?\DateTimeInterface $date = null, array $selection = array() ): array {
 		$date = $date ?? new \DateTimeImmutable( 'now', wp_timezone() );
-		if ( 'both' === $source ) {
-			return array_values(
-				array_filter(
-					array(
-						$this->sources['herrnhuter']->get_for_date( $date ),
-						$this->sources['bible2']->get_for_date( $date ),
-					)
-				)
-			);
+		$sets = array();
+		foreach ( 'both' === $source ? array( 'herrnhuter', 'bible2' ) : array( $source ) as $id ) {
+			if ( ! isset( $this->sources[ $id ] ) ) {
+				continue;
+			}
+			$language = '';
+			$edition  = $selection[ 'edition_' . $id ] ?? '';
+			$edition  = is_string( $edition ) ? $edition : 'invalid';
+			if ( 'auto' === $edition ) {
+				$language = ContentLanguage::current();
+				$edition  = \Deckerweb\DailyScripture\Data\AnnualEditions::mapped( $id, $language );
+				if ( '' === $edition ) {
+					$sets[] = array(
+						'source' => $id,
+						'label'  => $this->sources[ $id ]->label(),
+						'date'   => $date->format( 'Y-m-d' ),
+						'items'  => array(),
+						'status' => 'language_missing',
+					);
+					continue;
+				}
+			}
+			$set = $this->sources[ $id ]->get_for_date( $date, $edition );
+			if ( '' !== $language && 'ok' === $set['status'] ) {
+				$stored_language = $set['language'] ?? 'und';
+				if ( 'und' !== $stored_language && 0 !== strcmp( explode( '-', $language )[0], explode( '-', $stored_language )[0] ) ) {
+					$set['items']  = array();
+					$set['status'] = 'language_missing';
+				} elseif ( 'und' === $stored_language ) {
+					$set['language'] = $language;
+				}
+			}
+			$sets[] = $set;
 		}
-		return isset( $this->sources[ $source ] ) ? array( $this->sources[ $source ]->get_for_date( $date ) ) : array();
+		return $sets;
 	}
 }

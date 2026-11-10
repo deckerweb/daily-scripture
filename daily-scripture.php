@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name: Daily Scripture
- * Plugin URI: https://github.com/deckerweb/daily-scripture
+ * Plugin URI: https://deckerwebplugins.com/en/plugins/daily-scripture/
  * Description: Daily readings and selected local Bible passages for WordPress websites, including Multisite. Flexible design, live previews, Gutenberg, Elementor, Bricks, shortcodes, personal dashboard widgets and JSON settings transfer.
- * Version: 1.1.2
+ * Version: 1.2.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Author: David Decker – DECKERWEB
- * Author URI: https://github.com/deckerweb
+ * Author URI: https://deckerwebplugins.com/
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: daily-scripture
@@ -23,7 +23,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DAILY_SCRIPTURE_VERSION', '1.1.2' );
+define( 'DAILY_SCRIPTURE_VERSION', '1.2.0' );
 define( 'DAILY_SCRIPTURE_FILE', __FILE__ );
 define( 'DAILY_SCRIPTURE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DAILY_SCRIPTURE_URL', plugin_dir_url( __FILE__ ) );

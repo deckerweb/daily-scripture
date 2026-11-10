@@ -17,6 +17,11 @@ function () {
  var requestId = 0;
  var pending;
  var timer;
+ var saveStatus = document.getElementById('ds-save-status');
+ var savedStatus = saveStatus.textContent;
+ var saveDot = document.querySelector('.ds-save-dot');
+ updateControls();
+ var savedForm = formState();
  /**
   * Update enabled expert controls from the current form state.
   * @returns {void} No return value.
@@ -122,7 +127,30 @@ function () {
   * Mark changes and debounce the next preview.
   * @returns {void} No return value.
   */
- function schedule() { document.getElementById('ds-save-status').textContent = config.dirty; queuePreview(); }
+ function schedule() {
+  updateControls();
+  var dirty = formState() !== savedForm;
+  saveStatus.textContent = dirty ? config.dirty : savedStatus;
+  saveDot.hidden = !dirty;
+  queuePreview();
+ }
+ /**
+  * Capture only submitted plugin settings and reading definitions in stable DOM order.
+  * @returns {string} Comparable form values, excluding preview controls and nonces.
+  */
+ function formState() {
+  var values = [];
+  new FormData(form).forEach(/**
+   * Include one submitted website setting in the comparison.
+   * @param {string} value Current form value.
+   * @param {string} name Field name.
+   * @returns {void} No return value.
+   */
+  function (value, name) {
+   if (/^daily_scripture_(settings|dashboard_readings)\[/.test(name)) { values.push([name, value]); }
+  });
+  return JSON.stringify(values);
+ }
  /**
   * Refresh preview-only controls without marking website settings as changed.
   * @returns {void} No return value.

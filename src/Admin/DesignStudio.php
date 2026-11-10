@@ -181,9 +181,10 @@ final class DesignStudio {
 			}
 		}
 		unset( $set );
+		$output = 'aolab' === $settings['default_source'] ? ( new \Deckerweb\DailyScripture\Bible\DailyVerse() )->render( $settings, $date, $admin ) : ( new Renderer() )->render_sets( $sets, $settings, $admin );
 		$assets = $this->preview_assets( $stress );
 		$locale = str_replace( '_', '-', preg_replace( '/_formal$/', '', determine_locale() ) );
-		return '<!doctype html><html lang="' . esc_attr( $locale ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' . $assets['styles'] . '</head><body><main class="entry-content">' . ( new Renderer() )->render_sets( $sets, $settings, $admin ) . '</main>' . $assets['scripts'] . '</body></html>';
+		return '<!doctype html><html lang="' . esc_attr( $locale ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' . $assets['styles'] . '</head><body><main class="entry-content">' . $output . '</main>' . $assets['scripts'] . '</body></html>';
 	}
 
 	/**
@@ -292,7 +293,7 @@ final class DesignStudio {
 		?>
 		<div class="wrap ds-studio ds-admin">
 		<?php PageChrome::header( 'daily-scripture', __( 'A good place for the daily word.', 'daily-scripture' ), __( 'Daily readings for your WordPress website, also in Multisite. Choose your sources, shape the design and preview the result.', 'daily-scripture' ) ); ?>
-		<div class="ds-actionbar"><div><strong>Daily Scripture</strong><span id="ds-save-status" role="status"><?php esc_html_e( 'Your daily word. Your style.', 'daily-scripture' ); ?></span></div><button type="submit" form="ds-settings-form" class="button button-primary button-hero"><?php esc_html_e( 'Save settings', 'daily-scripture' ); ?></button></div>
+		<div class="ds-actionbar"><div><strong>Daily Scripture</strong><span id="ds-save-status" role="status"><?php esc_html_e( 'Your daily word. Your style.', 'daily-scripture' ); ?></span></div><button type="submit" form="ds-settings-form" class="button button-primary button-hero"><span class="ds-save-dot" aria-hidden="true" hidden>●</span><?php esc_html_e( 'Save settings', 'daily-scripture' ); ?></button></div>
 		<?php settings_errors(); ?>
 		<nav class="ds-studio__nav" aria-label="<?php esc_attr_e( 'Settings sections', 'daily-scripture' ); ?>">
 		<?php
@@ -319,13 +320,15 @@ final class DesignStudio {
 			array(
 				'herrnhuter' => 'Die Losungen',
 				'bible2'     => 'Bible 2.0',
-				'both'       => __( 'Both sources', 'daily-scripture' ),
+				'aolab'      => __( 'Verse of the Day · AO Lab', 'daily-scripture' ),
+				'both'       => __( 'Die Losungen + Bible 2.0', 'daily-scripture' ),
 			),
 			$s
 		);
 		?>
 		<?php $this->input( 'title_herrnhuter', __( 'Heading for Die Losungen', 'daily-scripture' ), $s ); ?>
 		<?php $this->input( 'title_bible2', __( 'Heading for Bible 2.0', 'daily-scripture' ), $s ); ?>
+		<?php $this->input( 'title_aolab', __( 'Heading for Verse of the Day · AO Lab', 'daily-scripture' ), $s ); ?>
 		<p class="ds-help"><?php esc_html_e( 'Leave blank to use the displayed default. These headings apply to the dashboard and serve as defaults for Gutenberg and shortcodes. Blocks can use their own headings. Source and license notices stay visible.', 'daily-scripture' ); ?></p>
 		<?php $this->select( 'bibleserver_translation', __( 'Translation when opening a Bibleserver link', 'daily-scripture' ), ReferenceLink::translations(), $s ); ?>
 		<p class="ds-help"><?php esc_html_e( 'Changes only the link destination, never the displayed text.', 'daily-scripture' ); ?></p>

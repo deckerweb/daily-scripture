@@ -58,6 +58,7 @@ final class Presentation {
 		return array(
 			'title_herrnhuter' => '',
 			'title_bible2'     => '',
+			'title_aolab'      => '',
 			'date_format'      => '',
 			'type_scale'       => 100,
 			'expert_mode'      => 0,
@@ -117,7 +118,7 @@ final class Presentation {
 		foreach ( array( 'heading', 'verse', 'reference', 'meta', 'date' ) as $part ) {
 			$result[ 'font_' . $part ] = self::sanitize_font( $input[ 'font_' . $part ] ?? '' );
 		}
-		foreach ( array( 'title_herrnhuter', 'title_bible2' ) as $key ) {
+		foreach ( array( 'title_herrnhuter', 'title_bible2', 'title_aolab' ) as $key ) {
 			$result[ $key ] = self::sanitize_heading( $input[ $key ] ?? '' );
 		}
 		$result['expert_mode'] = isset( $input['expert_mode'] ) && in_array( $input['expert_mode'], array( 1, '1', true ), true ) ? 1 : 0;
@@ -187,6 +188,9 @@ final class Presentation {
 			return __( 'Die Losungen', 'daily-scripture' );
 		}
 		$site_locale = get_option( 'WPLANG', defined( 'WPLANG' ) ? WPLANG : 'en_US' );
+		if ( 'aolab' === $source ) {
+			return str_starts_with( ContentLanguage::current(), 'de' ) ? 'Tagesvers' : 'Verse of the Day';
+		}
 		// Publisher titles are selected by site language, independently of the editor locale.
 		return 0 === strpos( (string) $site_locale, 'de' ) ? 'Das Wort für heute' : 'The Word for Today';
 	}

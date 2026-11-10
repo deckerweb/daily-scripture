@@ -27,6 +27,9 @@ final class ReferenceLink {
 			'GNB' => 'Gute Nachricht Bibel',
 			'NLB' => 'Neues Leben',
 			'ZB'  => 'Zürcher Bibel',
+			'ESV' => 'English Standard Version',
+			'NIV' => 'New International Version',
+			'KJV' => 'King James Version',
 		);
 	}
 

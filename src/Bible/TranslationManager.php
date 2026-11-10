@@ -18,39 +18,43 @@ final class TranslationManager {
 	public function bundled(): array {
 		return array(
 			'luther-1912'      => array(
-				'label'   => 'Luther 1912',
-				'license' => 'Public Domain',
-				'status'  => 'available',
-				'url'     => 'https://ebible.org/Scriptures/deu1912_vpl.zip',
-				'source'  => 'https://ebible.org/bible/details.php?id=deu1912',
-				'entry'   => 'deu1912_vpl.txt',
-				'format'  => 'vpl',
-				'sha256'  => 'f6723776717b2e18e53dc81b0b7758aeb6ce969aee9cfb432d9b61006fa13dff',
-				'verses'  => 31102,
+				'language' => 'de',
+				'label'    => 'Luther 1912',
+				'license'  => 'Public Domain',
+				'status'   => 'available',
+				'url'      => 'https://ebible.org/Scriptures/deu1912_vpl.zip',
+				'source'   => 'https://ebible.org/bible/details.php?id=deu1912',
+				'entry'    => 'deu1912_vpl.txt',
+				'format'   => 'vpl',
+				'sha256'   => 'f6723776717b2e18e53dc81b0b7758aeb6ce969aee9cfb432d9b61006fa13dff',
+				'verses'   => 31102,
 			),
 			'elberfelder-1905' => array(
-				'label'   => __( 'Elberfelder 1905 (unrevised)', 'daily-scripture' ),
-				'license' => 'Public Domain',
-				'status'  => 'available',
-				'url'     => 'https://ebible.org/Scriptures/deuelo_vpl.zip',
-				'source'  => 'https://ebible.org/bible/details.php?id=deuelo',
-				'entry'   => 'deuelo_vpl.txt',
-				'format'  => 'vpl',
-				'sha256'  => 'a9cd10022e49e80ced94f60e8b781e383cce4a80cff595b95531622804b3e826',
-				'verses'  => 31102,
+				'language' => 'de',
+				'label'    => __( 'Elberfelder 1905 (unrevised)', 'daily-scripture' ),
+				'license'  => 'Public Domain',
+				'status'   => 'available',
+				'url'      => 'https://ebible.org/Scriptures/deuelo_vpl.zip',
+				'source'   => 'https://ebible.org/bible/details.php?id=deuelo',
+				'entry'    => 'deuelo_vpl.txt',
+				'format'   => 'vpl',
+				'sha256'   => 'a9cd10022e49e80ced94f60e8b781e383cce4a80cff595b95531622804b3e826',
+				'verses'   => 31102,
 			),
 			'menge-1939'       => array(
-				'label'   => 'Menge 1939',
-				'license' => 'Public Domain',
-				'status'  => 'available',
-				'url'     => 'https://downloads.sourceforge.net/project/zefania-sharp/Bibles/GER/Menge-Bibel/SF_2010-01-01_GER_MENG39_%28MENGE-BIBEL%29.zip',
-				'source'  => 'https://sourceforge.net/projects/zefania-sharp/files/Bibles/GER/Menge-Bibel/',
-				'entry'   => 'SF_2010-01-01_GER_MENG39_(MENGE-BIBEL).xml',
-				'format'  => 'zefania',
-				'sha256'  => 'dfc6344658e501c997c990e657d5e9d023e8403322b7c14030a3938a43b59c37',
-				'verses'  => 31168,
+				'language' => 'de',
+				'label'    => 'Menge 1939',
+				'license'  => 'Public Domain',
+				'status'   => 'available',
+				'url'      => 'https://downloads.sourceforge.net/project/zefania-sharp/Bibles/GER/Menge-Bibel/SF_2010-01-01_GER_MENG39_%28MENGE-BIBEL%29.zip',
+				'source'   => 'https://sourceforge.net/projects/zefania-sharp/files/Bibles/GER/Menge-Bibel/',
+				'entry'    => 'SF_2010-01-01_GER_MENG39_(MENGE-BIBEL).xml',
+				'format'   => 'zefania',
+				'sha256'   => 'dfc6344658e501c997c990e657d5e9d023e8403322b7c14030a3938a43b59c37',
+				'verses'   => 31168,
 			),
 			'schlachter-1951'  => array(
+				'language'    => 'de',
 				'label'       => 'Schlachter 1951',
 				'license'     => 'CC BY 4.0',
 				'license_url' => 'https://creativecommons.org/licenses/by/4.0/',
@@ -63,6 +67,36 @@ final class TranslationManager {
 				'format'      => 'vpl',
 				'sha256'      => '3a68f2f8816f3da952b4a5e5da515ce8bf4081c412d77578805cfe7fdd4eb32c',
 				'verses'      => 31102,
+			),
+			'bsb-2026'         => array(
+				'label'        => 'Berean Standard Bible (BSB)',
+				'language'     => 'en',
+				'variant'      => 'en-US',
+				'license'      => 'Public Domain',
+				'rights_url'   => 'https://berean.bible/terms.htm',
+				'status'       => 'available',
+				'url'          => 'https://ebible.org/Scriptures/engbsb_vpl.zip',
+				'source'       => 'https://ebible.org/bible/details.php?id=engbsb',
+				'entry'        => 'engbsb_vpl.txt',
+				'format'       => 'vpl',
+				'sha256'       => '5a7306db92b3152ca3bb8c1fd6d28177172845c08c67db205337ae731aaabaab',
+				'verses'       => 31086,
+				'empty_verses' => array(),
+			),
+			'webbritish-2020'  => array(
+				'label'        => 'World English Bible – British Edition',
+				'language'     => 'en',
+				'variant'      => 'en-GB',
+				'license'      => 'Public Domain',
+				'rights_url'   => 'https://ebible.org/engwebpb/copyright.htm',
+				'status'       => 'available',
+				'url'          => 'https://ebible.org/Scriptures/engwebpb_vpl.zip',
+				'source'       => 'https://ebible.org/bible/details.php?id=engwebpb',
+				'entry'        => 'engwebpb_vpl.txt',
+				'format'       => 'vpl',
+				'sha256'       => 'ef6a59279548ac163b4202f42cb04659d575f621b2e56f316cb28eab481a9712',
+				'verses'       => 31103,
+				'empty_verses' => array( array( 'LUK', 17, 36 ), array( 'ACT', 8, 37 ), array( 'ACT', 15, 34 ), array( 'ACT', 24, 7 ), array( 'ROM', 16, 25 ) ),
 			),
 		);
 	}
@@ -175,6 +209,98 @@ final class TranslationManager {
 			'3JO' => __( '3 John', 'daily-scripture' ),
 			'JUD' => __( 'Jude', 'daily-scripture' ),
 			'REV' => __( 'Revelation', 'daily-scripture' ),
+		);
+	}
+	/**
+	 * Format an edition-aware reference without changing the interface locale.
+	 *
+	 * @param string $id Reviewed edition identifier.
+	 * @param string $book Canonical book code.
+	 * @param int    $chapter Chapter number.
+	 * @param int    $from First verse.
+	 * @param int    $to Last verse.
+	 * @return string English references use a colon; existing editions retain localized names.
+	 */
+	public static function reference( string $id, string $book, int $chapter, int $from, int $to ): string {
+		$edition = self::edition( $id );
+		$english = 'en' === ( $edition['language'] ?? 'de' );
+		$books   = $english ? self::english_books() : self::books();
+		return ( $books[ $book ] ?? $book ) . ' ' . $chapter . ( $english ? ':' : ',' ) . $from . ( $from !== $to ? '–' . $to : '' );
+	}
+
+	/**
+	 * Canonical English book names for English text references, independent of admin language.
+	 *
+	 * @return array Book-code keyed plain English labels; UI controls use localized books().
+	 */
+	private static function english_books(): array {
+		return array(
+			'GEN' => 'Genesis',
+			'EXO' => 'Exodus',
+			'LEV' => 'Leviticus',
+			'NUM' => 'Numbers',
+			'DEU' => 'Deuteronomy',
+			'JOS' => 'Joshua',
+			'JDG' => 'Judges',
+			'RUT' => 'Ruth',
+			'1SA' => '1 Samuel',
+			'2SA' => '2 Samuel',
+			'1KI' => '1 Kings',
+			'2KI' => '2 Kings',
+			'1CH' => '1 Chronicles',
+			'2CH' => '2 Chronicles',
+			'EZR' => 'Ezra',
+			'NEH' => 'Nehemiah',
+			'EST' => 'Esther',
+			'JOB' => 'Job',
+			'PSA' => 'Psalms',
+			'PRO' => 'Proverbs',
+			'ECC' => 'Ecclesiastes',
+			'SOL' => 'Song of Songs',
+			'ISA' => 'Isaiah',
+			'JER' => 'Jeremiah',
+			'LAM' => 'Lamentations',
+			'EZE' => 'Ezekiel',
+			'DAN' => 'Daniel',
+			'HOS' => 'Hosea',
+			'JOE' => 'Joel',
+			'AMO' => 'Amos',
+			'OBA' => 'Obadiah',
+			'JON' => 'Jonah',
+			'MIC' => 'Micah',
+			'NAH' => 'Nahum',
+			'HAB' => 'Habakkuk',
+			'ZEP' => 'Zephaniah',
+			'HAG' => 'Haggai',
+			'ZEC' => 'Zechariah',
+			'MAL' => 'Malachi',
+			'MAT' => 'Matthew',
+			'MAR' => 'Mark',
+			'LUK' => 'Luke',
+			'JOH' => 'John',
+			'ACT' => 'Acts',
+			'ROM' => 'Romans',
+			'1CO' => '1 Corinthians',
+			'2CO' => '2 Corinthians',
+			'GAL' => 'Galatians',
+			'EPH' => 'Ephesians',
+			'PHI' => 'Philippians',
+			'COL' => 'Colossians',
+			'1TH' => '1 Thessalonians',
+			'2TH' => '2 Thessalonians',
+			'1TI' => '1 Timothy',
+			'2TI' => '2 Timothy',
+			'TIT' => 'Titus',
+			'PHM' => 'Philemon',
+			'HEB' => 'Hebrews',
+			'JAM' => 'James',
+			'1PE' => '1 Peter',
+			'2PE' => '2 Peter',
+			'1JO' => '1 John',
+			'2JO' => '2 John',
+			'3JO' => '3 John',
+			'JUD' => 'Jude',
+			'REV' => 'Revelation',
 		);
 	}
 }

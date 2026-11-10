@@ -34,7 +34,7 @@ final class GutenbergIntegration {
 		wp_register_script( 'daily-scripture-block', DAILY_SCRIPTURE_URL . 'assets/block.js', array( 'wp-blocks', 'wp-element', 'wp-i18n', 'wp-components', 'wp-block-editor', 'wp-server-side-render' ), DAILY_SCRIPTURE_VERSION, true );
 		wp_set_script_translations( 'daily-scripture-block', 'daily-scripture', DAILY_SCRIPTURE_DIR . 'languages' );
 		$attributes = array();
-		foreach ( array( 'source', 'layout', 'density', 'theme', 'title_herrnhuter', 'title_bible2' ) as $key ) {
+		foreach ( array( 'source', 'layout', 'density', 'theme', 'title_herrnhuter', 'title_bible2', 'title_aolab', 'edition_herrnhuter', 'edition_bible2', 'translation_aolab' ) as $key ) {
 			$attributes[ $key ] = array(
 				'type'    => 'string',
 				'default' => '',
@@ -69,10 +69,13 @@ final class GutenbergIntegration {
 			'daily-scripture-block',
 			'dailyScriptureBlock',
 			array(
-				'source'           => Settings::get( 'default_source', 'herrnhuter' ),
-				'title_herrnhuter' => Presentation::heading( 'herrnhuter' ),
-				'title_bible2'     => Presentation::heading( 'bible2' ),
-				'choices'          => Presentation::choices(),
+				'daily_verse_editions' => \Deckerweb\DailyScripture\Bible\DailyVerse::choices(),
+				'annual_editions'      => \Deckerweb\DailyScripture\Admin\AnnualEditionControls::choices(),
+				'source'               => Settings::get( 'default_source', 'herrnhuter' ),
+				'title_herrnhuter'     => Presentation::heading( 'herrnhuter' ),
+				'title_bible2'         => Presentation::heading( 'bible2' ),
+				'title_aolab'          => Presentation::heading( 'aolab' ),
+				'choices'              => Presentation::choices(),
 			)
 		);
 	}
