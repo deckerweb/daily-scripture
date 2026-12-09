@@ -7,3 +7,14 @@ Thumbs.db
 /vendor/
 /node_modules/
 /dist/
+
+# Private local development material; never publish or package.
+/docs/Development-*.md
+/PROJEKTKONZEPT.md
+/AGENTS.md
+/README-Lokal.md
+/local-history/
+/.local/
+*.bundle
+*.tar.gz
+*.zip
