@@ -56,18 +56,21 @@ final class Changelog {
 		if ( false === $text || ! preg_match( '/^== Changelog ==\s*\R(.*?)(?=^== [^\r\n]+ ==\s*$|\z)/ms', $text, $section ) ) {
 			return '';
 		}
-		$html = '';
-		$list = false;
+		$html     = '';
+		$list     = false;
+		$versions = 0;
 		foreach ( preg_split( '/\R/', trim( $section[1] ) ) as $line ) {
 			$line = trim( $line );
 			if ( '' === $line ) {
 				continue;
 			}
 			if ( preg_match( '/^= (.+) =$/', $line, $heading ) ) {
+				if ( ++$versions > 7 ) {
+					break; }
 				$html .= ( $list ? '</ul>' : '' ) . '<h3>' . esc_html( $heading[1] ) . '</h3>';
 				$list  = false;
-			} elseif ( str_starts_with( $line, '* ' ) ) {
-				$item       = substr( $line, 2 );
+			} elseif ( str_starts_with( $line, '* ' ) || str_starts_with( $line, '- ' ) ) {
+				$item       = str_replace( '**', '', substr( $line, 2 ) );
 				$categories = array(
 					'New'        => 'new',
 					'Neu'        => 'new',

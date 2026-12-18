@@ -16,7 +16,7 @@ function (blocks, element, i18n, components, blockEditor, serverSideRender) {
 	// WordPress exposes a legacy default component and, in newer versions, named exports.
 	var ServerSideRender = serverSideRender.ServerSideRender || serverSideRender.default || serverSideRender;
 	var attributes = {};
-	['source', 'layout', 'density', 'theme', 'title_herrnhuter', 'title_bible2', 'title_aolab', 'edition_herrnhuter', 'edition_bible2', 'translation_aolab'].forEach(/**
+	['heading_level', 'source', 'layout', 'density', 'theme', 'title_herrnhuter', 'title_bible2', 'title_aolab', 'edition_herrnhuter', 'edition_bible2', 'translation_aolab'].forEach(/**
 	 * Define an inheritable string attribute.
 	 * @param {string} key Selected property or setting identifier.
 	 * @returns {void} No return value.
@@ -105,7 +105,7 @@ function (blocks, element, i18n, components, blockEditor, serverSideRender) {
 						})
 					),
 					el(components.PanelBody, { title: __('Presentation', 'daily-scripture'), initialOpen: true },
-						[['layout', __('Layout', 'daily-scripture')], ['density', __('Spacing mode', 'daily-scripture')], ['theme', __('Color scheme', 'daily-scripture')]].map(/**
+						[['heading_level', __('Heading level', 'daily-scripture')], ['layout', __('Layout', 'daily-scripture')], ['density', __('Spacing mode', 'daily-scripture')], ['theme', __('Color scheme', 'daily-scripture')]].map(/**
 						 * Render one presentation selector.
 						 * @param {Array} setting Setting identifier and localized label.
 						 * @returns {Object} Value consumed by the calling editor or request handler.

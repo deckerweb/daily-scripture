@@ -1,5 +1,13 @@
 == Changelog ==
 
+= 1.3.0 =
+* Neu: Optionale lokale Versvorschau und automatische Bibelstellen-Links in Beiträgen und Seiten, mit deutscher und englischer Erkennung sowie gezielten Ausschlüssen.
+* Neu: Deutsche oder englische Bibelstellen direkt im Bibelstellen-Block und Shortcode eingeben.
+* Neu: Wählbare Überschriftenebenen unabhängig von der optischen Schriftgröße.
+* Neu: Textvorschlag für die WordPress-Datenschutzerklärung zu lokalen Lesungen, Vorschauen und Anbieter-Verbindungen.
+* Verbessert: Getrennte Einstellungsbereiche für Lesungen, Gestaltung, Dashboard und Sicherungen; vorhandene Einstellungen bleiben erhalten.
+* Verbessert: Plugin-Details und Newsletter-Links im Admin.
+
 = 1.2.0 =
 
 

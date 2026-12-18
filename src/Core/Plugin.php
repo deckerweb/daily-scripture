@@ -24,6 +24,8 @@ final class Plugin {
 	public function boot(): void {
 		load_plugin_textdomain( 'daily-scripture', false, dirname( plugin_basename( DAILY_SCRIPTURE_FILE ) ) . '/languages' );
 		( new Admin() )->register();
+		( new \Deckerweb\DailyScripture\Bible\VersePreview() )->register();
+		( new \Deckerweb\DailyScripture\Bible\ReferenceLinks() )->register();
 		( new \Deckerweb\DailyScripture\Bible\Passage() )->register();
 		add_action( 'switch_blog', array( \Deckerweb\DailyScripture\Bible\Library::class, 'clear_cache' ) );
 		( new Lifecycle() )->register();
@@ -61,6 +63,7 @@ final class Plugin {
 						'edition_bible2'     => '',
 						'translation_aolab'  => '',
 						'title_aolab'        => '',
+						'heading_level'      => '',
 						'layout'             => '',
 						'density'            => '',
 						'theme'              => '',

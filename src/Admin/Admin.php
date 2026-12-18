@@ -26,7 +26,9 @@ final class Admin {
 	 */
 	public function register(): void {
 		( new DesignStudio() )->register();
+		add_filter( 'plugin_row_meta', array( $this, 'metadata_links' ), 10, 2 );
 		add_filter( 'plugin_action_links_' . plugin_basename( DAILY_SCRIPTURE_FILE ), array( $this, 'action_links' ) );
+		add_filter( 'network_admin_plugin_action_links_' . plugin_basename( DAILY_SCRIPTURE_FILE ), array( $this, 'action_links' ) );
 		add_action( 'admin_enqueue_scripts', array( new PageChrome(), 'assets' ) );
 		( new DataDownloads() )->register();
 		add_action( 'admin_enqueue_scripts', array( new Documentation(), 'assets' ) );
@@ -50,6 +52,44 @@ final class Admin {
 	}
 
 	/**
+	 * Add the native updater-backed details dialog and localized newsletter link.
+	 *
+	 * @param array  $links Existing plugin metadata links.
+	 * @param string $file Plugin basename.
+	 * @return array Updated metadata for this plugin only.
+	 */
+	public function metadata_links( array $links, string $file ): array {
+		if ( plugin_basename( DAILY_SCRIPTURE_FILE ) !== $file ) {
+			return $links; }
+		if ( current_user_can( 'install_plugins' ) ) {
+			add_thickbox();
+			$url      = add_query_arg(
+				array(
+					'tab'       => 'plugin-information',
+					'plugin'    => 'daily-scripture',
+					'TB_iframe' => 'true',
+					'width'     => 600,
+					'height'    => 550,
+				),
+				network_admin_url( 'plugin-install.php' )
+			);
+			$details  = '<a class="thickbox open-plugin-details-modal" data-title="Daily Scripture" href="' . esc_url( $url ) . '">' . esc_html__( 'View details', 'daily-scripture' ) . '</a>';
+			$replaced = false;
+			foreach ( $links as &$link ) {
+				if ( str_contains( $link, 'open-plugin-details-modal' ) || str_contains( $link, '/en/plugins/daily-scripture/' ) ) {
+					$link     = $details;
+					$replaced = true;
+					break; }
+			}
+			unset( $link );
+			if ( ! $replaced ) {
+				$links[] = $details; }
+		}
+		$links[] = '<a href="' . esc_url( PageChrome::newsletter() ) . '">' . esc_html__( 'Newsletter', 'daily-scripture' ) . '</a>';
+		return $links;
+	}
+
+	/**
 	 * Require the same capability for every page and mutation.
 	 *
 	 * @return void
@@ -67,6 +107,14 @@ final class Admin {
 	 */
 	public function menu(): void {
 		add_menu_page( 'Daily Scripture', 'Daily Scripture', 'manage_options', 'daily-scripture', array( $this, 'settings_page' ), 'dashicons-book-alt', 58 );
+		add_submenu_page( 'daily-scripture', __( 'Readings & references', 'daily-scripture' ), __( 'Readings & references', 'daily-scripture' ), 'manage_options', 'daily-scripture', array( $this, 'settings_page' ) );
+		foreach ( array(
+			'design'    => __( 'Design', 'daily-scripture' ),
+			'dashboard' => __( 'Dashboard', 'daily-scripture' ),
+			'settings'  => __( 'Settings & backup', 'daily-scripture' ),
+		) as $section => $label ) {
+			add_submenu_page( 'daily-scripture', $label, $label, 'manage_options', 'daily-scripture-' . $section, array( $this, 'settings_page' ) );
+		}
 		add_submenu_page( 'daily-scripture', __( 'Data sources', 'daily-scripture' ), __( 'Data sources', 'daily-scripture' ), 'manage_options', 'daily-scripture-data', array( $this, 'data_page' ) );
 		add_submenu_page( 'daily-scripture', __( 'Shortcodes', 'daily-scripture' ), __( 'Shortcodes', 'daily-scripture' ), 'manage_options', 'daily-scripture-shortcodes', array( new Documentation(), 'shortcodes' ) );
 		add_submenu_page( 'daily-scripture', __( 'Help', 'daily-scripture' ), __( 'Help', 'daily-scripture' ), 'manage_options', 'daily-scripture-help', array( $this, 'help_page' ) );
@@ -82,7 +130,7 @@ final class Admin {
 			'daily_scripture',
 			DashboardReadings::OPTION,
 			array(
-				'sanitize_callback' => array( DashboardReadings::class, 'save_configuration' ),
+				'sanitize_callback' => array( $this, 'save_readings' ),
 				'type'              => 'array',
 			)
 		);
@@ -90,7 +138,7 @@ final class Admin {
 			'daily_scripture',
 			'daily_scripture_settings',
 			array(
-				'sanitize_callback' => array( $this, 'sanitize' ),
+				'sanitize_callback' => array( $this, 'save_settings' ),
 				'type'              => 'array',
 			)
 		);
@@ -110,10 +158,62 @@ final class Admin {
 			array(
 				'default_source'           => in_array( $input['default_source'] ?? '', array( 'herrnhuter', 'bible2', 'both', 'aolab' ), true ) ? $input['default_source'] : 'herrnhuter',
 				'dashboard_widget'         => empty( $input['dashboard_widget'] ) ? 0 : 1,
+				'verse_preview'            => empty( $input['verse_preview'] ) ? 0 : 1,
+				'auto_references'          => empty( $input['auto_references'] ) ? 0 : 1,
+				'preview_edition_de'       => in_array( $input['preview_edition_de'] ?? '', array( 'luther-1912', 'elberfelder-1905', 'menge-1939', 'schlachter-1951' ), true ) ? $input['preview_edition_de'] : 'luther-1912',
+				'preview_edition_en'       => in_array( $input['preview_edition_en'] ?? '', array( 'bsb-2026', 'webbritish-2020' ), true ) ? $input['preview_edition_en'] : 'webbritish-2020',
 				'bibleserver_translation'  => isset( ReferenceLink::translations()[ $code ] ) ? $code : 'LUT',
 				'remove_data_on_uninstall' => empty( $input['remove_data_on_uninstall'] ) ? 0 : 1,
 			)
 		);
+	}
+
+	/**
+	 * Save only the active section, preserving current values on every other page.
+	 * WordPress checks capabilities and options.php's nonce before this callback.
+	 *
+	 * @param mixed $input Submitted option values.
+	 * @return array Complete sanitized website settings.
+	 */
+	public function save_settings( $input ): array {
+		$input   = is_array( $input ) ? $input : array();
+		$section = self::posted_section();
+		if ( '' === $section || 'all' === $section ) {
+			return $this->sanitize( $input ); }
+		$source  = array( 'default_source', 'title_herrnhuter', 'title_bible2', 'title_aolab', 'bibleserver_translation', 'verse_preview', 'auto_references', 'preview_edition_de', 'preview_edition_en' );
+		$keys    = array(
+			'readings'  => $source,
+			'dashboard' => array( 'dashboard_widget' ),
+			'settings'  => array( 'remove_data_on_uninstall' ),
+			'design'    => array_diff( array_keys( Presentation::defaults() ), $source ),
+		);
+		$allowed = array_fill_keys( $keys[ $section ] ?? array(), true );
+		$clean   = $this->sanitize( $input );
+		return array_merge( Settings::all(), array_intersect_key( $clean, $allowed ) );
+	}
+
+	/**
+	 * Preserve dashboard definitions when another settings section is submitted.
+	 *
+	 * @param mixed $input Submitted dashboard definitions.
+	 * @return array Saved or validated definitions.
+	 */
+	public function save_readings( $input ): array {
+		return in_array( self::posted_section(), array( 'dashboard', 'all', '' ), true ) ? DashboardReadings::save_configuration( $input ) : DashboardReadings::all();
+	}
+
+	/**
+	 * Identify the section of a nonce-protected Settings API submission.
+	 *
+	 * @return string Validated section; all marks a deliberately staged full import.
+	 */
+	private static function posted_section(): string {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- options.php validates the nonce before registered sanitizers run.
+		if ( isset( $_POST['ds_import_all'] ) && '1' === $_POST['ds_import_all'] ) {
+			return 'all'; }
+		$section = isset( $_POST['ds_settings_section'] ) && is_string( $_POST['ds_settings_section'] ) ? sanitize_key( wp_unslash( $_POST['ds_settings_section'] ) ) : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		return in_array( $section, array( 'readings', 'design', 'dashboard', 'settings' ), true ) ? $section : '';
 	}
 
 	/**
@@ -123,7 +223,11 @@ final class Admin {
 	 */
 	public function settings_page(): void {
 		$this->authorize();
-		( new DesignStudio() )->page();
+		// Read-only routing; saving is separately protected by the WordPress Settings API.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$page    = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		$section = str_replace( 'daily-scripture-', '', $page );
+		( new DesignStudio() )->page( $section );
 	}
 
 	/**

@@ -1,4 +1,4 @@
-# Mehrsprachige Seiten · Daily Scripture 1.2.0
+# Mehrsprachige Seiten · Daily Scripture 1.3.0
 
 [Anleitung](Deutsch.md) · [FAQ](FAQ-Deutsch.md) · [English](Multilingual-pages.md)
 

@@ -19,7 +19,7 @@ final class Passage {
 	}
 	/** Register the editor-only script and REST-validated block attributes. @return void */
 	public function block(): void {
-		wp_register_script( 'daily-scripture-passage', DAILY_SCRIPTURE_URL . 'assets/passage-block.js', array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-server-side-render' ), DAILY_SCRIPTURE_VERSION, true );
+		wp_register_script( 'daily-scripture-passage', DAILY_SCRIPTURE_URL . 'assets/passage-block.js', array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-server-side-render', 'wp-api-fetch' ), DAILY_SCRIPTURE_VERSION, true );
 		wp_set_script_translations( 'daily-scripture-passage', 'daily-scripture', dirname( DAILY_SCRIPTURE_FILE ) . '/languages' );
 		/**
 		* Expose the reviewed edition label to passage editor controls.
@@ -39,12 +39,14 @@ final class Passage {
 		);
 		$attributes    = array();
 		foreach ( array(
-			'translation' => 'luther-1912',
-			'book'        => 'JOH',
-			'title'       => '',
-			'layout'      => '',
-			'theme'       => '',
-			'density'     => '',
+			'reference'     => '',
+			'heading_level' => '',
+			'translation'   => 'luther-1912',
+			'book'          => 'JOH',
+			'title'         => '',
+			'layout'        => '',
+			'theme'         => '',
+			'density'       => '',
 		) as $key => $default ) {
 			$attributes[ $key ] = array(
 				'type'    => 'string',
@@ -111,15 +113,17 @@ final class Passage {
 		( new \Deckerweb\DailyScripture\Core\Plugin() )->styles();
 		$attributes = is_array( $attributes ) ? $attributes : array();
 		$defaults   = array(
-			'translation' => 'luther-1912',
-			'book'        => 'JOH',
-			'chapter'     => 3,
-			'from'        => 16,
-			'to'          => 16,
-			'title'       => '',
-			'layout'      => '',
-			'theme'       => '',
-			'density'     => '',
+			'reference'     => '',
+			'heading_level' => '',
+			'translation'   => 'luther-1912',
+			'book'          => 'JOH',
+			'chapter'       => 3,
+			'from'          => 16,
+			'to'            => 16,
+			'title'         => '',
+			'layout'        => '',
+			'theme'         => '',
+			'density'       => '',
 		);
 		$args       = array_intersect_key( array_merge( $defaults, $attributes ), $defaults );
 		if ( ! array_key_exists( 'to', $attributes ) ) {
@@ -133,6 +137,8 @@ final class Passage {
 				if ( ! preg_match( '/^[1-9]\d{0,2}$/D', (string) $args[ $key ] ) ) {
 					throw new \RuntimeException( esc_html__( 'Chapter and verse numbers must be positive integers.', 'daily-scripture' ) ); }
 			}
+			if ( '' !== trim( (string) $args['reference'] ) ) {
+				$args = array_merge( $args, ReferenceParser::parse( (string) $args['reference'] ) ); }
 			$edition   = TranslationManager::edition( (string) $args['translation'] );
 			$book      = strtoupper( (string) $args['book'] );
 			$verses    = ( new Library() )->passage( (string) $args['translation'], $book, (int) $args['chapter'], (int) $args['from'], (int) $args['to'] );
@@ -140,10 +146,10 @@ final class Passage {
 			$title     = Presentation::sanitize_heading( (string) $args['title'] );
 			$title     = '' === $title ? $reference : $title;
 			$style     = Presentation::resolve( array_merge( $args, array_intersect_key( $attributes, Presentation::defaults() ) ), $admin ?? false );
-			$html      = '<div class="' . esc_attr( $style['classes'] ) . '" style="' . esc_attr( $style['style'] ) . '" data-ds-component="1" data-source="passage"><section class="daily-scripture__source"><header class="daily-scripture__header"><h3 class="daily-scripture__title">' . esc_html( $title ) . '</h3></header><div class="daily-scripture__verses"><blockquote class="daily-scripture__item" lang="' . esc_attr( $edition['language'] ?? 'de' ) . '">';
+			$html      = '<div class="' . esc_attr( $style['classes'] ) . '" style="' . esc_attr( $style['style'] ) . '" data-ds-component="1" data-source="passage"><section class="daily-scripture__source"><header class="daily-scripture__header"><' . esc_attr( $style['heading_level'] ) . ' class="daily-scripture__title">' . esc_html( $title ) . '</' . esc_attr( $style['heading_level'] ) . '></header><div class="daily-scripture__verses"><blockquote class="daily-scripture__item" lang="' . esc_attr( $edition['language'] ?? 'de' ) . '">';
 			foreach ( $verses as $number => $text ) {
 				$html .= '<p class="daily-scripture__text"><sup>' . esc_html( (string) $number ) . '</sup> ' . esc_html( $text ) . '</p>'; }
-			$html .= '<cite class="daily-scripture__reference"><a href="' . esc_url( ReferenceLink::url( $reference ) ) . '">' . esc_html( $reference ) . '</a></cite></blockquote></div>';
+			$html .= '<cite class="daily-scripture__reference"><a href="' . esc_url( ReferenceLink::url( $reference ) ) . '"' . VersePreview::attributes( $reference, (string) $args['translation'] ) . '>' . esc_html( $reference ) . '</a></cite></blockquote></div>';
 			if ( null === $credits ) {
 				$html .= '<footer class="daily-scripture__meta">' . ReadingCredits::edition_html( (string) $args['translation'] ) . '</footer>';
 			} else {

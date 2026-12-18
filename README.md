@@ -8,11 +8,15 @@
 
 Daily Scripture adds daily readings, selected Bible passages and personal dashboard widgets to your WordPress website. Choose your sources, shape the design and display readings with Gutenberg, shortcodes, Elementor or Bricks. Website features also work in Multisite, with an additional Network Admin reading view.
 
-**Version:** 1.2.0 · **Requires:** WordPress 6.6+ / PHP 8.1+ · **License:** GPL-2.0-or-later
+**Version:** 1.3.0 · **Requires:** WordPress 6.6+ / PHP 8.1+ · **License:** GPL-2.0-or-later
 
 [Download](https://github.com/deckerweb/daily-scripture/releases/latest) · [User guide](https://deckerwebplugins.com/docs/en/daily-scripture/guide/) · [Deutsch](README-de.md)
 
-## New in 1.2.0
+## New in 1.3.0
+
+Local Bible previews, optional reference links in prose and quick German/English passage input. Readings, design, dashboard and backups now have their own settings areas. [How to use references](docs/Bible-references-and-previews.md).
+
+Daily readings in German and English:
 
 Use German and English annual packages side by side, assign editions explicitly to the page language and optionally integrate with Polylang/WPML. The Bible library includes **four German and two English Bibles: BSB and WEB British**. The independent **AO Lab daily verse** uses a selectable local Bible edition; two dashboard editions show the same daily reference in different translations.
 
@@ -128,7 +132,7 @@ The [English guide](https://deckerwebplugins.com/docs/en/daily-scripture/guide/)
 
 ## Dashboard readings and color picker
 
-Define available readings in **Daily Scripture → Design → Dashboard**: Die Losungen, Bible 2.0 and up to six passages from installed local Bible editions (up to 50 verses in one chapter). Save the website settings, then open **Display options** in the widget. Select one or more readings and use **Move up / Move down** to order them. Without JavaScript, numeric positions remain available. No configured readings produces a quiet notice; missing yearly data or an unavailable edition is reported per reading. Personal choices do not change website output. Full JSON settings exports include the reading definitions; design-only and older exports leave them unchanged. Install the required editions on the destination website before saving imported passage definitions.
+Define available readings in **Daily Scripture → Dashboard**: Die Losungen, Bible 2.0 and up to six passages from installed local Bible editions (up to 50 verses in one chapter). Save the website settings, then open **Display options** in the widget. Select one or more readings and use **Move up / Move down** to order them. Without JavaScript, numeric positions remain available. No configured readings produces a quiet notice; missing yearly data or an unavailable edition is reported per reading. Personal choices do not change website output. Full JSON settings exports include the reading definitions; design-only and older exports leave them unchanged. Install the required editions on the destination website before saving imported passage definitions.
 
 The Network Admin widget uses a personally selected active website in the current network and visibly names it. When only the main website is active, it is used automatically. With multiple active websites or network activation, select the source website; save once after changing it to load its configured readings, then choose your personal selection. An unavailable previous website falls back with a notice. The network widget is available when the plugin is active on the main website or network-wide; activation only on a subsite does not load it in Network Admin. The website widget switch affects that website's dashboard; the network reading view is independent. Website choices are paginated in groups of 50. No separate network Bible storage is created.
 
@@ -191,6 +195,14 @@ Selection data and convention: [AO Lab](https://bible.helloao.org/docs/reference
 
 ## Changelog
 
+### 1.3.0
+- **New:** Optional local verse previews and automatic Bible reference links in posts and pages, with German and English recognition and editorial exclusions.
+- **New:** Quick German/English reference entry in the Bible passage block and shortcode.
+- **New:** Selectable heading levels independent of visual font size.
+- **New:** A WordPress privacy-policy text suggestion for local readings, previews and provider connections.
+- **Improved:** Separate settings areas for readings, design, dashboard and backups, preserving existing settings.
+- **Improved:** Plugin details and newsletter links in the administration.
+
 ### 1.2.0
 
 
@@ -234,11 +246,6 @@ Selection data and convention: [AO Lab](https://bible.helloao.org/docs/reference
 - **Fixed:** Stricter bulk-update package checks and isolated Multisite data cleanup; settings are retained by default.
 - **Misc:** English interface and informal/formal German; updated documentation and local update artwork.
 
-### 0.17.0
-
-Unreleased intermediate version; included in version 1.0.0.
-
-- **New:** Read-only Site Health check for annual data readiness and a compact diagnostic report.
 
 ## Author and project
 
@@ -256,3 +263,5 @@ Banner typeface: **Manrope**, Copyright 2018 The Manrope Project Authors, [SIL O
 
 Leading `/…:/` introduction markers in Die Losungen are displayed in italics without visible slashes; wording and stored originals remain unchanged. **Help → Support diagnostics** offers a copyable local technical report. The same information appears under **Tools → Site Health → Info**: component versions, installation mode, extensions, installed years and safe codes from source checks still in the temporary cache. No new connection is tested and nothing is sent automatically. Since WordPress 6.9, the native Command Palette automatically includes accessible plugin menus; no extra Daily Scripture commands are registered. WordPress 6.6–6.8 retains the regular plugin menus.
 
+
+[Newsletter](https://deckerwebplugins.com/newsletter/?source=daily-scripture&platform=github&lang=en)

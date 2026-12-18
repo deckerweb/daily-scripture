@@ -68,9 +68,10 @@ final class PassageSettings {
 		}
 		unset( $field );
 		foreach ( array(
-			'layout'  => __( 'Layout', 'daily-scripture' ),
-			'density' => __( 'Spacing mode', 'daily-scripture' ),
-			'theme'   => __( 'Color scheme', 'daily-scripture' ),
+			'heading_level' => __( 'Heading level', 'daily-scripture' ),
+			'layout'        => __( 'Layout', 'daily-scripture' ),
+			'density'       => __( 'Spacing mode', 'daily-scripture' ),
+			'theme'         => __( 'Color scheme', 'daily-scripture' ),
 		) as $key => $label ) {
 			$fields[ $key ] = array(
 				'label'   => $label,

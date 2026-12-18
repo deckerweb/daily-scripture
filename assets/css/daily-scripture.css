@@ -15,7 +15,7 @@
  .daily-scripture[data-ds-component].daily-scripture--theme-auto { --ds-bg:#17212b; --ds-text:#edf2f7; --ds-accent:#8bd6ee; --ds-border:#4b5e70; }
 }
 .daily-scripture[data-ds-component].daily-scripture--density-compact { --ds-pad:.6em; --ds-gap:.5em; }
-.daily-scripture[data-ds-component] :where(section,header,footer,div,h3,p,blockquote,cite,time,details,summary,a) {
+.daily-scripture[data-ds-component] :where(section,header,footer,div,h2,h3,h4,h5,h6,p,blockquote,cite,time,details,summary,a) {
  box-sizing:border-box!important; float:none!important; position:static!important; inset:auto!important;
  transform:none!important; height:auto!important; min-height:0!important; max-height:none!important;
  width:auto!important; min-width:0!important; max-width:none!important; margin:0!important; padding:0!important;
@@ -112,7 +112,7 @@
 /* Theme typography safeguards apply outside native builders. Builder engines
    own typography priority inside their scoped element; geometry stays protected. */
 .daily-scripture[data-ds-component]:not([data-ds-builder]) { font:normal 1rem/1.55 system-ui,sans-serif!important; text-align:start!important; }
-.daily-scripture[data-ds-component]:not([data-ds-builder]) :where(section,header,footer,div,h3,p,blockquote,cite,time,details,summary,a) { letter-spacing:normal!important; text-transform:none!important; text-align:start!important; font-family:inherit!important; }
+.daily-scripture[data-ds-component]:not([data-ds-builder]) :where(section,header,footer,div,h2,h3,h4,h5,h6,p,blockquote,cite,time,details,summary,a) { letter-spacing:normal!important; text-transform:none!important; text-align:start!important; font-family:inherit!important; }
 .daily-scripture[data-ds-component]:not([data-ds-builder]) .daily-scripture__title { font-size:var(--ds-heading-size)!important; line-height:1.2!important; font-weight:700!important; font-style:normal!important; }
 .daily-scripture[data-ds-component]:not([data-ds-builder]) .daily-scripture__date { font-size:var(--ds-date-size)!important; line-height:1.4!important; font-weight:400!important; }
 .daily-scripture[data-ds-component]:not([data-ds-builder]) .daily-scripture__item { font:inherit!important; }

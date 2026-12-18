@@ -18,7 +18,14 @@ final class Presentation {
 	 */
 	public static function choices(): array {
 		return array(
-			'layout'       => array(
+			'heading_level' => array(
+				'h2' => 'H2',
+				'h3' => 'H3',
+				'h4' => 'H4',
+				'h5' => 'H5',
+				'h6' => 'H6',
+			),
+			'layout'        => array(
 				'card'      => __( 'Card', 'daily-scripture' ),
 				'minimal'   => __( 'Plain', 'daily-scripture' ),
 				'accent'    => __( 'Accent bar', 'daily-scripture' ),
@@ -30,17 +37,17 @@ final class Presentation {
 				'journal'   => __( 'Journal', 'daily-scripture' ),
 				'quiet'     => __( 'Quiet focus', 'daily-scripture' ),
 			),
-			'density'      => array(
+			'density'       => array(
 				'standard' => __( 'Standard', 'daily-scripture' ),
 				'compact'  => __( 'Compact – sidebar / footer', 'daily-scripture' ),
 			),
-			'theme'        => array(
+			'theme'         => array(
 				'light'  => __( 'Light', 'daily-scripture' ),
 				'dark'   => __( 'Dark', 'daily-scripture' ),
 				'auto'   => __( 'Automatic (device setting)', 'daily-scripture' ),
 				'custom' => __( 'Custom colors', 'daily-scripture' ),
 			),
-			'heading_size' => array(
+			'heading_size'  => array(
 				'small'  => __( 'Small', 'daily-scripture' ),
 				'medium' => __( 'Medium', 'daily-scripture' ),
 				'large'  => __( 'Large', 'daily-scripture' ),
@@ -82,6 +89,7 @@ final class Presentation {
 			'density'          => 'standard',
 			'theme'            => 'light',
 			'heading_size'     => 'large',
+			'heading_level'    => 'h3',
 			'color_background' => '#ffffff',
 			'color_text'       => '#202b36',
 			'color_accent'     => '#245c73',
@@ -271,9 +279,10 @@ final class Presentation {
 			$style   .= '--ds-admin-accent:' . ( $accent ? $accent : '#2271b1' ) . ';';
 		}
 		return array(
-			'classes' => $classes,
-			'style'   => $style,
-			'format'  => '' !== $options['date_format'] ? $options['date_format'] : get_option( 'date_format', 'F j, Y' ),
+			'heading_level' => $options['heading_level'],
+			'classes'       => $classes,
+			'style'         => $style,
+			'format'        => '' !== $options['date_format'] ? $options['date_format'] : get_option( 'date_format', 'F j, Y' ),
 		);
 	}
 }

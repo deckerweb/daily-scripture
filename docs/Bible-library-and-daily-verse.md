@@ -1,4 +1,4 @@
-# Bible library and AO Lab daily verse · Daily Scripture 1.2.0
+# Bible library and AO Lab daily verse · Daily Scripture 1.3.0
 
 [User guide](English.md) · [FAQ](FAQ-English.md) · [Deutsch](Bibelbibliothek-und-Tagesvers.md)
 

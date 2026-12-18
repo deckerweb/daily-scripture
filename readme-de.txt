@@ -1,10 +1,10 @@
 === Daily Scripture ===
 Contributors: deckerweb
 Tags: bible, scripture, daily, shortcode, block
-Tested up to: 7.1
+Tested up to: 7.2
 Requires at least: 6.6
 Requires PHP: 8.1
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Tägliche Verse und eigene Bibelstellen. Lokal gespeichert, mit Vorschau, zehn L
 
 Daily Scripture ergänzt deine WordPress-Website um tägliche Lesungen, ausgewählte Bibelstellen und persönliche Dashboard-Widgets. Wähle deine Quellen, gestalte die Ausgabe und zeige Lesungen mit Gutenberg, Shortcodes, Elementor oder Bricks an. Die Website-Funktionen sind auch in Multisite nutzbar, ergänzt um eine Leseansicht im Network Admin.
 
-**Version:** 1.2.0 · **Voraussetzungen:** WordPress 6.6+ / PHP 8.1+ · **Lizenz:** GPL-2.0-or-later
+**Version:** 1.3.0 · **Voraussetzungen:** WordPress 6.6+ / PHP 8.1+ · **Lizenz:** GPL-2.0-or-later
 
 [Download](https://github.com/deckerweb/daily-scripture/releases/latest) · [Anleitung](https://deckerwebplugins.com/docs/de/daily-scripture/guide/) · [English](README.md)
 
@@ -140,7 +140,7 @@ Die [deutsche Anleitung](https://deckerwebplugins.com/docs/de/daily-scripture/gu
 
 == Dashboard-Lesungen und Farbwähler ==
 
-Lege unter **Daily Scripture → Gestaltung → Dashboard** die angebotenen Lesungen fest: Die Losungen, Bible 2.0 und bis zu sechs Bibelstellen aus lokal installierten Ausgaben (bis zu 50 Verse innerhalb eines Kapitels). Speichere die Website-Einstellungen und öffne im Widget **Ansicht anpassen**. Wähle eine oder mehrere Lesungen und ändere ihre Reihenfolge mit **Nach oben / Nach unten**. Ohne JavaScript stehen Positionsfelder bereit. Ohne eingerichtete Lesungen erscheint ein zurückhaltender Hinweis; fehlende Jahresdaten oder Bibelausgaben werden je Lesung angezeigt. Persönliche Auswahl und Reihenfolge ändern die öffentliche Ausgabe nicht. Vollständige JSON-Sicherungen enthalten die Lesungsdefinitionen; reine Designs und ältere Sicherungen lassen sie unverändert. Installiere benötigte Ausgaben auf der Zielwebsite, bevor du importierte Bibelstellen speicherst.
+Lege unter **Daily Scripture → Dashboard** die angebotenen Lesungen fest: Die Losungen, Bible 2.0 und bis zu sechs Bibelstellen aus lokal installierten Ausgaben (bis zu 50 Verse innerhalb eines Kapitels). Speichere die Website-Einstellungen und öffne im Widget **Ansicht anpassen**. Wähle eine oder mehrere Lesungen und ändere ihre Reihenfolge mit **Nach oben / Nach unten**. Ohne JavaScript stehen Positionsfelder bereit. Ohne eingerichtete Lesungen erscheint ein zurückhaltender Hinweis; fehlende Jahresdaten oder Bibelausgaben werden je Lesung angezeigt. Persönliche Auswahl und Reihenfolge ändern die öffentliche Ausgabe nicht. Vollständige JSON-Sicherungen enthalten die Lesungsdefinitionen; reine Designs und ältere Sicherungen lassen sie unverändert. Installiere benötigte Ausgaben auf der Zielwebsite, bevor du importierte Bibelstellen speicherst.
 
 Das Network-Admin-Widget verwendet eine persönlich gewählte aktive Website des aktuellen Netzwerks und nennt diese sichtbar. Ist nur die Hauptwebsite aktiv, wird sie automatisch verwendet. Bei mehreren aktiven Websites oder Netzwerkaktivierung kannst du die Bezugswebsite wählen: Speichere nach dem Wechsel einmal, um deren Lesungen zu laden, und triff danach deine persönliche Auswahl. Ist die bisherige Website nicht mehr verfügbar, folgt ein Hinweis und eine Ersatzwebsite. Das Widget steht im Network Admin bei Aktivierung auf der Hauptwebsite oder im Netzwerk bereit; eine ausschließliche Unterwebsite-Aktivierung lädt es dort nicht. Der Website-Widget-Schalter betrifft das Dashboard dieser Website; die Netzwerk-Leseansicht ist unabhängig. Die Website-Auswahl wird in Gruppen von 50 angeboten. Es entsteht keine zusätzliche Netzwerk-Bibeltextdatenhaltung.
 
@@ -202,6 +202,14 @@ Auswahldaten und Verfahren: [AO Lab](https://bible.helloao.org/docs/reference/da
 
 == Changelog ==
 
+= 1.3.0 =
+* Neu: Optionale lokale Versvorschau und automatische Bibelstellen-Links in Beiträgen und Seiten, mit deutscher und englischer Erkennung sowie gezielten Ausschlüssen.
+* Neu: Deutsche oder englische Bibelstellen direkt im Bibelstellen-Block und Shortcode eingeben.
+* Neu: Wählbare Überschriftenebenen unabhängig von der optischen Schriftgröße.
+* Neu: Textvorschlag für die WordPress-Datenschutzerklärung zu lokalen Lesungen, Vorschauen und Anbieter-Verbindungen.
+* Verbessert: Getrennte Einstellungsbereiche für Lesungen, Gestaltung, Dashboard und Sicherungen; vorhandene Einstellungen bleiben erhalten.
+* Verbessert: Plugin-Details und Newsletter-Links im Admin.
+
 = 1.2.0 =
 
 
@@ -245,11 +253,6 @@ Auswahldaten und Verfahren: [AO Lab](https://bible.helloao.org/docs/reference/da
 * **Behoben:** Strengere Paketprüfung bei Sammelupdates und getrennte Datenbereinigung in Multisite; Einstellungen bleiben standardmäßig erhalten.
 * **Sonstiges:** Englische Oberfläche sowie deutsche Du-/Sie-Fassungen; aktualisierte Dokumentation und lokale Updategrafiken.
 
-= 0.17.0 =
-
-Unveröffentlichte Zwischenversion; in Version 1.0.0 enthalten.
-
-* **Neu:** Rein lesende Website-Zustand-Prüfung für Jahresdaten und ein kompakter Diagnosebericht.
 
 == Autor und Projekt ==
 

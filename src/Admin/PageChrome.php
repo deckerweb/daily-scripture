@@ -12,14 +12,14 @@ defined( 'ABSPATH' ) || exit;
 /** Keep every plugin screen within one consistent visual shell. */
 final class PageChrome {
 	/**
-	 * Enqueue shared styles only for the five plugin screens.
+	 * Enqueue shared styles only for plugin administration screens.
 	 *
 	 * @param string $hook Current screen hook.
 	 * @return void
 	 */
 	public function assets( string $hook ): void {
 		$hooks = array( 'toplevel_page_daily-scripture' );
-		foreach ( array( 'data', 'bibles', 'shortcodes', 'help' ) as $page ) {
+		foreach ( array( 'design', 'dashboard', 'settings', 'data', 'bibles', 'shortcodes', 'help' ) as $page ) {
 			$hooks[] = 'daily-scripture_page_daily-scripture-' . $page;
 		}
 		if ( in_array( $hook, $hooks, true ) ) {
@@ -47,7 +47,10 @@ final class PageChrome {
 	 */
 	public static function header( string $page, string $title, string $intro ): void {
 		$pages = array(
-			'daily-scripture'            => __( 'Design', 'daily-scripture' ),
+			'daily-scripture'            => __( 'Readings & references', 'daily-scripture' ),
+			'daily-scripture-design'     => __( 'Design', 'daily-scripture' ),
+			'daily-scripture-dashboard'  => __( 'Dashboard', 'daily-scripture' ),
+			'daily-scripture-settings'   => __( 'Settings & backup', 'daily-scripture' ),
 			'daily-scripture-data'       => __( 'Data sources', 'daily-scripture' ),
 			'daily-scripture-bibles'     => __( 'Bible library', 'daily-scripture' ),
 			'daily-scripture-shortcodes' => __( 'Shortcodes', 'daily-scripture' ),
@@ -61,13 +64,26 @@ final class PageChrome {
 		echo '</nav>';
 	}
 
+	/** Build the admin-language newsletter URL using the shared reference contract. @return string */
+	public static function newsletter(): string {
+		$language = Changelog::is_german() ? 'de' : 'en';
+		return add_query_arg(
+			array(
+				'source'   => 'daily-scripture',
+				'platform' => 'website',
+				'lang'     => $language,
+			),
+			'https://deckerwebplugins.com/' . $language . '/newsletter/'
+		);
+	}
+
 	/**
 	 * Render plugin credits, clearly separate from Bible text attribution.
 	 *
 	 * @return void
 	 */
 	public static function footer(): void {
-		echo '<footer class="ds-admin-footer" aria-label="' . esc_attr__( 'About the plugin', 'daily-scripture' ) . '"><div><strong>Daily Scripture</strong> <span>' . esc_html__( 'Version', 'daily-scripture' ) . ' ' . esc_html( DAILY_SCRIPTURE_VERSION ) . '</span> · <a href="' . esc_url( Changelog::url() ) . '" data-ds-changelog>' . esc_html__( 'Changelog', 'daily-scripture' ) . '</a> · <a href="' . esc_url( 'https://deckerwebplugins.com/docs/' . ( Changelog::is_german() ? 'de' : 'en' ) . '/daily-scripture/guide/' ) . '">' . esc_html__( 'Documentation', 'daily-scripture' ) . '</a><p>' . esc_html__( 'Words to brighten your day.', 'daily-scripture' ) . '</p></div><div><span>© ' . esc_html( wp_date( 'Y' ) ) . ' <a href="' . esc_url( 'https://deckerwebplugins.com/' . ( Changelog::is_german() ? 'de' : 'en' ) . '/' ) . '">David Decker · deckerweb</a></span><a href="' . esc_url( 'https://deckerwebplugins.com/' . ( Changelog::is_german() ? 'de' : 'en' ) . '/plugins/daily-scripture/' ) . '">' . esc_html__( 'Plugin website', 'daily-scripture' ) . '</a></div></footer>';
+		echo '<footer class="ds-admin-footer" aria-label="' . esc_attr__( 'About the plugin', 'daily-scripture' ) . '"><div><strong>Daily Scripture</strong> <span>' . esc_html__( 'Version', 'daily-scripture' ) . ' ' . esc_html( DAILY_SCRIPTURE_VERSION ) . '</span> · <a href="' . esc_url( Changelog::url() ) . '" data-ds-changelog>' . esc_html__( 'Changelog', 'daily-scripture' ) . '</a> · <a href="' . esc_url( 'https://deckerwebplugins.com/docs/' . ( Changelog::is_german() ? 'de' : 'en' ) . '/daily-scripture/guide/' ) . '">' . esc_html__( 'Documentation', 'daily-scripture' ) . '</a><p>' . esc_html__( 'Words to brighten your day.', 'daily-scripture' ) . '</p></div><div><span>© ' . esc_html( wp_date( 'Y' ) ) . ' <a href="' . esc_url( 'https://deckerwebplugins.com/' . ( Changelog::is_german() ? 'de' : 'en' ) . '/' ) . '">David Decker · deckerweb</a></span><a href="' . esc_url( 'https://deckerwebplugins.com/' . ( Changelog::is_german() ? 'de' : 'en' ) . '/plugins/daily-scripture/' ) . '">' . esc_html__( 'Plugin website', 'daily-scripture' ) . '</a><a href="https://github.com/deckerweb/daily-scripture">' . esc_html__( 'GitHub repository', 'daily-scripture' ) . '</a><a href="' . esc_url( self::newsletter() ) . '">' . esc_html__( 'Newsletter', 'daily-scripture' ) . '</a></div></footer>';
 		Changelog::dialog();
 	}
 }

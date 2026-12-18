@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Daily Scripture 1.2.0\n"
+"Project-Id-Version: Daily Scripture 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/deckerweb/daily-scripture/issues\n"
 "Last-Translator: David Decker – DECKERWEB\n"
 "Language-Team: German\n"
@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-10-21T14:21:03+00:00\n"
-"PO-Revision-Date: 2026-11-09 11:00+0100\n"
+"PO-Revision-Date: 2026-12-18 08:00+0100\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: daily-scripture\n"
 "Language: de_DE_formal\n"
@@ -619,7 +619,8 @@ msgstr "Ungültiger Bibelspeicher."
 msgid "Bible data is damaged or outdated. Please reinstall the edition."
 msgstr "Bibeldaten beschädigt oder veraltet. Bitte erneut installieren."
 
-#: src/Bible/Library.php:294 src/Admin/DashboardReadings.php:126
+#: src/Bible/Library.php:294 src/Bible/ReferenceParser.php:148
+#: src/Admin/DashboardReadings.php:126
 msgid "Please choose a valid passage of up to 50 verses within one chapter."
 msgstr "Bitte eine gültige Bibelstelle mit höchstens 50 Versen innerhalb eines Kapitels wählen."
 
@@ -647,11 +648,11 @@ msgstr "Die gewählte Bibelstelle ist in dieser Textfassung nicht vollständig v
 msgid "The Bible edition could not be deleted."
 msgstr "Die Bibelausgabe konnte nicht gelöscht werden."
 
-#: src/Bible/Passage.php:130
+#: src/Bible/Passage.php:134
 msgid "Invalid passage setting."
 msgstr "Ungültige Bibelstellen-Einstellung."
 
-#: src/Bible/Passage.php:134
+#: src/Bible/Passage.php:138
 msgid "Chapter and verse numbers must be positive integers."
 msgstr "Kapitel und Verse müssen positive ganze Zahlen sein."
 
@@ -663,109 +664,108 @@ msgstr "Dieser Seitensprache ist keine Jahresausgabe zugeordnet. Legen Sie die Z
 msgid "No approved local data is available for this date."
 msgstr "Für dieses Datum sind keine freigegebenen lokalen Daten verfügbar."
 
-#: src/Core/Renderer.php:82
+#: src/Core/Renderer.php:83
 msgid "Find more information here."
 msgstr "Weitere Informationen finden Sie hier."
 
-#: src/Core/Renderer.php:86 src/Admin/Changelog.php:103
-#: assets/color-picker.js:102 includes/deckerweb-plugin-library/src/I18n.php
+#: src/Core/Renderer.php:87 src/Admin/Changelog.php:106
+#: assets/color-picker.js:102
 msgid "Close"
 msgstr "Schließen"
 
-#: src/Core/Renderer.php:86
+#: src/Core/Renderer.php:87
 msgid "Copyright and license notices"
 msgstr "Copyright und Lizenzhinweise"
 
-#: src/Core/Renderer.php:88
+#: src/Core/Renderer.php:89
 msgid "Bible references compiled by the “Bible 2.0” project"
 msgstr "Zusammenstellung der Bibelstellen durch das Projekt „Bible 2.0“"
 
-#: src/Core/Renderer.php:88
+#: src/Core/Renderer.php:89
 msgid "License information"
 msgstr "Lizenzinformationen"
 
-#: src/Core/Presentation.php:22
+#: src/Core/Presentation.php:29
 msgid "Card"
 msgstr "Karte"
 
-#: src/Core/Presentation.php:23
+#: src/Core/Presentation.php:30
 msgid "Plain"
 msgstr "Schlicht"
 
-#: src/Core/Presentation.php:24
+#: src/Core/Presentation.php:31
 msgid "Accent bar"
 msgstr "Akzentleiste"
 
-#: src/Core/Presentation.php:25
+#: src/Core/Presentation.php:32
 msgid "Reading columns"
 msgstr "Lesespalten"
 
-#: src/Core/Presentation.php:26
+#: src/Core/Presentation.php:33
 msgid "Reading sheet"
 msgstr "Leseblatt"
 
-#: src/Core/Presentation.php:27
+#: src/Core/Presentation.php:34
 msgid "Title band"
 msgstr "Titelband"
 
-#: src/Core/Presentation.php:28
+#: src/Core/Presentation.php:35
 msgid "Outline"
 msgstr "Kontur"
 
-#: src/Core/Presentation.php:29
+#: src/Core/Presentation.php:36
 msgid "Split verses"
 msgstr "Geteilte Verse"
 
-#: src/Core/Presentation.php:30
+#: src/Core/Presentation.php:37
 msgid "Journal"
 msgstr "Journal"
 
-#: src/Core/Presentation.php:31
+#: src/Core/Presentation.php:38
 msgid "Quiet focus"
 msgstr "Ruhepol"
 
-#: src/Core/Presentation.php:34 assets/passage-block.js:48
-#: includes/deckerweb-plugin-library/src/I18n.php
+#: src/Core/Presentation.php:41 assets/passage-block.js:57
 msgid "Standard"
 msgstr "Standard"
 
-#: src/Core/Presentation.php:35
+#: src/Core/Presentation.php:42
 msgid "Compact – sidebar / footer"
 msgstr "Kompakt – Seitenleiste / Fußbereich"
 
-#: src/Core/Presentation.php:38 assets/passage-block.js:49
+#: src/Core/Presentation.php:45 assets/passage-block.js:58
 msgid "Light"
 msgstr "Hell"
 
-#: src/Core/Presentation.php:39 assets/passage-block.js:49
+#: src/Core/Presentation.php:46 assets/passage-block.js:58
 msgid "Dark"
 msgstr "Dunkel"
 
-#: src/Core/Presentation.php:40
+#: src/Core/Presentation.php:47
 msgid "Automatic (device setting)"
 msgstr "Automatisch (Geräteeinstellung)"
 
-#: src/Core/Presentation.php:41 assets/passage-block.js:49
+#: src/Core/Presentation.php:48 assets/passage-block.js:58
 msgid "Custom colors"
 msgstr "Eigene Farben"
 
-#: src/Core/Presentation.php:44
+#: src/Core/Presentation.php:51
 msgid "Small"
 msgstr "Klein"
 
-#: src/Core/Presentation.php:45
+#: src/Core/Presentation.php:52
 msgid "Medium"
 msgstr "Mittel"
 
-#: src/Core/Presentation.php:46
+#: src/Core/Presentation.php:53
 msgid "Large"
 msgstr "Groß"
 
-#: src/Core/Presentation.php:47
+#: src/Core/Presentation.php:54
 msgid "Extra large"
 msgstr "Sehr groß"
 
-#: src/Core/Presentation.php:188 src/Core/SiteHealth.php:41
+#: src/Core/Presentation.php:196 src/Core/SiteHealth.php:41
 msgid "Die Losungen"
 msgstr "Die Losungen"
 
@@ -825,7 +825,7 @@ msgstr "WordPress / PHP"
 msgid "Installation mode"
 msgstr "Installationsart"
 
-#: src/Core/SiteHealth.php:124 includes/deckerweb-plugin-library/src/I18n.php
+#: src/Core/SiteHealth.php:124
 msgid "Multisite"
 msgstr "Multisite"
 
@@ -876,7 +876,7 @@ msgid "Not assigned"
 msgstr "Nicht zugeordnet"
 
 #: src/Core/SiteHealth.php:179 src/Admin/DailyVerseSettings.php:18
-#: src/Admin/DesignStudio.php:323 src/Integrations/BuilderSettings.php:30
+#: src/Admin/DesignStudio.php:325 src/Integrations/BuilderSettings.php:30
 #: assets/block.js:78
 msgid "Verse of the Day · AO Lab"
 msgstr "Tagesvers · AO Lab"
@@ -946,7 +946,7 @@ msgstr "Kopiert – bereit zum Einfügen!"
 msgid "Please copy the highlighted shortcode with Ctrl+C or ⌘C."
 msgstr "Bitte den markierten Shortcode mit Strg+C oder ⌘C kopieren."
 
-#: src/Admin/Documentation.php:48 src/Admin/Admin.php:59
+#: src/Admin/Documentation.php:48 src/Admin/Admin.php:99
 msgid "You do not have permission to perform this action."
 msgstr "Keine Berechtigung für diese Aktion."
 
@@ -974,75 +974,75 @@ msgstr "Ihre eigene Bibelstelle"
 msgid "Install an edition in the Bible library first. Then insert “Bible passage · Daily Scripture” in Gutenberg, Elementor or Bricks. Choose edition, book, chapter and verse range. Up to 50 verses within one chapter are supported. A blank heading displays the Bible reference."
 msgstr "Installieren Sie zuerst eine Übersetzung in der Bibelbibliothek. Fügen Sie anschließend „Bibelstelle · Daily Scripture“ in Gutenberg, Elementor oder Bricks ein. Wählen Sie Übersetzung, Buch, Kapitel und Versbereich. Bis zu 50 Verse innerhalb eines Kapitels sind möglich. Eine leeren Sie Überschrift zeigt die Bibelstellenangabe."
 
-#: src/Admin/Documentation.php:62
+#: src/Admin/Documentation.php:63
 msgid "Design with confidence"
 msgstr "Gestalten mit gutem Gefühl"
 
-#: src/Admin/Documentation.php:62
+#: src/Admin/Documentation.php:63
 msgid "Start with a layout and adjust the overall size to keep type balanced. Use compact spacing for sidebars and footers. Check light and dark surfaces in the preview. Expert mode lets you fine-tune individual text areas."
 msgstr "Beginnen Sie mit einem Layout und passen Sie die Gesamtgröße an: So bleibt die Schrift ausgewogen. Für Seitenleiste und Fußbereich eignet sich die kompakte Ansicht. Prüfen Sie helle und dunkle Flächen in der Vorschau. Im Expertenmodus können Sie die einzelnen Textbereiche genauer abstimmen."
 
-#: src/Admin/Documentation.php:63
+#: src/Admin/Documentation.php:64
 msgid "Design with Elementor and Bricks"
 msgstr "Gestalten mit Elementor und Bricks"
 
-#: src/Admin/Documentation.php:63
+#: src/Admin/Documentation.php:64
 msgid "Elementor and Bricks have native typography, color, border and spacing controls. Blank values inherit plugin defaults; custom values affect only this element. Use device previews for responsive settings. Set outer margins in the general Layout or Advanced section."
 msgstr "Elementor und Bricks bieten eigene Regler für Schriften, Farben, Rahmen und Abstände. Leere Werte folgen den Plugin-Vorgaben; eigene Werte gelten nur für dieses Element. Nutzen Sie die Geräteansichten für responsive Anpassungen. Äußere Abstände stellen Sie im allgemeinen Layout- oder Erweitert-Bereich ein."
 
-#: src/Admin/Documentation.php:64
+#: src/Admin/Documentation.php:65
 msgid "The right verses each morning"
 msgstr "Jeden Morgen die richtigen Verse"
 
-#: src/Admin/Documentation.php:64
+#: src/Admin/Documentation.php:65
 msgid "Dates and year changes follow the WordPress timezone. Check that next year is installed in time. Refresh page and CDN caches at the day change. Missing data displays a notice rather than old verses."
 msgstr "Datum und Jahreswechsel folgen der WordPress-Zeitzone. Prüfen Sie rechtzeitig, ob das nächste Jahr installiert ist. Leeren Sie Seiten- und CDN-Caches zum Tageswechsel. Fehlende Daten werden als Hinweis angezeigt, nicht durch alte Verse ersetzt."
 
-#: src/Admin/Documentation.php:65
+#: src/Admin/Documentation.php:66
 msgid "Plugin updates through GitHub"
 msgstr "Plugin-Updates über GitHub"
 
-#: src/Admin/Documentation.php:65
+#: src/Admin/Documentation.php:66
 msgid "Daily Scripture uses the deckerweb Updater. New public GitHub releases appear in standard WordPress update management. Automatic updates are not enabled automatically. Successful checks are cached for up to 30 minutes, failures for 10 minutes. If no release is available, the installed version stays usable; manual ZIP updates remain possible."
 msgstr "Daily Scripture verwendet den deckerweb-Updater. Neue öffentliche GitHub-Releases erscheinen in der normalen WordPress-Updateverwaltung. Automatische Updates werden nicht von selbst aktiviert. Prüfungen werden bis zu 30 Minuten zwischengespeichert, Fehler für 10 Minuten. Ohne verfügbares Release bleibt die installierte Version nutzbar; ein ZIP-Update ist weiterhin möglich."
 
-#: src/Admin/Documentation.php:66
+#: src/Admin/Documentation.php:67
 msgid "Texts with attribution"
 msgstr "Texte mit Herkunft"
 
-#: src/Admin/Documentation.php:66
+#: src/Admin/Documentation.php:67
 msgid "Losung and Lehrtext belong together and remain unchanged. Source and license notices stay accessible. Observe the edition’s terms. The freely licensed Bible library is independent of official daily readings. Bibleserver is linked only; its target translation can be chosen separately."
 msgstr "Losung und Lehrtext gehören zusammen und bleiben unverändert. Quellen- und Lizenzhinweise bleiben zugänglich. Beachten Sie die Bedingungen der jeweiligen Ausgabe. Die freie Bibelbibliothek ist unabhängig von den offiziellen Tagesversen. Bibleserver wird nur verlinkt; seine Zielübersetzung lässt sich separat wählen."
 
-#: src/Admin/Documentation.php:71
+#: src/Admin/Documentation.php:72
 msgid "Troubleshooting"
 msgstr "Wenn etwas hakt"
 
-#: src/Admin/Documentation.php:73
+#: src/Admin/Documentation.php:74
 msgid "The download is unavailable"
 msgstr "Der Download ist nicht verfügbar"
 
-#: src/Admin/Documentation.php:73
+#: src/Admin/Documentation.php:74
 msgid "Losungen downloads retry a missing-issuer certificate error once using verified official intermediate certificates. HTTPS checks stay enabled. If the download still fails, upload the original package manually or ask your hosting provider to check the connection. Existing data is preserved."
 msgstr "Losungen-Downloads werden bei einem fehlenden Zertifikatsaussteller einmal mit geprüften offiziellen Zwischenzertifikaten wiederholt. Die HTTPS-Prüfung bleibt aktiv. Scheitert der Abruf weiterhin, laden Sie das Originalpaket manuell hoch oder lassen Sie die Verbindung vom Hoster prüfen. Vorhandene Daten bleiben erhalten."
 
-#: src/Admin/Documentation.php:74
+#: src/Admin/Documentation.php:75
 msgid "The Bible passage does not appear"
 msgstr "Die Bibelstelle erscheint nicht"
 
-#: src/Admin/Documentation.php:74
+#: src/Admin/Documentation.php:75
 msgid "Is the selected edition installed? Are the chapter and verse range correct? Verse numbering varies. In Menge, select Ezekiel 33:14–15 together. The displayed notice helps identify the issue."
 msgstr "Ist die gewählte Übersetzung installiert? Stimmen Kapitel und Versbereich? Verszählungen unterscheiden sich. In der Menge-Ausgabe müssen Hesekiel 33,14–15 gemeinsam gewählt werden. Der angezeigte Hinweis hilft Ihnen weiter."
 
-#: src/Admin/Documentation.php:75
+#: src/Admin/Documentation.php:76
 msgid "The editor looks different after an update"
 msgstr "Nach einem Update sieht der Editor anders aus"
 
-#: src/Admin/Documentation.php:75
+#: src/Admin/Documentation.php:76
 msgid "Reload the editor completely and clear browser and builder caches if needed. Then check the preview on the site. Normal updates preserve saved blocks and settings."
 msgstr "Laden Sie den Editor vollständig neu und leeren Sie gegebenenfalls Browser- und Builder-Caches. Prüfen Sie anschließend die Vorschau auf der Website. Gespeicherte Blöcke und Einstellungen bleiben bei einem normalen Update erhalten."
 
-#: src/Admin/Documentation.php:76
+#: src/Admin/Documentation.php:77
 msgid "Reuse a design"
 msgstr "Ein gelungenes Design wiederverwenden"
 
@@ -1050,204 +1050,205 @@ msgstr "Ein gelungenes Design wiederverwenden"
 msgid "Export your design or plugin settings as JSON in the design section. Save builder styles with the builder’s own templates. JSON settings do not include Bible texts or annual packages."
 msgstr "Exportieren Sie Ihr Design oder die Plugin-Einstellungen im Gestaltungsbereich als JSON. Builder-Stile speichern Sie mit den Vorlagen des jeweiligen Builders. Die JSON-Einstellungen enthalten keine Bibeltexte oder Jahrespakete."
 
-#: src/Admin/Documentation.php:79
+#: src/Admin/Documentation.php:80
 msgid "Support diagnostics"
 msgstr "Support-Diagnose"
 
-#: src/Admin/Documentation.php:79
+#: src/Admin/Documentation.php:80
 msgid "Copy this local report when asking for support. It contains technical status only, without verse texts, website addresses, user data or server paths. No new connection is tested and no report is sent automatically."
 msgstr "Kopieren Sie diesen lokalen Bericht bei einer Support-Anfrage. Er enthält ausschließlich technische Statusangaben, ohne Versinhalte, Website-Adressen, Benutzerdaten oder Serverpfade. Eine neue Verbindung wird nicht geprüft und kein Bericht automatisch versendet."
 
-#: src/Admin/Documentation.php:79
+#: src/Admin/Documentation.php:80
 msgid "Support report"
 msgstr "Support-Bericht"
 
-#: src/Admin/Documentation.php:79
+#: src/Admin/Documentation.php:80
 msgid "Copy support report"
 msgstr "Support-Bericht kopieren"
 
-#: src/Admin/Documentation.php:93
+#: src/Admin/Documentation.php:94
 msgid "Copy"
 msgstr "Kopieren"
 
-#: src/Admin/Documentation.php:101
+#: src/Admin/Documentation.php:102
 msgid "Shortcodes to copy"
 msgstr "Shortcodes zum Kopieren"
 
-#: src/Admin/Documentation.php:101
+#: src/Admin/Documentation.php:102
 msgid "Paste the code into a WordPress Shortcode block or your builder’s shortcode element. You can also select and copy it directly in the field."
 msgstr "Fügen Sie den kopierten Code in einen WordPress-Shortcode-Block oder das Shortcode-Element Ihres Builders ein. Sie können ihn auch direkt im Feld markieren und kopieren."
 
-#: src/Admin/Documentation.php:102
+#: src/Admin/Documentation.php:103
 msgid "Daily verses"
 msgstr "Tägliche Verse"
 
-#: src/Admin/Documentation.php:103
+#: src/Admin/Documentation.php:104
 msgid "The basic form"
 msgstr "Die einfache Grundform"
 
-#: src/Admin/Documentation.php:103
+#: src/Admin/Documentation.php:104
 msgid "Uses the source and presentation from your plugin settings."
 msgstr "Verwendet die Quelle und Gestaltung aus Ihren Plugin-Einstellungen."
 
-#: src/Admin/Documentation.php:104
+#: src/Admin/Documentation.php:105
 msgid "All daily verse options"
 msgstr "Alle Optionen für Tagesverse"
 
-#: src/Admin/Documentation.php:104
+#: src/Admin/Documentation.php:105
 msgid "Choose a source and presentation for this output."
 msgstr "Quelle und Darstellung gezielt für diese Ausgabe festlegen."
 
-#: src/Admin/Documentation.php:105
+#: src/Admin/Documentation.php:106
 msgid "Compact Die Losungen"
 msgstr "Die Losungen kompakt"
 
-#: src/Admin/Documentation.php:105
+#: src/Admin/Documentation.php:106
 msgid "Losung and Lehrtext together with less spacing, for example in a sidebar."
 msgstr "Losung und Lehrtext zusammen, mit weniger Abstand – etwa für die Seitenleiste."
 
-#: src/Admin/Documentation.php:106
+#: src/Admin/Documentation.php:107
 msgid "The Word for Today in dark mode"
 msgstr "Das Wort für heute in Dunkel"
 
-#: src/Admin/Documentation.php:106
+#: src/Admin/Documentation.php:107
 msgid "Bible 2.0 with a dark color scheme. Inherits the global heading."
 msgstr "Bible 2.0 mit dunklem Farbschema. Die globale Überschrift wird übernommen."
 
-#: src/Admin/Documentation.php:107
+#: src/Admin/Documentation.php:108
 msgid "Selected Bible passages"
 msgstr "Eigene Bibelstellen"
 
-#: src/Admin/Documentation.php:107
+#: src/Admin/Documentation.php:108
 msgid "The selected edition must be installed in the Bible library. Up to 50 verses within one chapter."
 msgstr "Voraussetzung: Die gewünschte Ausgabe ist in der Bibelbibliothek installiert. Maximal 50 Verse innerhalb eines Kapitels."
 
-#: src/Admin/Documentation.php:108
+#: src/Admin/Documentation.php:109
 msgid "Daily verse in the page language"
 msgstr "Tagesvers in der Seitensprache"
 
-#: src/Admin/Documentation.php:108
+#: src/Admin/Documentation.php:109
 msgid "Uses the German or English Bible edition assigned under Data sources. The daily reference is selected locally by the AO Lab convention."
 msgstr "Verwendet die unter Datenquellen zugeordnete deutsche oder englische Bibelausgabe. Die Tagesstelle wird lokal nach dem AO-Lab-Verfahren ausgewählt."
 
-#: src/Admin/Documentation.php:109
+#: src/Admin/Documentation.php:110
 msgid "Daily verse from a fixed Bible edition"
 msgstr "Tagesvers aus einer festen Bibelausgabe"
 
-#: src/Admin/Documentation.php:109
+#: src/Admin/Documentation.php:110
 msgid "The same daily reference with an explicitly selected installed Bible edition; no automatic language switch."
 msgstr "Dieselbe Tagesstelle mit einer ausdrücklich gewählten installierten Bibelausgabe, ohne automatische Sprachumschaltung."
 
-#: src/Admin/Documentation.php:110
+#: src/Admin/Documentation.php:111
 msgid "The basic passage form"
 msgstr "Die einfache Bibelstellen-Grundform"
 
-#: src/Admin/Documentation.php:110
+#: src/Admin/Documentation.php:111
 msgid "Displays John 3:16 from Luther 1912 with your global design."
 msgstr "Zeigt Johannes 3,16 aus Luther 1912 mit Ihrer globalen Gestaltung."
 
-#: src/Admin/Documentation.php:111
+#: src/Admin/Documentation.php:113
 msgid "All passage options"
 msgstr "Alle Optionen für eine Bibelstelle"
 
-#: src/Admin/Documentation.php:111
+#: src/Admin/Documentation.php:113
 msgid "Choose an edition, passage, heading and presentation."
 msgstr "Passen Sie Übersetzung, Stelle, Überschrift und Darstellung nach Ihren Wünschen an."
 
-#: src/Admin/Documentation.php:112
+#: src/Admin/Documentation.php:114
 msgid "Psalm 23 from Elberfelder 1905"
 msgstr "Psalm 23 aus Elberfelder 1905"
 
-#: src/Admin/Documentation.php:112
+#: src/Admin/Documentation.php:114
 msgid "Without a custom title, the Bible reference is used as the heading."
 msgstr "Ohne eigenen Titel erscheint die Bibelstelle als Überschrift."
 
-#: src/Admin/Documentation.php:113
+#: src/Admin/Documentation.php:115
 msgid "English passage from the Berean Standard Bible"
 msgstr "Englische Bibelstelle aus der Berean Standard Bible"
 
-#: src/Admin/Documentation.php:113
+#: src/Admin/Documentation.php:115
 msgid "English verse text and references remain English, including on a German website. Install the edition in the Bible library first."
 msgstr "Englische Bibeltexte und Stellenangaben bleiben auch auf einer deutschen Website Englisch. Installieren Sie die Ausgabe zuerst in der Bibelbibliothek."
 
-#: src/Admin/Documentation.php:114
+#: src/Admin/Documentation.php:116
 msgid "Psalm 23 in British English"
 msgstr "Psalm 23 auf britischem Englisch"
 
-#: src/Admin/Documentation.php:114
+#: src/Admin/Documentation.php:116
 msgid "World English Bible British Edition; freely usable public-domain text."
 msgstr "World English Bible British Edition; frei nutzbarer gemeinfreier Text."
 
-#: src/Admin/Documentation.php:115
+#: src/Admin/Documentation.php:117
 msgid "Schlachter 1951 with attribution"
 msgstr "Schlachter 1951 mit Quellenhinweis"
 
-#: src/Admin/Documentation.php:115
+#: src/Admin/Documentation.php:117
 msgid "Freely usable under CC BY 4.0. Author, source and license notices appear automatically in the output."
 msgstr "Frei nutzbar unter CC BY 4.0. Urheber-, Quellen- und Lizenzhinweise erscheinen automatisch bei der Ausgabe."
 
-#: src/Admin/Documentation.php:116
+#: src/Admin/Documentation.php:118
 msgid "Menge 1939 in the footer"
 msgstr "Menge 1939 im Fußbereich"
 
-#: src/Admin/Documentation.php:116
+#: src/Admin/Documentation.php:118
 msgid "Without “to”, only the verse selected with “from” is displayed."
 msgstr "Ohne „to“ wird nur der unter „from“ gewählte Vers angezeigt."
 
-#: src/Admin/Documentation.php:117
+#: src/Admin/Documentation.php:119
 msgid "Parameters at a glance"
 msgstr "Parameter auf einen Blick"
 
-#: src/Admin/Documentation.php:117
+#: src/Admin/Documentation.php:119
 msgid "Parameter"
 msgstr "Parameter"
 
-#: src/Admin/Documentation.php:117
+#: src/Admin/Documentation.php:119
 msgid "Values and effects"
 msgstr "Werte und Wirkung"
 
-#: src/Admin/Documentation.php:119
+#: src/Admin/Documentation.php:121
 msgid "Daily verses only: herrnhuter = Die Losungen, bible2 = Bible 2.0, both = both annual sources, aolab = AO Lab daily verse. Without a value, the plugin setting applies."
 msgstr "Nur Tageslesungen: herrnhuter = Die Losungen, bible2 = Bible 2.0, both = beide Jahresquellen, aolab = AO-Lab-Tagesvers. Ohne Angabe gilt die Plugin-Einstellung."
 
-#: src/Admin/Documentation.php:120
+#: src/Admin/Documentation.php:122
 msgid "AO Lab only: an edition ID, auto for the page-language assignment, or blank for its configured default. Install the Bible edition separately."
 msgstr "Nur AO Lab: eine Ausgabenkennung, auto für die Seitensprachzuordnung oder leer für die eingestellte Standardausgabe. Installieren Sie die Bibelausgabe separat."
 
-#: src/Admin/Documentation.php:121
+#: src/Admin/Documentation.php:123
 msgid "AO Lab heading override. Leave blank to inherit the heading from plugin settings."
 msgstr "Eigene AO-Lab-Überschrift. Ein leeres Feld übernimmt die Überschrift aus den Plugineinstellungen."
 
-#: src/Admin/Documentation.php:122
+#: src/Admin/Documentation.php:124
 msgid "Passages only: luther-1912 (default), elberfelder-1905, menge-1939, schlachter-1951 (CC BY 4.0), bsb-2026 (English), or webbritish-2020 (British English)."
 msgstr "Nur für Bibelstellen: luther-1912 (Standard), elberfelder-1905, menge-1939, schlachter-1951 (CC BY 4.0), bsb-2026 (Englisch) oder webbritish-2020 (britisches Englisch)."
 
-#: src/Admin/Documentation.php:123
+#: src/Admin/Documentation.php:125
 msgid "Passages only: book code, chapter, first and last verse. Default: JOH / 3 / 16 / 16. Without “to”, the last verse equals the first."
 msgstr "Nur Bibelstellen: Buchkürzel, Kapitel, erster und letzter Vers. Standard: JOH / 3 / 16 / 16. Ohne „to“ entspricht der letzte dem ersten Vers."
 
-#: src/Admin/Documentation.php:124
+#: src/Admin/Documentation.php:128
 msgid "Passages only: custom heading up to 160 characters. Blank displays the Bible reference. Daily verses inherit global source headings."
 msgstr "Nur Bibelstellen: eigene Überschrift bis 160 Zeichen. Leer zeigt die Bibelstellenangabe. Tagesverse übernehmen die globalen Quellenüberschriften."
 
-#: src/Admin/Documentation.php:125
+#: src/Admin/Documentation.php:129
 msgid "standard or compact. Without a value, the site setting applies."
 msgstr "standard oder compact. Ohne Angabe gilt die Website-Einstellung."
 
-#: src/Admin/Documentation.php:126
+#: src/Admin/Documentation.php:130
 msgid "light, dark, auto (device setting), or custom (custom colors). Without a value, the site setting applies."
 msgstr "light = hell, dark = dunkel, auto = Geräteeinstellung, custom = eigene Farben. Ohne Angabe gilt die Website-Einstellung."
 
-#: src/Admin/Documentation.php:144
+#: src/Admin/Documentation.php:148
 msgid "Look up all book codes"
 msgstr "Alle Buchkürzel nachschlagen"
 
-#: src/Admin/Documentation.php:147
+#: src/Admin/Documentation.php:151
 msgid "Tip: omit presentation options to inherit later changes to your global design."
 msgstr "Tipp: Lassen Sie Darstellungsoptionen weg, wenn spätere Änderungen Ihrer globalen Gestaltung auch hier gelten sollen."
 
-#: src/Admin/DataDownloads.php:28 src/Admin/DataDownloads.php:153
-#: src/Admin/PageChrome.php:52 src/Admin/DailyVerseSettings.php:36
+#: src/Admin/DataDownloads.php:28 src/Admin/DataDownloads.php:28
+#: src/Admin/DataDownloads.php:153 src/Admin/PageChrome.php:55
+#: src/Admin/DailyVerseSettings.php:36
 msgid "Bible library"
 msgstr "Bibelbibliothek"
 
@@ -1263,7 +1264,7 @@ msgstr "Nur verwendete Quellen benötigen Jahresdaten. Diese Übersicht liest lo
 msgid "Readiness for the current and next year"
 msgstr "Datenstand für das aktuelle und nächste Jahr"
 
-#: src/Admin/DataDownloads.php:53 src/Admin/Admin.php:204
+#: src/Admin/DataDownloads.php:53 src/Admin/Admin.php:308
 msgid "Source"
 msgstr "Quelle"
 
@@ -1271,7 +1272,7 @@ msgstr "Quelle"
 msgid "Edition / language"
 msgstr "Ausgabe / Sprache"
 
-#: src/Admin/DataDownloads.php:65 src/Admin/Admin.php:175
+#: src/Admin/DataDownloads.php:65 src/Admin/Admin.php:279
 msgid "No annual data is installed yet."
 msgstr "Noch keine Jahresdaten installiert."
 
@@ -1280,7 +1281,6 @@ msgid "Installed and complete"
 msgstr "Vollständig installiert"
 
 #: src/Admin/DataDownloads.php:77
-#: includes/deckerweb-plugin-library/src/I18n.php
 msgid "Not installed"
 msgstr "Nicht installiert"
 
@@ -1362,8 +1362,8 @@ msgid "Replace existing data only after successful validation."
 msgstr "Vorhandene Daten erst nach erfolgreicher Prüfung ersetzen."
 
 #: src/Admin/DataDownloads.php:151 src/Admin/DataDownloads.php:235
-#: src/Admin/DesignStudio.php:74 src/Admin/DashboardWidget.php:390
-#: src/Admin/SettingsTransfer.php:109
+#: src/Admin/DesignStudio.php:76 src/Admin/DashboardWidget.php:390
+#: src/Admin/SettingsTransfer.php:114
 msgid "You do not have permission."
 msgstr "Keine Berechtigung."
 
@@ -1467,7 +1467,7 @@ msgstr "In Gutenberg, Elementor und Bricks finden Sie „Bibelstelle · Daily Sc
 msgid "Shortcodes & examples to copy"
 msgstr "Shortcodes & kopierbare Beispiele"
 
-#: src/Admin/DataDownloads.php:237 src/Admin/Admin.php:229
+#: src/Admin/DataDownloads.php:237 src/Admin/Admin.php:333
 msgid "Please use the corresponding form."
 msgstr "Bitte das zugehörige Formular verwenden."
 
@@ -1531,48 +1531,48 @@ msgstr "Diagnose kopiert."
 msgid "Select the diagnostic text and copy it manually."
 msgstr "Markieren Sie den Diagnosetext und kopieren Sie ihn manuell."
 
-#: src/Admin/PageChrome.php:50
+#: src/Admin/PageChrome.php:51 src/Admin/DesignStudio.php:296
+#: src/Admin/Admin.php:112
 msgid "Design"
 msgstr "Gestaltung"
 
-#: src/Admin/PageChrome.php:51 src/Admin/Admin.php:70
+#: src/Admin/PageChrome.php:54 src/Admin/Admin.php:118 src/Admin/Admin.php:118
 msgid "Data sources"
 msgstr "Datenquellen"
 
-#: src/Admin/PageChrome.php:53 src/Admin/Admin.php:71
+#: src/Admin/PageChrome.php:56 src/Admin/Admin.php:119 src/Admin/Admin.php:119
 msgid "Shortcodes"
 msgstr "Shortcodes"
 
-#: src/Admin/PageChrome.php:54 src/Admin/Admin.php:72
+#: src/Admin/PageChrome.php:57 src/Admin/Admin.php:120 src/Admin/Admin.php:120
 msgid "Help"
 msgstr "Hilfe"
 
-#: src/Admin/PageChrome.php:57
+#: src/Admin/PageChrome.php:60
 msgid "Daily Scripture – sections"
 msgstr "Daily Scripture – Bereiche"
 
-#: src/Admin/PageChrome.php:70
+#: src/Admin/PageChrome.php:86
 msgid "About the plugin"
 msgstr "Über das Plugin"
 
-#: src/Admin/PageChrome.php:70
+#: src/Admin/PageChrome.php:86
 msgid "Version"
 msgstr "Version"
 
-#: src/Admin/PageChrome.php:70 src/Admin/Changelog.php:104
-#: includes/deckerweb-plugin-library/src/I18n.php
+#: src/Admin/PageChrome.php:86 src/Admin/Changelog.php:107
 msgid "Changelog"
 msgstr "Änderungsverlauf"
 
-#: src/Admin/PageChrome.php:70
+#: src/Admin/PageChrome.php:86
 msgid "Documentation"
 msgstr "Dokumentation"
 
-#: src/Admin/PageChrome.php:70
+#: src/Admin/PageChrome.php:86
 msgid "Words to brighten your day."
 msgstr "Worte, die den Tag erhellen."
 
-#: src/Admin/PageChrome.php:70
+#: src/Admin/PageChrome.php:86
 msgid "Plugin website"
 msgstr "Plugin-Website"
 
@@ -1612,7 +1612,7 @@ msgstr "AO-Lab-Tagesvers · Ausgabe %d"
 msgid "Make this reading available"
 msgstr "Diese Lesung verfügbar machen"
 
-#: src/Admin/DashboardReadings.php:191 src/Integrations/BuilderSettings.php:68
+#: src/Admin/DashboardReadings.php:191 src/Integrations/BuilderSettings.php:69
 #: assets/block.js:82
 msgid "Daily-verse Bible edition"
 msgstr "Bibelausgabe für den Tagesvers"
@@ -1626,7 +1626,7 @@ msgstr "Bibelausgabe wählen"
 msgid "Annual reading %d"
 msgstr "Jahreslesung %d"
 
-#: src/Admin/DashboardReadings.php:203 src/Integrations/BuilderSettings.php:60
+#: src/Admin/DashboardReadings.php:203 src/Integrations/BuilderSettings.php:61
 #: assets/block.js:99
 msgid "Annual edition"
 msgstr "Jahresausgabe"
@@ -1645,32 +1645,32 @@ msgid "Bible passage %d"
 msgstr "Bibelstelle %d"
 
 #: src/Admin/DashboardReadings.php:249 src/Integrations/PassageSettings.php:25
-#: assets/passage-block.js:40
+#: assets/passage-block.js:45
 msgid "Translation"
 msgstr "Übersetzung"
 
 #: src/Admin/DashboardReadings.php:250 src/Integrations/PassageSettings.php:39
-#: assets/passage-block.js:42
+#: assets/passage-block.js:50
 msgid "Book"
 msgstr "Buch"
 
 #: src/Admin/DashboardReadings.php:259 src/Integrations/PassageSettings.php:45
-#: assets/passage-block.js:43
+#: assets/passage-block.js:51
 msgid "Chapter"
 msgstr "Kapitel"
 
 #: src/Admin/DashboardReadings.php:260 src/Integrations/PassageSettings.php:50
-#: assets/passage-block.js:43
+#: assets/passage-block.js:51
 msgid "First verse"
 msgstr "Erster Vers"
 
 #: src/Admin/DashboardReadings.php:261 src/Integrations/PassageSettings.php:55
-#: assets/passage-block.js:43
+#: assets/passage-block.js:51
 msgid "Last verse"
 msgstr "Letzter Vers"
 
 #: src/Admin/DashboardReadings.php:262 src/Integrations/PassageSettings.php:60
-#: assets/passage-block.js:45
+#: assets/passage-block.js:53
 msgid "Custom heading"
 msgstr "Eigene Überschrift"
 
@@ -1726,71 +1726,71 @@ msgstr "Installieren Sie die gewählten Bibelausgaben unter Bibelbibliothek. Sie
 msgid "Save daily-verse assignments"
 msgstr "Tagesvers-Zuordnungen speichern"
 
-#: src/Admin/DesignStudio.php:53
+#: src/Admin/DesignStudio.php:55
 msgid "Please enter a positive size with px, em, rem, %, or var(--name)."
 msgstr "Bitte eine positive Größe mit px, em, rem oder % oder var(--name) eingeben."
 
-#: src/Admin/DesignStudio.php:54
+#: src/Admin/DesignStudio.php:56
 msgid "Unsaved changes"
 msgstr "Ungespeicherte Änderungen"
 
-#: src/Admin/DesignStudio.php:55
+#: src/Admin/DesignStudio.php:57
 msgid "Please check the highlighted values."
 msgstr "Bitte die markierten Eingabewerte prüfen."
 
-#: src/Admin/DesignStudio.php:56
+#: src/Admin/DesignStudio.php:58
 msgid "Updating your preview …"
 msgstr "Ihre Vorschau wird aktualisiert …"
 
-#: src/Admin/DesignStudio.php:57
+#: src/Admin/DesignStudio.php:59
 msgid "Preview updated. Changes apply only after saving."
 msgstr "Vorschau aktuell. Änderungen werden erst beim Speichern veröffentlicht."
 
-#: src/Admin/DesignStudio.php:58
+#: src/Admin/DesignStudio.php:60
 msgid "The preview could not be loaded. Please try again."
 msgstr "Die Vorschau konnte nicht geladen werden. Bitte erneut versuchen."
 
-#: src/Admin/DesignStudio.php:59
+#: src/Admin/DesignStudio.php:61
 msgid "Import loaded into the form, but not saved. Please check the preview and settings."
 msgstr "Import ins Formular übernommen – noch nicht gespeichert. Bitte Vorschau und Einstellungen prüfen."
 
-#: src/Admin/DesignStudio.php:60
+#: src/Admin/DesignStudio.php:62
 msgid "Please select a JSON file up to 64 KiB."
 msgstr "Bitte eine JSON-Datei bis 64 KiB auswählen."
 
-#: src/Admin/DesignStudio.php:61 src/Admin/DesignStudio.php:140
+#: src/Admin/DesignStudio.php:63 src/Admin/DesignStudio.php:142
 msgid "Please choose a valid preview date between 1900 and 2199."
 msgstr "Bitte wählen Sie ein gültiges Vorschaudatum zwischen 1900 und 2199."
 
-#: src/Admin/DesignStudio.php:62
+#: src/Admin/DesignStudio.php:64
 msgid "Low text contrast in the preview. Please check the colors."
 msgstr "Niedriger Textkontrast in der Vorschau. Bitte Farben prüfen."
 
-#: src/Admin/DesignStudio.php:165
+#: src/Admin/DesignStudio.php:167
 msgid "Design sample"
 msgstr "Gestaltungsbeispiel"
 
-#: src/Admin/DesignStudio.php:168
+#: src/Admin/DesignStudio.php:170
 msgid "Sample text, not a Bible translation"
 msgstr "Beispieltext – keine Bibelübersetzung"
 
-#: src/Admin/DesignStudio.php:169
+#: src/Admin/DesignStudio.php:171
 msgid "The imported source’s complete copyright and license notices will appear here."
 msgstr "Hier stehen später die vollständigen Copyright- und Lizenzhinweise der importierten Quelle."
 
-#: src/Admin/DesignStudio.php:172
+#: src/Admin/DesignStudio.php:174
 msgid "A quiet moment for the word of the day. See how longer lines and their spacing look in your chosen layout."
 msgstr "Ein ruhiger Moment für das Wort des Tages. So wirken längere Zeilen und ihre Abstände in Ihrem gewählten Layout."
 
-#: src/Admin/DesignStudio.php:173
+#: src/Admin/DesignStudio.php:175
 msgid "Sample Bible reference"
 msgstr "Beispiel einer Bibelstellenangabe"
 
-#: src/Admin/DesignStudio.php:176
+#: src/Admin/DesignStudio.php:178
 msgid "The second text has its own place too. Both texts stay together as a pair."
 msgstr "Auch der zweite Text hat seinen festen Platz. Beide Texte bleiben als Paar zusammen."
 
-#: src/Admin/DesignStudio.php:177
+#: src/Admin/DesignStudio.php:179
 msgid "Second reference"
 msgstr "Zweite Stellenangabe"
 
@@ -1798,20 +1798,19 @@ msgstr "Zweite Stellenangabe"
 msgid "A good place for the daily word."
 msgstr "Ein guter Platz für das tägliche Wort."
 
-#: src/Admin/DesignStudio.php:295
+#: src/Admin/DesignStudio.php:306
 msgid "Daily readings for your WordPress website, also in Multisite. Choose your sources, shape the design and preview the result."
 msgstr "Tägliche Lesungen für Ihre WordPress-Website, auch in Multisite. Wählen Sie Ihre Quellen, gestalten Sie die Ausgabe und prüfen Sie die Vorschau."
 
-#: src/Admin/DesignStudio.php:296
+#: src/Admin/DesignStudio.php:307
 msgid "Your daily word. Your style."
 msgstr "Ihr tägliches Wort. Ihr Stil."
 
-#: src/Admin/DesignStudio.php:296
-#: includes/deckerweb-plugin-library/src/I18n.php
+#: src/Admin/DesignStudio.php:307
 msgid "Save settings"
 msgstr "Einstellungen speichern"
 
-#: src/Admin/DesignStudio.php:298
+#: src/Admin/DesignStudio.php:312
 msgid "Settings sections"
 msgstr "Einstellungsbereiche"
 
@@ -1819,21 +1818,23 @@ msgstr "Einstellungsbereiche"
 msgid "Sources"
 msgstr "Quellen"
 
-#: src/Admin/DesignStudio.php:302 src/Integrations/PassageSettings.php:71
-#: src/Integrations/BuilderSettings.php:48 assets/passage-block.js:47
+#: src/Admin/DesignStudio.php:313 src/Admin/DesignStudio.php:356
+#: src/Integrations/PassageSettings.php:72
+#: src/Integrations/BuilderSettings.php:49 assets/passage-block.js:56
 #: assets/block.js:108
 msgid "Layout"
 msgstr "Layout"
 
-#: src/Admin/DesignStudio.php:303
+#: src/Admin/DesignStudio.php:313 src/Admin/DesignStudio.php:364
 msgid "Typography"
 msgstr "Schrift"
 
-#: src/Admin/DesignStudio.php:304
+#: src/Admin/DesignStudio.php:313 src/Admin/DesignStudio.php:384
 msgid "Colors"
 msgstr "Farben"
 
-#: src/Admin/DesignStudio.php:305
+#: src/Admin/PageChrome.php:52 src/Admin/DesignStudio.php:297
+#: src/Admin/Admin.php:113
 msgid "Dashboard"
 msgstr "Dashboard"
 
@@ -1849,47 +1850,47 @@ msgstr "Import / Export"
 msgid "1 · Sources & daily readings"
 msgstr "1 · Quellen & Tagesauswahl"
 
-#: src/Admin/DesignStudio.php:315
+#: src/Admin/DesignStudio.php:317
 msgid "Which words will accompany your visitors? Original texts stay unchanged in every design."
 msgstr "Welche Worte begleiten Ihre Besucher? Die Originaltexte bleiben bei jeder Gestaltung unverändert."
 
-#: src/Admin/DesignStudio.php:319
+#: src/Admin/DesignStudio.php:321
 msgid "Default source"
 msgstr "Standardquelle"
 
-#: src/Admin/DesignStudio.php:324 src/Integrations/BuilderSettings.php:31
+#: src/Admin/DesignStudio.php:326 src/Integrations/BuilderSettings.php:31
 #: assets/block.js:79
 msgid "Die Losungen + Bible 2.0"
 msgstr "Die Losungen + Bible 2.0"
 
-#: src/Admin/DesignStudio.php:329 src/Integrations/BuilderSettings.php:37
+#: src/Admin/DesignStudio.php:331 src/Integrations/BuilderSettings.php:37
 #: assets/block.js:88
 msgid "Heading for Die Losungen"
 msgstr "Überschrift für Die Losungen"
 
-#: src/Admin/DesignStudio.php:330 src/Integrations/BuilderSettings.php:38
+#: src/Admin/DesignStudio.php:332 src/Integrations/BuilderSettings.php:38
 #: assets/block.js:89
 msgid "Heading for Bible 2.0"
 msgstr "Überschrift für Bible 2.0"
 
-#: src/Admin/DesignStudio.php:331 src/Integrations/BuilderSettings.php:39
+#: src/Admin/DesignStudio.php:333 src/Integrations/BuilderSettings.php:39
 #: assets/block.js:90
 msgid "Heading for Verse of the Day · AO Lab"
 msgstr "Überschrift für Tagesvers · AO Lab"
 
-#: src/Admin/DesignStudio.php:332
+#: src/Admin/DesignStudio.php:334
 msgid "Leave blank to use the displayed default. These headings apply to the dashboard and serve as defaults for Gutenberg and shortcodes. Blocks can use their own headings. Source and license notices stay visible."
 msgstr "Leer verwendet den angezeigten Standard. Diese Überschriften gelten im Dashboard und als Vorgabe für Gutenberg und Shortcodes. Im Block können Sie eigene Texte wählen. Die Quellen- und Lizenzhinweise bleiben erhalten."
 
-#: src/Admin/DesignStudio.php:333
+#: src/Admin/DesignStudio.php:335
 msgid "Translation when opening a Bibleserver link"
 msgstr "Übersetzung beim Öffnen eines Bibleserver-Links"
 
-#: src/Admin/DesignStudio.php:334
+#: src/Admin/DesignStudio.php:336
 msgid "Changes only the link destination, never the displayed text."
 msgstr "Betrifft nur das Linkziel, niemals den angezeigten Text."
 
-#: src/Admin/DesignStudio.php:335
+#: src/Admin/DesignStudio.php:355
 msgid "Import and manage annual data →"
 msgstr "Jahresdaten importieren und verwalten →"
 
@@ -1897,19 +1898,19 @@ msgstr "Jahresdaten importieren und verwalten →"
 msgid "2 · A layout that fits"
 msgstr "2 · Ein Layout, das zu Ihnen passt"
 
-#: src/Admin/DesignStudio.php:336
+#: src/Admin/DesignStudio.php:356
 msgid "From quiet and simple to a distinctive reading card. Every layout keeps both verses together."
 msgstr "Von klar und zurückhaltend bis zur markanten Lesekarte. Jede Variante hält beide Verse zusammen."
 
-#: src/Admin/DesignStudio.php:337
+#: src/Admin/DesignStudio.php:357
 msgid "Choose layout"
 msgstr "Layout auswählen"
 
-#: src/Admin/DesignStudio.php:341 src/Admin/DashboardWidget.php:279
+#: src/Admin/DesignStudio.php:362 src/Admin/DashboardWidget.php:279
 msgid "Spacing"
 msgstr "Abstände"
 
-#: src/Admin/DesignStudio.php:342
+#: src/Admin/DesignStudio.php:363
 msgid "Compact reduces space while keeping text readable. Good for sidebars and footers. Gutenberg blocks can override the layout for each placement."
 msgstr "Kompakt reduziert den Freiraum – nicht die Lesbarkeit. Gut für Seitenleiste und Fußbereich. Im Gutenberg-Block können Sie das Layout je Platzierung überschreiben."
 
@@ -1917,103 +1918,103 @@ msgstr "Kompakt reduziert den Freiraum – nicht die Lesbarkeit. Gut für Seiten
 msgid "3 · Typography with a steady rhythm"
 msgstr "3 · Schrift mit gutem Rhythmus"
 
-#: src/Admin/DesignStudio.php:343
+#: src/Admin/DesignStudio.php:364
 msgid "One slider keeps everything in proportion: move right for larger type, left for smaller. Headings, verses and notices scale together with balanced size ratios."
 msgstr "Ein Regler, alles im Einklang: Schieben Sie nach rechts für größere Schrift, nach links für kleinere. Überschrift, Verse und Hinweise wachsen gemeinsam – ihre ausgewogenen Größenverhältnisse bleiben erhalten."
 
-#: src/Admin/DesignStudio.php:344
+#: src/Admin/DesignStudio.php:365
 msgid "Overall size · 100% is the recommended starting point"
 msgstr "Gesamtgröße · 100 % ist die empfohlene Ausgangsgröße"
 
-#: src/Admin/DesignStudio.php:345
+#: src/Admin/DesignStudio.php:366
 msgid "Try the overall size continuously"
 msgstr "Gesamtgröße stufenlos ausprobieren"
 
-#: src/Admin/DesignStudio.php:346
+#: src/Admin/DesignStudio.php:367
 msgid "Try font size"
 msgstr "Schriftgröße ausprobieren"
 
-#: src/Admin/DesignStudio.php:346
+#: src/Admin/DesignStudio.php:367
 msgid "A · Smaller"
 msgstr "A · Kleiner"
 
-#: src/Admin/DesignStudio.php:346
+#: src/Admin/DesignStudio.php:367
 msgid "Aa · Balanced"
 msgstr "Aa · Ausgewogen"
 
-#: src/Admin/DesignStudio.php:346
+#: src/Admin/DesignStudio.php:367
 msgid "Aa · Larger"
 msgstr "Aa · Größer"
 
-#: src/Admin/DesignStudio.php:347
+#: src/Admin/DesignStudio.php:368
 msgid "Choose a size → check the preview → save at the top. At 120%, all type is one fifth larger. You can return to 100% at any time."
 msgstr "So einfach geht’s: Größe wählen → Vorschau ansehen → oben speichern. Bei 120 % ist jede Schrift ein Fünftel größer. Sie können jederzeit zu 100 % zurückkehren."
 
-#: src/Admin/DesignStudio.php:348
+#: src/Admin/DesignStudio.php:369
 msgid "Custom date format (optional)"
 msgstr "Eigenes Datumsformat (optional)"
 
-#: src/Admin/DesignStudio.php:349
+#: src/Admin/DesignStudio.php:370
 msgid "Leave blank to use WordPress. Examples: m/d/Y or F j, Y. The preview shows the result."
 msgstr "Leer übernimmt WordPress. Beispiele: d.m.Y oder j. F Y. Die Vorschau zeigt das Ergebnis."
 
-#: src/Admin/DesignStudio.php:350
+#: src/Admin/DesignStudio.php:371
 msgid "Expert mode: adjust individual sizes and colors"
 msgstr "Expertenmodus: einzelne Größen und Farben fein abstimmen"
 
-#: src/Admin/DesignStudio.php:351
+#: src/Admin/DesignStudio.php:372
 msgid "Set each text size separately. Blank fields keep your previous pixel size. Examples: 28px, 1.75rem, 1.2em, 110%, or var(--text-xxl, 28px). These values are also multiplied by the overall size. Blank color fields inherit the color scheme."
 msgstr "Hier bestimmen Sie jede Schrift einzeln. Leer behält Ihre bisherige Pixelgröße. Beispiele: 28px, 1.75rem, 1.2em, 110% oder var(--text-xxl, 28px). Auch diese Werte werden mit der Gesamtgröße multipliziert. Ein leeres Farbfeld übernimmt das Farbschema."
 
-#: src/Admin/DesignStudio.php:354 src/Integrations/BuilderStyles.php:22
+#: src/Admin/DesignStudio.php:375 src/Integrations/BuilderStyles.php:22
 msgid "Heading"
 msgstr "Überschrift"
 
-#: src/Admin/DesignStudio.php:355
+#: src/Admin/DesignStudio.php:376
 msgid "Bible verse"
 msgstr "Bibelvers"
 
-#: src/Admin/DesignStudio.php:356
+#: src/Admin/DesignStudio.php:377
 msgid "Bible passage"
 msgstr "Bibelstelle"
 
-#: src/Admin/DesignStudio.php:357 src/Integrations/BuilderStyles.php:26
+#: src/Admin/DesignStudio.php:378 src/Integrations/BuilderStyles.php:26
 msgid "License & additional information"
 msgstr "Lizenz & Zusatzinfos"
 
-#: src/Admin/DesignStudio.php:358 src/Integrations/BuilderStyles.php:23
+#: src/Admin/DesignStudio.php:379 src/Integrations/BuilderStyles.php:23
 msgid "Date"
 msgstr "Datum"
 
-#: src/Admin/DesignStudio.php:361
+#: src/Admin/DesignStudio.php:382
 msgid "Size with unit or CSS variable"
 msgstr "Größe mit Einheit oder CSS-Variable"
 
-#: src/Admin/DesignStudio.php:361
+#: src/Admin/DesignStudio.php:382
 msgid "Color (#RRGGBB or blank)"
 msgstr "Farbe (#RRGGBB oder leer)"
 
-#: src/Admin/DesignStudio.php:362
+#: src/Admin/DesignStudio.php:383
 msgid "Which unit fits?"
 msgstr "Welche Einheit passt zu Ihnen?"
 
-#: src/Admin/DesignStudio.php:362
+#: src/Admin/DesignStudio.php:383
 msgid "px: a fixed starting size, the familiar choice."
 msgstr "px: eine feste Ausgangsgröße – der vertraute Klassiker."
 
-#: src/Admin/DesignStudio.php:362
+#: src/Admin/DesignStudio.php:383
 msgid "rem: follows your site’s base font size. At 16 px, 1.5rem = 24 px."
 msgstr "rem: folgt der Grundschrift Ihrer Website. Bei 16 px Grundschrift sind 1.5rem = 24 px."
 
-#: src/Admin/DesignStudio.php:362
+#: src/Admin/DesignStudio.php:383
 msgid "em and %: refer to the inherited font size of the surrounding element."
 msgstr "em und %: beziehen sich auf die geerbte Schriftgröße des umgebenden Elements."
 
-#: src/Admin/DesignStudio.php:362
+#: src/Admin/DesignStudio.php:383
 msgid "var(--text-xxl): uses an existing theme or builder CSS variable. Set a fallback with var(--text-xxl, 28px)."
 msgstr "var(--text-xxl): verwendet eine vorhandene CSS-Variable Ihres Themes oder Builders. Mit var(--text-xxl, 28px) legen Sie einen Ersatzwert fest."
 
-#: src/Admin/DesignStudio.php:362
+#: src/Admin/DesignStudio.php:383
 msgid "The CSS variable must contain a valid font size. Relative units adapt to their surroundings but do not automatically shrink at narrower widths. A responsive CSS variable can do that. The isolated preview does not load Bricks or framework variables and shows their fallback instead. Check these values on your site too. The dashboard widget uses its own font sizes."
 msgstr "Die CSS-Variable muss eine gültige Schriftgröße enthalten. Relative Einheiten sind anpassungsfähig, werden aber nicht automatisch je Bildschirmbreite kleiner. Eine responsive CSS-Variable kann das übernehmen. Die isolierte Vorschau lädt keine Bricks- oder Framework-Variablen und zeigt daher deren Ersatzwert. Prüfen Sie solche Werte zusätzlich auf Ihrer Website. Das Dashboard-Widget verwendet seine eigenen Schriftgrößen."
 
@@ -2021,24 +2022,24 @@ msgstr "Die CSS-Variable muss eine gültige Schriftgröße enthalten. Relative E
 msgid "4 · Colors with atmosphere"
 msgstr "4 · Farben mit Atmosphäre"
 
-#: src/Admin/DesignStudio.php:364
+#: src/Admin/DesignStudio.php:385
 msgid "Site color scheme"
 msgstr "Farbschema der Website"
 
-#: src/Admin/DesignStudio.php:368 src/Integrations/Bricks/BricksStyles.php:63
+#: src/Admin/DesignStudio.php:389 src/Integrations/Bricks/BricksStyles.php:63
 #: src/Integrations/Elementor/ElementorStyles.php:103
 msgid "Background"
 msgstr "Hintergrund"
 
-#: src/Admin/DesignStudio.php:369
+#: src/Admin/DesignStudio.php:390
 msgid "Text"
 msgstr "Text"
 
-#: src/Admin/DesignStudio.php:370
+#: src/Admin/DesignStudio.php:391
 msgid "Links & accent"
 msgstr "Links & Akzent"
 
-#: src/Admin/DesignStudio.php:375
+#: src/Admin/DesignStudio.php:396
 msgid "Custom colors apply in the custom scheme. Automatic follows the device’s light or dark mode. The dashboard keeps the WordPress surface and your personal admin accent."
 msgstr "Eigene Farben wirken im gleichnamigen Schema. Automatisch folgt dem hellen oder dunklen Gerätemodus. Im Dashboard bleibt die WordPress-Fläche mit Ihrem persönlichen Admin-Akzent erhalten."
 
@@ -2046,15 +2047,15 @@ msgstr "Eigene Farben wirken im gleichnamigen Schema. Automatisch folgt dem hell
 msgid "5 · Dashboard readings"
 msgstr "5 · Dashboard-Lesungen"
 
-#: src/Admin/DesignStudio.php:377
+#: src/Admin/DesignStudio.php:398
 msgid "Also display daily verses in the dashboard"
 msgstr "Die täglichen Verse auch im Dashboard anzeigen"
 
-#: src/Admin/DesignStudio.php:379
+#: src/Admin/DesignStudio.php:400
 msgid "Save your settings first. Then choose your personal readings and their order in the dashboard widget."
 msgstr "Speichern Sie zuerst die Einstellungen. Wählen Sie anschließend im Dashboard-Widget Ihre persönlichen Lesungen und ihre Reihenfolge."
 
-#: src/Admin/DesignStudio.php:380
+#: src/Admin/DesignStudio.php:401
 msgid "Open dashboard (new tab)"
 msgstr "Dashboard öffnen (neuer Tab)"
 
@@ -2062,95 +2063,95 @@ msgstr "Dashboard öffnen (neuer Tab)"
 msgid "6 · Other settings & data cleanup"
 msgstr "6 · Sonstiges & Datenpflege"
 
-#: src/Admin/DesignStudio.php:382
+#: src/Admin/DesignStudio.php:403
 msgid "Delete this site’s settings, personal dashboard preferences, annual data and Bible editions when uninstalling"
 msgstr "Beim Deinstallieren Einstellungen, persönliche Dashboard-Werte, Jahresdaten und Bibelausgaben dieser Website löschen"
 
-#: src/Admin/DesignStudio.php:383
+#: src/Admin/DesignStudio.php:404
 msgid "Deactivation preserves data. Day and year changes follow the WordPress timezone; import new years on the data sources page."
 msgstr "Deaktivieren behält die Daten. Der Tages- und Jahreswechsel folgt der WordPress-Zeitzone; neue Jahre importieren Sie in der Datenverwaltung."
 
-#: src/Admin/DesignStudio.php:385
+#: src/Admin/DesignStudio.php:406
 msgid "Live preview"
 msgstr "Live-Vorschau"
 
-#: src/Admin/DesignStudio.php:385
+#: src/Admin/DesignStudio.php:406
 msgid "How your verses look"
 msgstr "So wirken Ihre Verse"
 
-#: src/Admin/DesignStudio.php:386
+#: src/Admin/DesignStudio.php:407
 msgid "Local readings for the selected day. Without today’s data, a clearly labeled design sample is shown."
 msgstr "Lokale Lesungen für den gewählten Tag. Fehlen die Daten für heute, erscheint ein klar gekennzeichnetes Gestaltungsbeispiel."
 
-#: src/Admin/DesignStudio.php:387
+#: src/Admin/DesignStudio.php:408
 msgid "Width"
 msgstr "Breite"
 
-#: src/Admin/DesignStudio.php:387
+#: src/Admin/DesignStudio.php:408
 msgid "Available space"
 msgstr "Verfügbarer Platz"
 
-#: src/Admin/DesignStudio.php:387
+#: src/Admin/DesignStudio.php:408
 msgid "Mobile · 390 px"
 msgstr "Mobil · 390 px"
 
-#: src/Admin/DesignStudio.php:387
+#: src/Admin/DesignStudio.php:408
 msgid "Sidebar · 300 px"
 msgstr "Seitenleiste · 300 px"
 
-#: src/Admin/DesignStudio.php:388
+#: src/Admin/DesignStudio.php:409
 msgid "Context"
 msgstr "Bereich"
 
-#: src/Admin/DesignStudio.php:388
+#: src/Admin/DesignStudio.php:409
 msgid "Site"
 msgstr "Website"
 
-#: src/Admin/DesignStudio.php:388
+#: src/Admin/DesignStudio.php:409
 msgid "Dashboard colors"
 msgstr "Dashboard-Farben"
 
-#: src/Admin/DesignStudio.php:389
+#: src/Admin/DesignStudio.php:410
 msgid "Preview day"
 msgstr "Vorschautag"
 
-#: src/Admin/DesignStudio.php:389
+#: src/Admin/DesignStudio.php:410
 msgid "Today"
 msgstr "Heute"
 
-#: src/Admin/DesignStudio.php:389
+#: src/Admin/DesignStudio.php:410
 msgid "Tomorrow"
 msgstr "Morgen"
 
-#: src/Admin/DesignStudio.php:389
+#: src/Admin/DesignStudio.php:410
 msgid "Choose a date"
 msgstr "Datum wählen"
 
-#: src/Admin/DesignStudio.php:390
+#: src/Admin/DesignStudio.php:411
 msgid "Preview date"
 msgstr "Vorschaudatum"
 
-#: src/Admin/DesignStudio.php:391
+#: src/Admin/DesignStudio.php:412
 msgid "Preview only: no downloads or saved changes. Missing data for tomorrow or a chosen date is shown as a notice."
 msgstr "Nur Vorschau: kein Download, keine Speicherung. Fehlen Daten für morgen oder ein gewähltes Datum, erscheint ein Hinweis."
 
-#: src/Admin/DesignStudio.php:392
+#: src/Admin/DesignStudio.php:413
 msgid "Simulate strict theme rules"
 msgstr "Strenge Theme-Regeln simulieren"
 
-#: src/Admin/DesignStudio.php:393
+#: src/Admin/DesignStudio.php:414
 msgid "The preview shows the plugin’s design. Your theme may affect the available width. The simulation checks common spacing problems. The dashboard preview shows admin colors; choose your personal reading size in the widget itself."
 msgstr "Die Vorschau zeigt die Gestaltung des Plugins. Ihr Theme kann die verfügbare Breite beeinflussen. Die Simulation prüft typische Abstandsprobleme. Die Dashboard-Vorschau zeigt die Admin-Farben; Ihre persönliche Lesegröße wählen Sie direkt im Widget."
 
-#: src/Admin/DesignStudio.php:394
+#: src/Admin/DesignStudio.php:415
 msgid "Daily verse preview"
 msgstr "Vorschau der täglichen Verse"
 
-#: src/Admin/DesignStudio.php:395
+#: src/Admin/DesignStudio.php:416
 msgid "Refresh preview"
 msgstr "Vorschau aktualisieren"
 
-#: src/Admin/DesignStudio.php:396
+#: src/Admin/DesignStudio.php:308
 msgid "Live preview and JSON import require JavaScript. Settings can also be saved without JavaScript."
 msgstr "Live-Vorschau und JSON-Übernahme benötigen JavaScript. Die Einstellungen lassen sich auch ohne JavaScript speichern."
 
@@ -2158,27 +2159,27 @@ msgstr "Live-Vorschau und JSON-Übernahme benötigen JavaScript. Die Einstellung
 msgid "7 · Transfer, back up, reuse"
 msgstr "7 · Mitnehmen, sichern, wiederverwenden"
 
-#: src/Admin/DesignStudio.php:398
+#: src/Admin/DesignStudio.php:422
 msgid "A design includes layout, colors, font sizes and date format. A full backup also includes the source selection and other site settings. Bible texts, annual packages, personal dashboard preferences and builder styles are not included."
 msgstr "Ein Design enthält Layout, Farben, Schriftgrößen und Datumsformat. Die vollständige Sicherung enthält zusätzlich Quellenwahl und weitere Website-Einstellungen. Bibeltexte, Jahrespakete, persönliche Dashboard-Einstellungen und Builder-Stile sind nicht enthalten."
 
-#: src/Admin/DesignStudio.php:400
+#: src/Admin/DesignStudio.php:424
 msgid "Saved design as JSON"
 msgstr "Gespeichertes Design als JSON"
 
-#: src/Admin/DesignStudio.php:400
+#: src/Admin/DesignStudio.php:424
 msgid "All saved settings as JSON"
 msgstr "Alle gespeicherten Einstellungen als JSON"
 
-#: src/Admin/DesignStudio.php:401
+#: src/Admin/DesignStudio.php:425
 msgid "Import JSON file (up to 64 KiB)"
 msgstr "JSON-Datei übernehmen (bis 64 KiB)"
 
-#: src/Admin/DesignStudio.php:401
+#: src/Admin/DesignStudio.php:425
 msgid "Validate & load into form"
 msgstr "Prüfen & ins Formular übernehmen"
 
-#: src/Admin/DesignStudio.php:402
+#: src/Admin/DesignStudio.php:426
 msgid "Imports load into the form first. Review them before saving. Full imports can also change the uninstall deletion option."
 msgstr "Der Import wird zuerst ins Formular geladen. Prüfen Sie ihn in Ruhe und speichern Sie erst danach. Vollständige Importe können auch die Löschoption bei Deinstallation ändern."
 
@@ -2253,7 +2254,7 @@ msgstr "Etwas mehr Luft"
 #: src/Integrations/Bricks/PassageElement.php:67
 #: src/Integrations/Bricks/ScriptureElement.php:67
 #: src/Integrations/Elementor/PassageWidget.php:78
-#: src/Integrations/Elementor/ScriptureWidget.php:78 assets/passage-block.js:46
+#: src/Integrations/Elementor/ScriptureWidget.php:78 assets/passage-block.js:54
 #: assets/block.js:107
 msgid "Presentation"
 msgstr "Darstellung"
@@ -2278,11 +2279,11 @@ msgstr "Meine Lesungen"
 msgid "Order"
 msgstr "Reihenfolge"
 
-#: src/Admin/DashboardWidget.php:339
+#: src/Admin/DashboardWidget.php:339 src/Admin/DashboardWidget.php:339
 msgid "Move up"
 msgstr "Nach oben"
 
-#: src/Admin/DashboardWidget.php:339
+#: src/Admin/DashboardWidget.php:339 src/Admin/DashboardWidget.php:339
 msgid "Move down"
 msgstr "Nach unten"
 
@@ -2310,131 +2311,131 @@ msgstr "Bitte das Formular im Dashboard verwenden."
 msgid "This website is not available in the current network."
 msgstr "Diese Website ist im aktuellen Netzwerk nicht verfügbar."
 
-#: src/Admin/Admin.php:47
+#: src/Admin/Admin.php:49
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: src/Admin/Admin.php:152
+#: src/Admin/Admin.php:256
 msgid "Data sources and annual data"
 msgstr "Datenquellen und Jahresdaten"
 
-#: src/Admin/Admin.php:152
+#: src/Admin/Admin.php:256
 msgid "Ready for the year: download daily readings, check your sources and manage annual packages."
 msgstr "Gut versorgt durchs Jahr: Laden Sie neue Tagesverse, behalten Sie Ihre Quellen im Blick und verwalten Sie Ihre Jahrespakete."
 
-#: src/Admin/Admin.php:156
+#: src/Admin/Admin.php:260
 msgid "Verse data is stored exclusively under wp-content/uploads/daily-scripture/. Several editions of the same source and year can coexist. Replacement and deletion affect only the selected edition. Existing files and default output are preserved."
 msgstr "Die Versdaten werden ausschließlich unter wp-content/uploads/daily-scripture/ gespeichert. Mehrere Ausgaben derselben Quelle und desselben Jahres können parallel installiert sein. Ersetzen und Löschen betreffen nur die gewählte Ausgabe. Bestehende Dateien und die bisherige Standardausgabe bleiben erhalten."
 
-#: src/Admin/Admin.php:158
+#: src/Admin/Admin.php:262
 msgid "Manage installed annual packages"
 msgstr "Installierte Jahrespakete verwalten"
 
-#: src/Admin/Admin.php:170 src/Admin/Admin.php:210
+#: src/Admin/Admin.php:274 src/Admin/Admin.php:314
 msgid "Year"
 msgstr "Jahr"
 
-#: src/Admin/Admin.php:170
+#: src/Admin/Admin.php:274
 msgid "Edition / days"
 msgstr "Ausgabe / Tage"
 
-#: src/Admin/Admin.php:170
+#: src/Admin/Admin.php:274
 msgid "Imported (UTC)"
 msgstr "Importiert (UTC)"
 
-#: src/Admin/Admin.php:170
+#: src/Admin/Admin.php:274
 msgid "Status"
 msgstr "Status"
 
-#: src/Admin/Admin.php:170
+#: src/Admin/Admin.php:274
 msgid "Action"
 msgstr "Aktion"
 
-#: src/Admin/Admin.php:182
+#: src/Admin/Admin.php:286
 msgid "Complete / available"
 msgstr "Vollständig / verfügbar"
 
-#: src/Admin/Admin.php:182
+#: src/Admin/Admin.php:286
 msgid "Outside the permitted year range; display is blocked. Please delete this year."
 msgstr "Außerhalb des zulässigen Jahresbereichs; Ausgabe gesperrt. Bitte löschen."
 
-#: src/Admin/Admin.php:187
+#: src/Admin/Admin.php:291
 msgid "Confirm deletion"
 msgstr "Löschen bestätigen"
 
-#: src/Admin/Admin.php:188
+#: src/Admin/Admin.php:292
 msgid "Delete year"
 msgstr "Jahr löschen"
 
-#: src/Admin/Admin.php:197
+#: src/Admin/Admin.php:301
 msgid "Import an official annual file"
 msgstr "Offizielle Jahresdatei importieren"
 
-#: src/Admin/Admin.php:198
+#: src/Admin/Admin.php:302 src/Admin/Admin.php:302
 msgid "Download"
 msgstr "Download"
 
-#: src/Admin/Admin.php:198
+#: src/Admin/Admin.php:302
 msgid "Bible 2.0 file directory (alternative)"
 msgstr "Bible-2.0-Dateiverzeichnis (Alternative)"
 
-#: src/Admin/Admin.php:199
+#: src/Admin/Admin.php:303
 msgid "Supported: official Losungen XML/ZIP and Bible 2.0 TWD 1.1/XML/ZIP, up to 8 MiB. The entire file is checked before saving. No texts are fetched from Bibleserver."
 msgstr "Unterstützt: offizielles Losungen-XML/ZIP und Bible-2.0-TWD 1.1/XML/ZIP, maximal 8 MiB. Die gesamte Datei wird vor dem Speichern geprüft. Es werden keine Texte von Bibleserver abgerufen."
 
-#: src/Admin/Admin.php:200
+#: src/Admin/Admin.php:304
 msgid "Die Losungen: use only original files from losungen.de, unchanged verse pairs, free noncommercial use and the permitted year range. Notify the publisher of publication. Bible 2.0: also observe the rights of the respective Bible edition."
 msgstr "Die Losungen: nur Originaldateien von losungen.de, unveränderte Verspaare, kostenlose nichtkommerzielle Nutzung und zulässiger Jahresbereich. Die Veröffentlichung ist der Herausgeberin zu melden. Bible 2.0: zusätzlich die Rechte der jeweiligen Bibelausgabe beachten."
 
-#: src/Admin/Admin.php:200
+#: src/Admin/Admin.php:304
 msgid "Losungen terms of use"
 msgstr "Losungen-Nutzungsbedingungen"
 
-#: src/Admin/Admin.php:200
+#: src/Admin/Admin.php:304
 msgid "Bible 2.0 license information"
 msgstr "Bible-2.0-Lizenzinformationen"
 
-#: src/Admin/Admin.php:211
+#: src/Admin/Admin.php:315
 msgid "Annual file"
 msgstr "Jahresdatei"
 
-#: src/Admin/Admin.php:212
+#: src/Admin/Admin.php:316
 msgid "This file comes from the official provider. I have reviewed the source and Bible edition terms and may publish these texts here."
 msgstr "Die Datei stammt vom offiziellen Anbieter. Ich habe die Nutzungsbedingungen der Quelle und Bibelausgabe geprüft und darf diese Texte hier veröffentlichen."
 
-#: src/Admin/Admin.php:213
+#: src/Admin/Admin.php:317
 msgid "Replace an existing year completely after successful validation."
 msgstr "Ein vorhandenes Jahr nach erfolgreicher Prüfung vollständig ersetzen."
 
-#: src/Admin/Admin.php:214
+#: src/Admin/Admin.php:318
 msgid "Validate and import"
 msgstr "Prüfen und importieren"
 
-#: src/Admin/Admin.php:216
+#: src/Admin/Admin.php:320
 msgid "Install and manage freely licensed Bible editions"
 msgstr "Freie Bibelübersetzungen installieren und verwalten"
 
-#: src/Admin/Admin.php:237
+#: src/Admin/Admin.php:341
 msgid "Please enter a four-digit year."
 msgstr "Bitte eine vierstellige Jahreszahl angeben."
 
-#: src/Admin/Admin.php:256
+#: src/Admin/Admin.php:360
 msgid "Please confirm the source and permission to use the texts."
 msgstr "Bitte Herkunft und Nutzungsrechte bestätigen."
 
-#: src/Admin/Admin.php:260
+#: src/Admin/Admin.php:364
 msgid "Upload failed. Please choose a file and check the PHP upload limits."
 msgstr "Upload fehlgeschlagen. Bitte eine Datei auswählen und die PHP-Uploadgrenzen prüfen."
 
-#: src/Admin/Admin.php:265
+#: src/Admin/Admin.php:369
 msgid "The complete year was imported successfully."
 msgstr "Das vollständige Jahr wurde erfolgreich importiert."
 
-#: src/Admin/Admin.php:285
+#: src/Admin/Admin.php:389
 msgid "Please confirm deletion of this year."
 msgstr "Bitte das Löschen dieses Jahres bestätigen."
 
-#: src/Admin/Admin.php:288
+#: src/Admin/Admin.php:392
 msgid "The annual data was deleted."
 msgstr "Die Jahresdaten wurden gelöscht."
 
@@ -2450,19 +2451,19 @@ msgstr "Die JSON-Datei darf höchstens 64 KiB groß sein."
 msgid "This is not a supported Daily Scripture configuration (schema 1)."
 msgstr "Das ist keine unterstützte Daily-Scripture-Konfiguration (Schema 1)."
 
-#: src/Admin/SettingsTransfer.php:75
+#: src/Admin/SettingsTransfer.php:80
 msgid "The file contains missing or unknown settings. Nothing was imported."
 msgstr "Die Datei enthält fehlende oder unbekannte Einstellungen. Es wurde nichts übernommen."
 
-#: src/Admin/SettingsTransfer.php:79
+#: src/Admin/SettingsTransfer.php:84
 msgid "A setting has an invalid data type."
 msgstr "Ein Einstellungswert hat einen ungültigen Datentyp."
 
-#: src/Admin/SettingsTransfer.php:85
+#: src/Admin/SettingsTransfer.php:90
 msgid "The file contains an invalid value or exceeds an allowed range."
 msgstr "Die Datei enthält einen ungültigen Wert oder überschreitet einen zulässigen Bereich."
 
-#: src/Admin/SettingsTransfer.php:92
+#: src/Admin/SettingsTransfer.php:97
 msgid "The file contains invalid dashboard readings. Nothing was imported."
 msgstr "Die Datei enthält ungültige Dashboard-Lesungen. Es wurde nichts importiert."
 
@@ -2470,22 +2471,22 @@ msgstr "Die Datei enthält ungültige Dashboard-Lesungen. Es wurde nichts import
 msgid "Bible reference as title"
 msgstr "Bibelstelle als Titel"
 
-#: src/Integrations/PassageSettings.php:72
-#: src/Integrations/BuilderSettings.php:49 assets/passage-block.js:48
+#: src/Integrations/PassageSettings.php:73
+#: src/Integrations/BuilderSettings.php:50 assets/passage-block.js:57
 #: assets/block.js:108
 msgid "Spacing mode"
 msgstr "Ansicht"
 
-#: src/Integrations/PassageSettings.php:73
-#: src/Integrations/BuilderSettings.php:50 assets/passage-block.js:49
+#: src/Integrations/PassageSettings.php:74
+#: src/Integrations/BuilderSettings.php:51 assets/passage-block.js:58
 #: assets/block.js:108
 msgid "Color scheme"
 msgstr "Farbschema"
 
-#: src/Integrations/PassageSettings.php:80
+#: src/Integrations/PassageSettings.php:81
 #: src/Integrations/BuilderSettings.php:23
 #: src/Integrations/Bricks/PassageElement.php:89
-#: src/Integrations/Bricks/ScriptureElement.php:89 assets/passage-block.js:34
+#: src/Integrations/Bricks/ScriptureElement.php:89 assets/passage-block.js:39
 #: assets/block.js:75 assets/block.js:117
 msgid "Site setting"
 msgstr "Website-Einstellung"
@@ -2848,7 +2849,7 @@ msgid "Bible passage · Daily Scripture"
 msgstr "Bibelstelle · Daily Scripture"
 
 #: src/Integrations/Bricks/PassageElement.php:63
-#: src/Integrations/Elementor/PassageWidget.php:77 assets/passage-block.js:39
+#: src/Integrations/Elementor/PassageWidget.php:77 assets/passage-block.js:44
 msgid "Passage & translation"
 msgstr "Bibelstelle & Übersetzung"
 
@@ -2948,23 +2949,23 @@ msgstr "Leere Werte übernehmen die Plugin-Vorgaben. Eigene Werte gelten nur fü
 msgid "Selected passages from freely licensed Bible editions installed locally."
 msgstr "Eigene Bibelstellen aus lokal installierten freien Übersetzungen."
 
-#: assets/passage-block.js:41
+#: assets/passage-block.js:46
 msgid "Install the edition under Daily Scripture → Bible library first. Until then, the preview displays a notice."
 msgstr "Installieren Sie die Ausgabe zuerst unter Daily Scripture → Bibelbibliothek. Bis dahin zeigt die Vorschau einen Hinweis."
 
-#: assets/passage-block.js:44
+#: assets/passage-block.js:52
 msgid "Up to 50 verses in one chapter. Verse numbering follows the selected edition."
 msgstr "Bis zu 50 Verse in einem Kapitel. Die Verszählung richtet sich nach der gewählten Ausgabe."
 
-#: assets/passage-block.js:45
+#: assets/passage-block.js:53
 msgid "Leave blank to use the Bible reference as the title."
 msgstr "Leer zeigt die Bibelstelle als Titel."
 
-#: assets/passage-block.js:48
+#: assets/passage-block.js:57
 msgid "Compact"
 msgstr "Kompakt"
 
-#: assets/passage-block.js:49
+#: assets/passage-block.js:58
 msgid "Device setting"
 msgstr "Geräteeinstellung"
 
@@ -3952,3 +3953,163 @@ msgstr "WordPress"
 #: includes/deckerweb-plugin-library/src/I18n.php
 msgid "You already use one of my plugins. Find selected additions in the deckerweb tab."
 msgstr "Sie nutzen bereits ein Plugin von mir. Ausgewählte Ergänzungen finden Sie im deckerweb-Tab."
+
+#: src/Bible/VersePreview.php:61
+msgid "Loading local Bible passage …"
+msgstr "Lokale Bibelstelle wird geladen …"
+
+#: src/Bible/VersePreview.php:62
+msgid "No local preview is available. You can still open the reference link."
+msgstr "Keine lokale Vorschau verfügbar. Der Bibelstellen-Link kann weiterhin geöffnet werden."
+
+#: src/Bible/VersePreview.php:63
+msgid "Close preview"
+msgstr "Vorschau schließen"
+
+#: src/Bible/VersePreview.php:64
+msgid "Open reference website"
+msgstr "Bibelstelle auf externer Website öffnen"
+
+#: src/Bible/VersePreview.php:65
+msgid "Preview limited to the first six verses."
+msgstr "Die Vorschau zeigt höchstens die ersten sechs Verse."
+
+#: src/Bible/VersePreview.php:178
+msgid "The selected passage is unavailable in this local edition. Check the installed edition and verse numbering."
+msgstr "Die gewählte Bibelstelle ist in dieser lokalen Ausgabe nicht verfügbar. Bitte die installierte Ausgabe und die Verszählung prüfen."
+
+#: src/Bible/VersePreview.php:185
+msgid "Daily Scripture stores Bible texts and annual reading packages locally. Ordinary verse display does not contact the text providers. When local verse previews are enabled, opening a preview requests a short excerpt from this website; normal web-server logs may record that request. Automatic reference detection is optional."
+msgstr "Daily Scripture speichert Bibeltexte und Jahrespakete lokal. Die normale Versausgabe stellt keine Verbindung zu den Textanbietern her. Bei aktivierter lokaler Versvorschau wird erst beim Öffnen ein kurzer Auszug von dieser Website angefordert. Übliche Webserver-Protokolle können diese Anfrage erfassen. Die automatische Erkennung von Bibelstellen ist optional."
+
+#: src/Bible/VersePreview.php:185
+msgid "Provider connections occur when an administrator explicitly checks or downloads a package. Reference, source and license links lead to external websites only when followed. The plugin also uses the configured deckerweb update and catalog services. Review your hosting logs and enabled services when adapting this text to your privacy policy."
+msgstr "Verbindungen zu Textanbietern entstehen, wenn ein Administrator ausdrücklich eine Quelle prüft oder ein Paket herunterlädt. Bibelstellen-, Quellen- und Lizenzlinks führen erst beim Anklicken zu externen Websites. Das Plugin nutzt außerdem die eingerichteten deckerweb-Update- und Katalogdienste. Bitte die Protokollierung des Hostings und die aktivierten Dienste berücksichtigen, wenn dieser Text für die eigene Datenschutzerklärung angepasst wird."
+
+#: src/Bible/ReferenceLinks.php:103
+msgid "Daily Scripture references"
+msgstr "Daily Scripture · Bibelstellen"
+
+#: src/Bible/ReferenceLinks.php:114
+msgid "Do not automatically link Bible references in this content"
+msgstr "Bibelstellen in diesem Inhalt nicht automatisch verlinken"
+
+#: src/Bible/ReferenceParser.php:139
+msgid "Enter a reference such as Joh 3,16–18 or John 3:16–18 (one chapter)."
+msgstr "Bitte eine Bibelstelle wie Joh 3,16–18 oder John 3:16–18 eingeben (innerhalb eines Kapitels)."
+
+#: src/Admin/PageChrome.php:50 src/Admin/DesignStudio.php:295
+#: src/Admin/Admin.php:110 src/Admin/Admin.php:110
+msgid "Readings & references"
+msgstr "Lesungen & Bibelstellen"
+
+#: src/Admin/PageChrome.php:53 src/Admin/DesignStudio.php:298
+#: src/Admin/Admin.php:114
+msgid "Settings & backup"
+msgstr "Einstellungen & Sicherung"
+
+#: src/Admin/PageChrome.php:86
+msgid "GitHub repository"
+msgstr "GitHub-Repository"
+
+#: src/Admin/PageChrome.php:86 src/Admin/Admin.php:88
+msgid "Newsletter"
+msgstr "Newsletter"
+
+#: src/Admin/DesignStudio.php:317
+msgid "Sources & daily readings"
+msgstr "Quellen & Tageslesungen"
+
+#: src/Admin/Documentation.php:62 src/Admin/DesignStudio.php:337
+msgid "Bible references & local previews"
+msgstr "Bibelstellen & lokale Vorschau"
+
+#: src/Admin/DesignStudio.php:338
+msgid "Enable local Bible reference previews"
+msgstr "Lokale Vorschau für Bibelstellen aktivieren"
+
+#: src/Admin/DesignStudio.php:339
+msgid "Automatically link Bible references in posts and pages"
+msgstr "Bibelstellen in Beiträgen und Seiten automatisch verlinken"
+
+#: src/Admin/DesignStudio.php:340
+msgid "Both features are optional. Previews load only when opened and never download a Bible. Existing links, code, headings and Daily Scripture readings are excluded from automatic linking. Use the editor checkbox to exclude a post, or the CSS class ds-no-references for a text area."
+msgstr "Beide Funktionen sind optional. Die Vorschau lädt erst beim Öffnen und lädt keine Bibelausgabe herunter. Vorhandene Links, Code, Überschriften und Daily-Scripture-Lesungen bleiben bei der automatischen Verlinkung ausgespart. Einzelne Beiträge lassen sich über das Kontrollkästchen im Editor ausschließen, Textbereiche über die CSS-Klasse ds-no-references."
+
+#: src/Admin/DesignStudio.php:343
+msgid "Preview Bible · German content"
+msgstr "Vorschaubibel · deutsche Inhalte"
+
+#: src/Admin/DesignStudio.php:344
+msgid "Preview Bible · English content"
+msgstr "Vorschaubibel · englische Inhalte"
+
+#: src/Admin/DesignStudio.php:354
+msgid "Install the chosen editions in the Bible library. The content language follows Polylang/WPML when available, otherwise the website language. External Bibleserver links keep their own translation setting."
+msgstr "Die gewählten Ausgaben müssen in der Bibelbibliothek installiert sein. Die Inhaltssprache folgt Polylang/WPML, sofern verfügbar, sonst der Website-Sprache. Für externe Bibleserver-Links gilt weiterhin die eigene Übersetzungseinstellung."
+
+#: src/Admin/DesignStudio.php:361 src/Integrations/PassageSettings.php:71
+#: src/Integrations/BuilderSettings.php:48 assets/passage-block.js:55
+#: assets/block.js:108
+msgid "Heading level"
+msgstr "Überschriftenebene"
+
+#: src/Admin/DesignStudio.php:361
+msgid "Choose a heading level that fits the page structure. Font size stays unchanged."
+msgstr "Wählen Sie die Überschriftenebene passend zur Seitengliederung. Die Schriftgröße bleibt unverändert."
+
+#: src/Admin/DesignStudio.php:397
+msgid "Dashboard readings"
+msgstr "Dashboard-Lesungen"
+
+#: src/Admin/DesignStudio.php:402
+msgid "Data cleanup"
+msgstr "Datenbereinigung"
+
+#: src/Admin/DesignStudio.php:422
+msgid "Import, export & backup"
+msgstr "Import, Export & Sicherung"
+
+#: src/Admin/Admin.php:76
+msgid "View details"
+msgstr "Details anzeigen"
+
+#: assets/passage-block.js:38
+msgid "Reference applied. Check the preview below."
+msgstr "Bibelstelle übernommen. Prüfen Sie die Vorschau darunter."
+
+#: assets/passage-block.js:38
+msgid "The reference could not be resolved."
+msgstr "Die Bibelstelle konnte nicht aufgelöst werden."
+
+#: src/Admin/Documentation.php:112 assets/passage-block.js:47
+msgid "Quick reference (German or English)"
+msgstr "Bibelstelle direkt eingeben (Deutsch oder Englisch)"
+
+#: assets/passage-block.js:47
+msgid "Example: Joh 3,16–18 or John 3:16–18. Then apply the reference."
+msgstr "Beispiel: Joh 3,16–18 oder John 3:16–18. Anschließend die Bibelstelle übernehmen."
+
+#: assets/passage-block.js:48
+msgid "Apply reference"
+msgstr "Bibelstelle übernehmen"
+
+#: src/Admin/Documentation.php:62
+msgid "Enable previews or automatic linking under Readings & references. Install the selected German and English preview editions first. Focus or hover opens a local preview; Escape closes it, and the down arrow moves focus into it. On touch screens, the first tap opens the preview and the second follows the link. Posts and text areas can be excluded from automatic linking."
+msgstr "Aktivieren Sie die Vorschau oder automatische Verlinkung unter Lesungen & Bibelstellen. Installieren Sie zuerst die gewählten deutschen und englischen Vorschaubibeln. Fokus oder Mauszeiger öffnen die lokale Vorschau; Escape schließt sie, die Pfeiltaste nach unten setzt den Fokus hinein. Auf Touchscreens öffnet der erste Tipp die Vorschau, der zweite folgt dem Link. Beiträge und Textbereiche lassen sich von der automatischen Verlinkung ausschließen."
+
+#: src/Admin/Documentation.php:77
+msgid "Export your design or plugin settings as JSON under Settings & backup. Save builder styles with the builder’s own templates. JSON settings do not include Bible texts or annual packages."
+msgstr "Exportieren Sie die Gestaltung oder alle Plugin-Einstellungen unter Einstellungen & Sicherung als JSON. Builder-Stile speichern Sie in den Vorlagen des Builders. JSON-Einstellungen enthalten keine Bibeltexte oder Jahrespakete."
+
+#: src/Admin/Documentation.php:112
+msgid "Resolve one reference in German or English, with a heading level matching your page structure."
+msgstr "Eine deutsche oder englische Bibelstelle direkt auflösen und die Überschriftenebene an die Seitengliederung anpassen."
+
+#: src/Admin/Documentation.php:126
+msgid "Passages only: an explicit German or English reference within one chapter. When supplied, it replaces book, chapter, from and to."
+msgstr "Nur für Bibelstellen: eine eindeutige deutsche oder englische Referenz innerhalb eines Kapitels. Wenn angegeben, ersetzt sie book, chapter, from und to."
+
+#: src/Admin/Documentation.php:127
+msgid "Both shortcodes: h2, h3, h4, h5 or h6. Leave blank to inherit the site setting; font size is independent."
+msgstr "Beide Shortcodes: h2, h3, h4, h5 oder h6. Leer übernimmt die Website-Einstellung; die Schriftgröße bleibt unabhängig davon."

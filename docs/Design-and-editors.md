@@ -1,6 +1,17 @@
-# Design, editors and settings transfer · Daily Scripture 1.2.0
+# Design, editors and settings transfer · Daily Scripture 1.3.0
 
 [User guide](English.md) · [FAQ](FAQ-English.md) · [Deutsch](Gestaltung-und-Editoren.md)
+
+## Settings by task
+
+- **Readings & references:** daily sources, headings, external link translation, optional local previews and automatic reference links.
+- **Design:** layout, heading level, type, colors and the live preview.
+- **Dashboard:** available widget readings. Personal order and sizes remain in the widget; the Network Admin uses its selected reference website.
+- **Settings & backup:** JSON import/export and the optional uninstall cleanup.
+- **Data sources** and **Bible library:** annual packages, language assignments and installed Bible editions.
+
+Saving one area preserves the others. Full JSON imports display all imported settings for review before saving.
+
 
 ![Design settings and preview](https://raw.githubusercontent.com/deckerweb/daily-scripture/main/assets/screenshots/settings-en.png)
 

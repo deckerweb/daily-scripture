@@ -1,5 +1,13 @@
 == Changelog ==
 
+= 1.3.0 =
+* Neu: Optionale lokale Versvorschau und automatische Bibelstellen-Links in Beiträgen und Seiten, mit deutscher und englischer Erkennung sowie gezielten Ausschlüssen.
+* Neu: Deutsche oder englische Bibelstellen direkt im Bibelstellen-Block und Shortcode eingeben.
+* Neu: Wählbare Überschriftenebenen unabhängig von der optischen Schriftgröße.
+* Neu: Textvorschlag für die WordPress-Datenschutzerklärung zu lokalen Lesungen, Vorschauen und Anbieter-Verbindungen.
+* Verbessert: Getrennte Einstellungsbereiche für Lesungen, Gestaltung, Dashboard und Sicherungen; vorhandene Einstellungen bleiben erhalten.
+* Verbessert: Plugin-Details und Newsletter-Links im Admin.
+
 = 1.2.0 =
 
 
@@ -35,6 +43,13 @@
 * Behoben: Netzwerkaktivierung wird mit der eingebundenen Library 0.8.1 unterstützt, auch bei erstmaliger Aktivierung neben einer älteren Library-Kopie.
 
 ## 1.0.0
+
+* Neu: Persönliche Widget-Quellenwahl, mehrere Lesungen und anpassbare Reihenfolge für WordPress-Websites, auch in Multisite; eigene Bibelstellen und wählbare Bezugswebsite im Network Admin.
+* Verbessert: Moderner WordPress-Farbwähler im Modal, übersichtliche Dashboard-Einstellungen und besser lesbare Widget-Abstände.
+* Behoben: Strengere Paketprüfung bei Sammelupdates und getrennte Datenbereinigung in Multisite; Einstellungen bleiben standardmäßig erhalten.
+* Sonstiges: Englische Oberfläche sowie deutsche Du-/Sie-Fassungen; aktualisierte Dokumentation und lokale Updategrafiken.
+
+= 1.0.0 =
 
 * Neu: Persönliche Widget-Quellenwahl, mehrere Lesungen und anpassbare Reihenfolge für WordPress-Websites, auch in Multisite; eigene Bibelstellen und wählbare Bezugswebsite im Network Admin.
 * Verbessert: Moderner WordPress-Farbwähler im Modal, übersichtliche Dashboard-Einstellungen und besser lesbare Widget-Abstände.

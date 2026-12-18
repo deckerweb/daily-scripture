@@ -62,7 +62,7 @@ final class Renderer {
 		echo '<div class="' . esc_attr( $presentation['classes'] ) . '" style="' . esc_attr( $presentation['style'] ) . '" data-ds-component="1" data-source="' . esc_attr( $source ) . '">';
 		foreach ( $sets as $set ) {
 			$day = new \DateTimeImmutable( $set['date'] . ' 12:00:00', wp_timezone() );
-			echo '<section class="daily-scripture__source"><header class="daily-scripture__header"><h3 class="daily-scripture__title">' . esc_html( ! empty( $set['preview_sample'] ) ? $set['label'] : Presentation::heading( $set['source'], $display ) . ( ! empty( $set['selected_edition'] ) ? ' · ' . ( $set['edition'] ?? '' ) : '' ) ) . '</h3>';
+			echo '<section class="daily-scripture__source"><header class="daily-scripture__header"><' . esc_attr( $presentation['heading_level'] ) . ' class="daily-scripture__title">' . esc_html( ! empty( $set['preview_sample'] ) ? $set['label'] : Presentation::heading( $set['source'], $display ) . ( ! empty( $set['selected_edition'] ) ? ' · ' . ( $set['edition'] ?? '' ) : '' ) ) . '</' . esc_attr( $presentation['heading_level'] ) . '>';
 			echo '<time class="daily-scripture__date" datetime="' . esc_attr( $set['date'] ) . '">' . esc_html( wp_date( $presentation['format'], $day->getTimestamp(), wp_timezone() ) ) . '</time></header>';
 			if ( 'ok' !== $set['status'] || 2 !== count( $set['items'] ) ) {
 				echo '<p>' . esc_html( 'language_missing' === $set['status'] ? __( 'No annual edition is assigned to this page language. Configure its edition under Data sources.', 'daily-scripture' ) : __( 'No approved local data is available for this date.', 'daily-scripture' ) ) . '</p></section>';
@@ -75,7 +75,8 @@ final class Renderer {
 					echo '<p class="daily-scripture__text">' . esc_html( $item['intro'] ) . '</p>';
 				}
 				echo '<p class="daily-scripture__text">' . $this->verse_text( $item['text'], $set['source'] ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- verse_text escapes every source fragment.
-				echo '<cite class="daily-scripture__reference"><a href="' . esc_url( ReferenceLink::url( $item['reference'], (string) ( $display['bibleserver_translation'] ?? '' ) ) ) . '">' . esc_html( $item['reference'] ) . '</a></cite></blockquote>';
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- VersePreview::attributes escapes each attribute; all other output is escaped inline.
+				echo '<cite class="daily-scripture__reference"><a href="' . esc_url( ReferenceLink::url( $item['reference'], (string) ( $display['bibleserver_translation'] ?? '' ) ) ) . '"' . \Deckerweb\DailyScripture\Bible\VersePreview::attributes( $item['reference'] ) . '>' . esc_html( $item['reference'] ) . '</a></cite></blockquote>';
 			}
 			echo '</div><footer class="daily-scripture__meta">';
 			if ( 'herrnhuter' === $set['source'] ) {

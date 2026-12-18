@@ -215,7 +215,7 @@ Plugin, WordPress and PHP versions, editor and theme, affected source/year or pa
 
 ## How do I choose widget readings and their website?
 
-Define available readings in **Daily Scripture → Design → Dashboard**: Die Losungen, Bible 2.0 and up to six passages from installed local Bible editions (up to 50 verses in one chapter). Save the website settings, then open **Display options** in the widget. Select one or more readings and use **Move up / Move down** to order them. Without JavaScript, numeric positions remain available. No configured readings produces a quiet notice; missing yearly data or an unavailable edition is reported per reading. Personal choices do not change website output. Full JSON settings exports include the reading definitions; design-only and older exports leave them unchanged. Install the required editions on the destination website before saving imported passage definitions.
+Define available readings in **Daily Scripture → Dashboard**: Die Losungen, Bible 2.0 and up to six passages from installed local Bible editions (up to 50 verses in one chapter). Save the website settings, then open **Display options** in the widget. Select one or more readings and use **Move up / Move down** to order them. Without JavaScript, numeric positions remain available. No configured readings produces a quiet notice; missing yearly data or an unavailable edition is reported per reading. Personal choices do not change website output. Full JSON settings exports include the reading definitions; design-only and older exports leave them unchanged. Install the required editions on the destination website before saving imported passage definitions.
 
 The Network Admin widget uses a personally selected active website in the current network and visibly names it. When only the main website is active, it is used automatically. With multiple active websites or network activation, select the source website; save once after changing it to load its configured readings, then choose your personal selection. An unavailable previous website falls back with a notice. The network widget is available when the plugin is active on the main website or network-wide; activation only on a subsite does not load it in Network Admin. The website widget switch affects that website's dashboard; the network reading view is independent. Website choices are paginated in groups of 50. No separate network Bible storage is created.
 
@@ -263,3 +263,9 @@ AO Lab selects **one passage per day**. The two slots let you read it in differe
 ### Can I upload an English Losungen package?
 
 No English Losungen download or approved English package is offered. The multi-edition storage does not grant text permissions. Only use supported original packages whose terms permit the intended use. The English BSB and WEB British Bibles are separate sources, not translations of the Herrnhuter Losungen. [Languages and source limits](Multilingual-pages.md).
+
+## Bible references and previews
+
+### Does automatic linking change my saved text?
+
+No. It changes eligible references only in the rendered post/page output, remains off until enabled and can be excluded per post or text area. Preview requests use this website’s installed Bible editions. See [references and previews](Bible-references-and-previews.md).

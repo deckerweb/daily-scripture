@@ -1,6 +1,17 @@
-# Gestaltung, Editoren und Einstellungsübertragung · Daily Scripture 1.2.0
+# Gestaltung, Editoren und Einstellungsübertragung · Daily Scripture 1.3.0
 
 [Anleitung](Deutsch.md) · [FAQ](FAQ-Deutsch.md) · [English](Design-and-editors.md)
+
+## Einstellungen nach Aufgabe
+
+- **Lesungen & Bibelstellen:** Tagesquellen, Überschriften, externe Linkübersetzung sowie optionale lokale Vorschau und automatische Bibelstellen-Links.
+- **Gestaltung:** Layout, Überschriftenebene, Schrift, Farben und Live-Vorschau.
+- **Dashboard:** verfügbare Widget-Lesungen. Persönliche Reihenfolge und Größen bleiben im Widget; der Network Admin nutzt die gewählte Bezugswebsite.
+- **Einstellungen & Sicherung:** JSON-Import/-Export und optionale Datenbereinigung bei Deinstallation.
+- **Datenquellen** und **Bibelbibliothek:** Jahrespakete, Sprachzuordnungen und installierte Bibelausgaben.
+
+Speichern erhält die Werte der anderen Bereiche. Ein vollständiger JSON-Import zeigt die geladenen Einstellungen vor dem Speichern zur Prüfung an.
+
 
 ![Gestaltungseinstellungen und Vorschau](https://raw.githubusercontent.com/deckerweb/daily-scripture/main/assets/screenshots/settings-de.png)
 

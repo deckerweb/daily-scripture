@@ -1,6 +1,8 @@
-# Dashboard and Multisite · Daily Scripture 1.2.0
+# Dashboard and Multisite · Daily Scripture 1.3.0
 
 [User guide](English.md) · [FAQ](FAQ-English.md) · [Deutsch](Dashboard-und-Multisite.md)
+
+![Available dashboard readings in their own settings area](https://raw.githubusercontent.com/deckerweb/daily-scripture/main/assets/screenshots/dashboard-settings-en.png)
 
 ![One daily passage in two Bible editions](https://raw.githubusercontent.com/deckerweb/daily-scripture/main/assets/screenshots/dashboard-en.png)
 
@@ -16,7 +18,7 @@ Six additional annual readings with fixed editions and two AO Lab editions of th
 
 ## Personal readings
 
-Define available readings in **Daily Scripture → Design → Dashboard**: Die Losungen, Bible 2.0 and up to six passages from installed local Bible editions (up to 50 verses in one chapter). Save the website settings, then open **Display options** in the widget. Select one or more readings and use **Move up / Move down** to order them. Without JavaScript, numeric positions remain available. No configured readings produces a quiet notice; missing yearly data or an unavailable edition is reported per reading. Personal choices do not change website output. Full JSON settings exports include the reading definitions; design-only and older exports leave them unchanged. Install the required editions on the destination website before saving imported passage definitions.
+Define available readings in **Daily Scripture → Dashboard**: Die Losungen, Bible 2.0 and up to six passages from installed local Bible editions (up to 50 verses in one chapter). Save the website settings, then open **Display options** in the widget. Select one or more readings and use **Move up / Move down** to order them. Without JavaScript, numeric positions remain available. No configured readings produces a quiet notice; missing yearly data or an unavailable edition is reported per reading. Personal choices do not change website output. Full JSON settings exports include the reading definitions; design-only and older exports leave them unchanged. Install the required editions on the destination website before saving imported passage definitions.
 
 The Network Admin widget uses a personally selected active website in the current network and visibly names it. When only the main website is active, it is used automatically. With multiple active websites or network activation, select the source website; save once after changing it to load its configured readings, then choose your personal selection. An unavailable previous website falls back with a notice. The network widget is available when the plugin is active on the main website or network-wide; activation only on a subsite does not load it in Network Admin. The website widget switch affects that website's dashboard; the network reading view is independent. Website choices are paginated in groups of 50. No separate network Bible storage is created.
 

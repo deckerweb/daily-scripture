@@ -1,6 +1,17 @@
-# Anleitung · Daily Scripture 1.2.0
+# Anleitung · Daily Scripture 1.3.0
 
 **Tagesverse und Bibelstellen für WordPress.** Worte, die den Tag erhellen.
+
+## Einstellungen nach Aufgabe
+
+- **Lesungen & Bibelstellen:** Tagesquellen, Überschriften, externe Linkübersetzung sowie optionale lokale Vorschau und automatische Bibelstellen-Links.
+- **Gestaltung:** Layout, Überschriftenebene, Schrift, Farben und Live-Vorschau.
+- **Dashboard:** verfügbare Widget-Lesungen. Persönliche Reihenfolge und Größen bleiben im Widget; der Network Admin nutzt die gewählte Bezugswebsite.
+- **Einstellungen & Sicherung:** JSON-Import/-Export und optionale Datenbereinigung bei Deinstallation.
+- **Datenquellen** und **Bibelbibliothek:** Jahrespakete, Sprachzuordnungen und installierte Bibelausgaben.
+
+Speichern erhält die Werte der anderen Bereiche. Ein vollständiger JSON-Import zeigt die geladenen Einstellungen vor dem Speichern zur Prüfung an.
+
 
 Daily Scripture funktioniert auf einer einzelnen WordPress-Website und ist Multisite-kompatibel. Zur Auswahl stehen die **Herrnhuter Losungen (Die Losungen)**, Bible 2.0, eine unabhängige AO-Lab-Tagesstelle und eigene Bibelstellen. Die Bibelbibliothek bietet vier deutsche und **zwei englische Ausgaben: Berean Standard Bible (BSB) und World English Bible British Edition**. Die Sprache der Texte ist unabhängig von der Oberfläche.
 
@@ -38,3 +49,5 @@ Vollständige kopierbare Beispiele stehen im Admin unter **Shortcodes**. Die aut
 Texte werden getrennt vom Plugin installiert. Downloads starten nur auf ausdrückliche Anforderung; die jeweiligen Rechte und vollständigen Quellenhinweise bleiben maßgeblich. Für Die Losungen wird derzeit nur der offizielle deutsche Download angeboten.
 
 [FAQ](FAQ-Deutsch.md) · [Vollständiger Änderungsverlauf](Changelog-Deutsch.md) · [Plugin-Website](https://deckerwebplugins.com/de/plugins/daily-scripture/)
+
+[Bibelstellen und lokale Vorschau](Bibelstellen-und-Vorschau.md)

@@ -8,6 +8,7 @@
 - [Multilingual pages](Multilingual-pages.md)
 - [Dashboard and Multisite](Dashboard-and-Multisite.md)
 - [Design, editors and settings transfer](Design-and-editors.md)
+- [Bible references and previews](Bible-references-and-previews.md)
 - [FAQ](FAQ-English.md)
 - [Changelog](Changelog-English.md)
 
@@ -19,6 +20,7 @@
 - [Mehrsprachige Seiten](Mehrsprachige-Seiten.md)
 - [Dashboard und Multisite](Dashboard-und-Multisite.md)
 - [Gestaltung, Editoren und Einstellungsübertragung](Gestaltung-und-Editoren.md)
+- [Bibelstellen und Vorschau](Bibelstellen-und-Vorschau.md)
 - [FAQ](FAQ-Deutsch.md)
 - [Änderungsverlauf](Changelog-Deutsch.md)
 

@@ -1,4 +1,4 @@
-# Sources and annual packages · Daily Scripture 1.2.0
+# Sources and annual packages · Daily Scripture 1.3.0
 
 [User guide](English.md) · [FAQ](FAQ-English.md) · [Deutsch](Jahrespakete.md)
 

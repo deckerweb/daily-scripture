@@ -129,6 +129,7 @@ final class Cleanup {
 		}
 		delete_option( \Deckerweb\DailyScripture\Data\AnnualEditions::OPTION );
 		delete_option( \Deckerweb\DailyScripture\Bible\DailyVerse::OPTION );
+		delete_metadata( 'post', 0, '_daily_scripture_no_references', '', true );
 		delete_option( 'daily_scripture_settings' );
 		delete_option( \Deckerweb\DailyScripture\Admin\DashboardReadings::OPTION );
 		delete_metadata( 'user', 0, $wpdb->get_blog_prefix() . 'daily_scripture_dashboard', '', true );

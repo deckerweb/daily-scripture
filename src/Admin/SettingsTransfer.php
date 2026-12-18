@@ -59,6 +59,11 @@ final class SettingsTransfer {
 		}
 		$expected = 'design' === $data['kind'] ? Presentation::defaults() : Settings::defaults();
 		$input    = $data['settings'];
+		// Schema-1 files from before 1.3.0 preserve the new optional settings.
+		foreach ( array( 'heading_level', 'verse_preview', 'auto_references', 'preview_edition_de', 'preview_edition_en' ) as $key ) {
+			if ( array_key_exists( $key, $expected ) && ! array_key_exists( $key, $input ) ) {
+				$input[ $key ] = Settings::get( $key, $expected[ $key ] ); }
+		}
 		// Older schema-1 exports may predate a source heading; preserve current site choices.
 		foreach ( array( 'title_herrnhuter', 'title_bible2', 'title_aolab' ) as $key ) {
 			if ( ! array_key_exists( $key, $input ) ) {

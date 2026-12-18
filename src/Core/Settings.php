@@ -22,6 +22,10 @@ final class Settings {
 			array(
 				'default_source'           => 'herrnhuter',
 				'dashboard_widget'         => 1,
+				'verse_preview'            => 0,
+				'auto_references'          => 0,
+				'preview_edition_de'       => 'luther-1912',
+				'preview_edition_en'       => 'webbritish-2020',
 				'bibleserver_translation'  => 'LUT',
 				'remove_data_on_uninstall' => 0,
 			)

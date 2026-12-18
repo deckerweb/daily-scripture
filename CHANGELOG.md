@@ -2,6 +2,14 @@
 
 [Readme](README.md) · [Deutsch](docs/Changelog-Deutsch.md)
 
+### 1.3.0
+- **New:** Optional local verse previews and automatic Bible reference links in posts and pages, with German and English recognition and editorial exclusions.
+- **New:** Quick German/English reference entry in the Bible passage block and shortcode.
+- **New:** Selectable heading levels independent of visual font size.
+- **New:** A WordPress privacy-policy text suggestion for local readings, previews and provider connections.
+- **Improved:** Separate settings areas for readings, design, dashboard and backups, preserving existing settings.
+- **Improved:** Plugin details and newsletter links in the administration.
+
 ### 1.2.0
 
 
@@ -37,6 +45,13 @@
 - **Fixed:** Network activation is supported with the bundled Library 0.8.1, including first activation beside an older Library copy.
 
 ## 1.0.0
+
+- **New:** Personal dashboard source selection, multiple readings and ordering for WordPress websites, including Multisite; configured Bible passages and a selectable Network Admin source website.
+- **Improved:** Modern WordPress color modal, dedicated dashboard settings and more readable widget spacing.
+- **Fixed:** Stricter bulk-update package checks and isolated Multisite data cleanup; settings are retained by default.
+- **Misc:** English interface and informal/formal German; updated documentation and local update artwork.
+
+### 1.0.0
 
 - **New:** Personal dashboard source selection, multiple readings and ordering for WordPress websites, including Multisite; configured Bible passages and a selectable Network Admin source website.
 - **Improved:** Modern WordPress color modal, dedicated dashboard settings and more readable widget spacing.

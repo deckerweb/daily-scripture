@@ -30,18 +30,20 @@ final class DesignStudio {
 	}
 
 	/**
-	 * Load studio assets only on this settings screen.
+	 * Load studio assets only in the four settings areas.
 	 *
 	 * @param string $hook Admin screen hook.
 	 * @return void
 	 */
 	public function assets( string $hook ): void {
-		if ( 'toplevel_page_daily-scripture' !== $hook ) {
+		if ( ! in_array( $hook, array( 'toplevel_page_daily-scripture', 'daily-scripture_page_daily-scripture-design', 'daily-scripture_page_daily-scripture-dashboard', 'daily-scripture_page_daily-scripture-settings' ), true ) ) {
 			return;
 		}
-		wp_enqueue_style( 'wp-components' );
-		wp_enqueue_script( 'daily-scripture-color-picker', DAILY_SCRIPTURE_URL . 'assets/color-picker.js', array( 'wp-components', 'wp-element', 'wp-i18n' ), DAILY_SCRIPTURE_VERSION, true );
-		wp_set_script_translations( 'daily-scripture-color-picker', 'daily-scripture', DAILY_SCRIPTURE_DIR . 'languages' );
+		if ( in_array( $hook, array( 'daily-scripture_page_daily-scripture-design', 'daily-scripture_page_daily-scripture-settings' ), true ) ) {
+			wp_enqueue_style( 'wp-components' );
+			wp_enqueue_script( 'daily-scripture-color-picker', DAILY_SCRIPTURE_URL . 'assets/color-picker.js', array( 'wp-components', 'wp-element', 'wp-i18n' ), DAILY_SCRIPTURE_VERSION, true );
+			wp_set_script_translations( 'daily-scripture-color-picker', 'daily-scripture', DAILY_SCRIPTURE_DIR . 'languages' );
+		}
 		wp_enqueue_style( 'daily-scripture-studio', DAILY_SCRIPTURE_URL . 'assets/css/studio.css', array(), DAILY_SCRIPTURE_VERSION );
 		wp_enqueue_script( 'daily-scripture-studio', DAILY_SCRIPTURE_URL . 'assets/studio.js', array(), DAILY_SCRIPTURE_VERSION, true );
 		wp_localize_script(
@@ -102,7 +104,7 @@ final class DesignStudio {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- authorize verifies the nonce.
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- All settings are validated by the shared sanitizer immediately below.
 		$input    = isset( $_POST['settings'] ) && is_array( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : array();
-		$settings = ( new Admin() )->sanitize( $input );
+		$settings = ( new Admin() )->sanitize( array_merge( Settings::all(), $input ) );
 		$admin    = isset( $_POST['context'] ) && 'dashboard' === $_POST['context'];
 		$stress   = isset( $_POST['stress'] ) && '1' === $_POST['stress'];
 		$mode     = isset( $_POST['preview_day'] ) ? ( is_string( $_POST['preview_day'] ) ? sanitize_key( wp_unslash( $_POST['preview_day'] ) ) : 'invalid' ) : 'today';
@@ -283,36 +285,36 @@ final class DesignStudio {
 	}
 
 	/**
-	 * Main settings screen.
+	 * Render one settings area; disabled sibling fields remain available for full-import review.
 	 *
+	 * @param string $section Selected settings area.
 	 * @return void
 	 */
-	public function page(): void {
+	public function page( string $section = 'readings' ): void {
+		$groups  = array(
+			'readings'  => __( 'Readings & references', 'daily-scripture' ),
+			'design'    => __( 'Design', 'daily-scripture' ),
+			'dashboard' => __( 'Dashboard', 'daily-scripture' ),
+			'settings'  => __( 'Settings & backup', 'daily-scripture' ),
+		);
+		$section = isset( $groups[ $section ] ) ? $section : 'readings';
+		$page    = 'readings' === $section ? 'daily-scripture' : 'daily-scripture-' . $section;
 		$s       = Settings::all();
 		$choices = Presentation::choices();
 		?>
 		<div class="wrap ds-studio ds-admin">
-		<?php PageChrome::header( 'daily-scripture', __( 'A good place for the daily word.', 'daily-scripture' ), __( 'Daily readings for your WordPress website, also in Multisite. Choose your sources, shape the design and preview the result.', 'daily-scripture' ) ); ?>
+		<?php PageChrome::header( $page, $groups[ $section ], __( 'Daily readings for your WordPress website, also in Multisite. Choose your sources, shape the design and preview the result.', 'daily-scripture' ) ); ?>
 		<div class="ds-actionbar"><div><strong>Daily Scripture</strong><span id="ds-save-status" role="status"><?php esc_html_e( 'Your daily word. Your style.', 'daily-scripture' ); ?></span></div><button type="submit" form="ds-settings-form" class="button button-primary button-hero"><span class="ds-save-dot" aria-hidden="true" hidden>●</span><?php esc_html_e( 'Save settings', 'daily-scripture' ); ?></button></div>
-		<?php settings_errors(); ?>
-		<nav class="ds-studio__nav" aria-label="<?php esc_attr_e( 'Settings sections', 'daily-scripture' ); ?>">
+		<?php settings_errors(); ?><noscript><p><?php esc_html_e( 'Live preview and JSON import require JavaScript. Settings can also be saved without JavaScript.', 'daily-scripture' ); ?></p></noscript>
 		<?php
-		foreach ( array(
-			'sources'   => __( 'Sources', 'daily-scripture' ),
-			'layouts'   => __( 'Layout', 'daily-scripture' ),
-			'type'      => __( 'Typography', 'daily-scripture' ),
-			'colors'    => __( 'Colors', 'daily-scripture' ),
-			'dashboard' => __( 'Dashboard', 'daily-scripture' ),
-			'other'     => __( 'Other settings', 'daily-scripture' ),
-			'transfer'  => __( 'Import / Export', 'daily-scripture' ),
-		) as $id => $label ) :
+		if ( 'design' === $section ) :
 			?>
-													<a href="#ds-<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></a><?php endforeach; ?>
-		</nav>
-		<div class="ds-studio__grid"><form id="ds-settings-form" action="options.php" method="post">
-		<?php settings_fields( 'daily_scripture' ); ?>
+			<nav class="ds-studio__nav" aria-label="<?php esc_attr_e( 'Settings sections', 'daily-scripture' ); ?>">
+		<a href="#ds-layouts"><?php esc_html_e( 'Layout', 'daily-scripture' ); ?></a><a href="#ds-type"><?php esc_html_e( 'Typography', 'daily-scripture' ); ?></a><a href="#ds-colors"><?php esc_html_e( 'Colors', 'daily-scripture' ); ?></a></nav><?php endif; ?>
+		<div class="ds-studio__grid<?php echo in_array( $section, array( 'dashboard', 'settings' ), true ) ? ' ds-studio__grid--single' : ''; ?>"><form id="ds-settings-form" action="options.php" method="post">
+		<?php settings_fields( 'daily_scripture' ); ?><input type="hidden" name="ds_settings_section" value="<?php echo esc_attr( $section ); ?>"><input id="ds-import-all" type="hidden" name="ds_import_all" value="0">
 		<input type="hidden" name="daily_scripture_settings[heading_size]" value="<?php echo esc_attr( $s['heading_size'] ); ?>">
-		<section class="ds-panel" id="ds-sources"><h2><?php esc_html_e( '1 · Sources & daily readings', 'daily-scripture' ); ?></h2><p><?php esc_html_e( 'Which words will accompany your visitors? Original texts stay unchanged in every design.', 'daily-scripture' ); ?></p>
+		<fieldset data-ds-settings-group="readings" <?php echo 'readings' !== $section ? 'hidden disabled' : ''; ?>><section class="ds-panel" id="ds-sources"><h2><?php esc_html_e( 'Sources & daily readings', 'daily-scripture' ); ?></h2><p><?php esc_html_e( 'Which words will accompany your visitors? Original texts stay unchanged in every design.', 'daily-scripture' ); ?></p>
 		<?php
 		$this->select(
 			'default_source',
@@ -332,15 +334,34 @@ final class DesignStudio {
 		<p class="ds-help"><?php esc_html_e( 'Leave blank to use the displayed default. These headings apply to the dashboard and serve as defaults for Gutenberg and shortcodes. Blocks can use their own headings. Source and license notices stay visible.', 'daily-scripture' ); ?></p>
 		<?php $this->select( 'bibleserver_translation', __( 'Translation when opening a Bibleserver link', 'daily-scripture' ), ReferenceLink::translations(), $s ); ?>
 		<p class="ds-help"><?php esc_html_e( 'Changes only the link destination, never the displayed text.', 'daily-scripture' ); ?></p>
+		<h3><?php esc_html_e( 'Bible references & local previews', 'daily-scripture' ); ?></h3>
+		<label class="ds-check"><input type="checkbox" name="daily_scripture_settings[verse_preview]" value="1" <?php checked( $s['verse_preview'] ); ?>> <?php esc_html_e( 'Enable local Bible reference previews', 'daily-scripture' ); ?></label>
+		<label class="ds-check"><input type="checkbox" name="daily_scripture_settings[auto_references]" value="1" <?php checked( $s['auto_references'] ); ?>> <?php esc_html_e( 'Automatically link Bible references in posts and pages', 'daily-scripture' ); ?></label>
+		<p class="ds-help"><?php esc_html_e( 'Both features are optional. Previews load only when opened and never download a Bible. Existing links, code, headings and Daily Scripture readings are excluded from automatic linking. Use the editor checkbox to exclude a post, or the CSS class ds-no-references for a text area.', 'daily-scripture' ); ?></p>
+		<?php
+		foreach ( array(
+			'de' => __( 'Preview Bible · German content', 'daily-scripture' ),
+			'en' => __( 'Preview Bible · English content', 'daily-scripture' ),
+		) as $language => $label ) {
+			$editions = array();
+			foreach ( ( new \Deckerweb\DailyScripture\Bible\TranslationManager() )->bundled() as $id => $edition ) {
+				if ( $edition['language'] === $language ) {
+					$editions[ $id ] = $edition['label']; }
+			}
+			$this->select( 'preview_edition_' . $language, $label, $editions, $s );
+		}
+		?>
+		<p class="ds-help"><?php esc_html_e( 'Install the chosen editions in the Bible library. The content language follows Polylang/WPML when available, otherwise the website language. External Bibleserver links keep their own translation setting.', 'daily-scripture' ); ?></p>
 		<a href="<?php echo esc_url( admin_url( 'admin.php?page=daily-scripture-data' ) ); ?>"><?php esc_html_e( 'Import and manage annual data →', 'daily-scripture' ); ?></a></section>
-		<section class="ds-panel" id="ds-layouts"><h2><?php esc_html_e( '2 · A layout that fits', 'daily-scripture' ); ?></h2><p><?php esc_html_e( 'From quiet and simple to a distinctive reading card. Every layout keeps both verses together.', 'daily-scripture' ); ?></p>
+		</fieldset><fieldset data-ds-settings-group="design" <?php echo 'design' !== $section ? 'hidden disabled' : ''; ?>><section class="ds-panel" id="ds-layouts"><h2><?php esc_html_e( 'Layout', 'daily-scripture' ); ?></h2><p><?php esc_html_e( 'From quiet and simple to a distinctive reading card. Every layout keeps both verses together.', 'daily-scripture' ); ?></p>
 		<fieldset><legend class="screen-reader-text"><?php esc_html_e( 'Choose layout', 'daily-scripture' ); ?></legend><div class="ds-layout-grid">
 		<?php foreach ( $choices['layout'] as $key => $label ) : ?>
 		<label class="ds-layout"><input type="radio" name="daily_scripture_settings[layout]" value="<?php echo esc_attr( $key ); ?>" <?php checked( $s['layout'], $key ); ?>><span class="ds-layout__body"><span class="ds-mini ds-mini--<?php echo esc_attr( $key ); ?>" aria-hidden="true"><i></i><b></b><b></b><em></em></span><strong><?php echo esc_html( $label ); ?></strong></span></label>
 		<?php endforeach; ?></div></fieldset>
+		<?php $this->select( 'heading_level', __( 'Heading level', 'daily-scripture' ), $choices['heading_level'], $s ); ?><p class="ds-help"><?php esc_html_e( 'Choose a heading level that fits the page structure. Font size stays unchanged.', 'daily-scripture' ); ?></p>
 		<?php $this->select( 'density', __( 'Spacing', 'daily-scripture' ), $choices['density'], $s ); ?>
 		<p class="ds-help"><?php esc_html_e( 'Compact reduces space while keeping text readable. Good for sidebars and footers. Gutenberg blocks can override the layout for each placement.', 'daily-scripture' ); ?></p></section>
-		<section class="ds-panel" id="ds-type"><h2><?php esc_html_e( '3 · Typography with a steady rhythm', 'daily-scripture' ); ?></h2><p><?php esc_html_e( 'One slider keeps everything in proportion: move right for larger type, left for smaller. Headings, verses and notices scale together with balanced size ratios.', 'daily-scripture' ); ?></p>
+		<section class="ds-panel" id="ds-type"><h2><?php esc_html_e( 'Typography', 'daily-scripture' ); ?></h2><p><?php esc_html_e( 'One slider keeps everything in proportion: move right for larger type, left for smaller. Headings, verses and notices scale together with balanced size ratios.', 'daily-scripture' ); ?></p>
 		<?php $this->input( 'type_scale', __( 'Overall size · 100% is the recommended starting point', 'daily-scripture' ), $s, 'number' ); ?>
 		<label class="ds-scale-label" for="ds-scale-slider"><?php esc_html_e( 'Try the overall size continuously', 'daily-scripture' ); ?></label><input id="ds-scale-slider" type="range" min="85" max="160" step="1" value="<?php echo esc_attr( (string) $s['type_scale'] ); ?>">
 		<div class="ds-type-presets" aria-label="<?php esc_attr_e( 'Try font size', 'daily-scripture' ); ?>"><button type="button" class="button" data-ds-scale="90"><?php esc_html_e( 'A · Smaller', 'daily-scripture' ); ?></button><button type="button" class="button" data-ds-scale="100"><?php esc_html_e( 'Aa · Balanced', 'daily-scripture' ); ?></button><button type="button" class="button" data-ds-scale="120"><?php esc_html_e( 'Aa · Larger', 'daily-scripture' ); ?></button></div>
@@ -360,7 +381,7 @@ final class DesignStudio {
 			?>
 		<fieldset class="ds-expert-row"><legend><?php echo esc_html( $label ); ?></legend><input type="hidden" name="daily_scripture_settings[size_<?php echo esc_attr( $part ); ?>]" value="<?php echo esc_attr( (string) $s[ 'size_' . $part ] ); ?>"><?php $this->input( 'font_' . $part, __( 'Size with unit or CSS variable', 'daily-scripture' ), $s ); ?><?php $this->input( 'color_' . $part, __( 'Color (#RRGGBB or blank)', 'daily-scripture' ), $s ); ?></fieldset>
 		<?php endforeach; ?><div id="ds-font-help" class="ds-type-tip"><strong><?php esc_html_e( 'Which unit fits?', 'daily-scripture' ); ?></strong><ul><li><?php esc_html_e( 'px: a fixed starting size, the familiar choice.', 'daily-scripture' ); ?></li><li><?php esc_html_e( 'rem: follows your site’s base font size. At 16 px, 1.5rem = 24 px.', 'daily-scripture' ); ?></li><li><?php esc_html_e( 'em and %: refer to the inherited font size of the surrounding element.', 'daily-scripture' ); ?></li><li><?php esc_html_e( 'var(--text-xxl): uses an existing theme or builder CSS variable. Set a fallback with var(--text-xxl, 28px).', 'daily-scripture' ); ?></li></ul><p><?php esc_html_e( 'The CSS variable must contain a valid font size. Relative units adapt to their surroundings but do not automatically shrink at narrower widths. A responsive CSS variable can do that. The isolated preview does not load Bricks or framework variables and shows their fallback instead. Check these values on your site too. The dashboard widget uses its own font sizes.', 'daily-scripture' ); ?></p></div></div></section>
-		<section class="ds-panel" id="ds-colors"><h2><?php esc_html_e( '4 · Colors with atmosphere', 'daily-scripture' ); ?></h2>
+		<section class="ds-panel" id="ds-colors"><h2><?php esc_html_e( 'Colors', 'daily-scripture' ); ?></h2>
 		<?php $this->select( 'theme', __( 'Site color scheme', 'daily-scripture' ), $choices['theme'], $s ); ?>
 		<div class="ds-color-row">
 		<?php
@@ -373,16 +394,16 @@ final class DesignStudio {
 		?>
 		</div>
 		<p class="ds-help"><?php esc_html_e( 'Custom colors apply in the custom scheme. Automatic follows the device’s light or dark mode. The dashboard keeps the WordPress surface and your personal admin accent.', 'daily-scripture' ); ?></p></section>
-		<section class="ds-panel" id="ds-dashboard"><h2><?php esc_html_e( '5 · Dashboard readings', 'daily-scripture' ); ?></h2>
+		</fieldset><fieldset data-ds-settings-group="dashboard" <?php echo 'dashboard' !== $section ? 'hidden disabled' : ''; ?>><section class="ds-panel" id="ds-dashboard"><h2><?php esc_html_e( 'Dashboard readings', 'daily-scripture' ); ?></h2>
 		<label class="ds-check"><input type="checkbox" name="daily_scripture_settings[dashboard_widget]" value="1" <?php checked( $s['dashboard_widget'] ); ?>> <?php esc_html_e( 'Also display daily verses in the dashboard', 'daily-scripture' ); ?></label>
 		<?php DashboardReadings::fields(); ?>
 		<p class="ds-help"><?php esc_html_e( 'Save your settings first. Then choose your personal readings and their order in the dashboard widget.', 'daily-scripture' ); ?></p>
 		<p><a class="button" href="<?php echo esc_url( admin_url( 'index.php#daily_scripture_widget' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open dashboard (new tab)', 'daily-scripture' ); ?></a></p></section>
-		<section class="ds-panel" id="ds-other"><h2><?php esc_html_e( '6 · Other settings & data cleanup', 'daily-scripture' ); ?></h2>
+		</fieldset><fieldset data-ds-settings-group="settings" <?php echo 'settings' !== $section ? 'hidden disabled' : ''; ?>><section class="ds-panel" id="ds-other"><h2><?php esc_html_e( 'Data cleanup', 'daily-scripture' ); ?></h2>
 		<label class="ds-check"><input type="checkbox" name="daily_scripture_settings[remove_data_on_uninstall]" value="1" <?php checked( $s['remove_data_on_uninstall'] ); ?>> <?php esc_html_e( 'Delete this site’s settings, personal dashboard preferences, annual data and Bible editions when uninstalling', 'daily-scripture' ); ?></label>
 		<p class="ds-help"><?php esc_html_e( 'Deactivation preserves data. Day and year changes follow the WordPress timezone; import new years on the data sources page.', 'daily-scripture' ); ?></p></section>
-		</form>
-		<aside class="ds-preview-panel" aria-label="<?php esc_attr_e( 'Live preview', 'daily-scripture' ); ?>"><h2><?php esc_html_e( 'How your verses look', 'daily-scripture' ); ?></h2>
+		</fieldset></form>
+		<aside <?php echo in_array( $section, array( 'readings', 'design' ), true ) ? '' : 'hidden'; ?> class="ds-preview-panel" aria-label="<?php esc_attr_e( 'Live preview', 'daily-scripture' ); ?>"><h2><?php esc_html_e( 'How your verses look', 'daily-scripture' ); ?></h2>
 		<p><?php esc_html_e( 'Local readings for the selected day. Without today’s data, a clearly labeled design sample is shown.', 'daily-scripture' ); ?></p>
 		<div class="ds-preview-controls"><label for="ds-preview-width"><?php esc_html_e( 'Width', 'daily-scripture' ); ?></label><select id="ds-preview-width"><option value="wide"><?php esc_html_e( 'Available space', 'daily-scripture' ); ?></option><option value="390"><?php esc_html_e( 'Mobile · 390 px', 'daily-scripture' ); ?></option><option value="300"><?php esc_html_e( 'Sidebar · 300 px', 'daily-scripture' ); ?></option></select>
 		<label for="ds-preview-context"><?php esc_html_e( 'Context', 'daily-scripture' ); ?></label><select id="ds-preview-context"><option value="frontend"><?php esc_html_e( 'Site', 'daily-scripture' ); ?></option><option value="dashboard"><?php esc_html_e( 'Dashboard colors', 'daily-scripture' ); ?></option></select></div>
@@ -393,13 +414,16 @@ final class DesignStudio {
 		<p class="ds-help"><?php esc_html_e( 'The preview shows the plugin’s design. Your theme may affect the available width. The simulation checks common spacing problems. The dashboard preview shows admin colors; choose your personal reading size in the widget itself.', 'daily-scripture' ); ?></p>
 		<div class="ds-preview-viewport"><iframe id="ds-preview-frame" title="<?php esc_attr_e( 'Daily verse preview', 'daily-scripture' ); ?>" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div>
 		<p id="ds-preview-status" role="status" aria-live="polite"></p><button type="button" class="button" id="ds-preview-refresh"><?php esc_html_e( 'Refresh preview', 'daily-scripture' ); ?></button>
-		<noscript><p><?php esc_html_e( 'Live preview and JSON import require JavaScript. Settings can also be saved without JavaScript.', 'daily-scripture' ); ?></p></noscript>
+
 		</aside></div>
-		<section class="ds-panel" id="ds-transfer"><h2><?php esc_html_e( '7 · Transfer, back up, reuse', 'daily-scripture' ); ?></h2><p><?php esc_html_e( 'A design includes layout, colors, font sizes and date format. A full backup also includes the source selection and other site settings. Bible texts, annual packages, personal dashboard preferences and builder styles are not included.', 'daily-scripture' ); ?></p>
+		<?php
+		if ( 'settings' === $section ) :
+			?>
+			<section class="ds-panel" id="ds-transfer"><h2><?php esc_html_e( 'Import, export & backup', 'daily-scripture' ); ?></h2><p><?php esc_html_e( 'A design includes layout, colors, font sizes and date format. A full backup also includes the source selection and other site settings. Bible texts, annual packages, personal dashboard preferences and builder styles are not included.', 'daily-scripture' ); ?></p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"><input type="hidden" name="action" value="daily_scripture_export_settings"><?php wp_nonce_field( 'daily_scripture_export_settings' ); ?>
 		<button class="button" name="kind" value="design"><?php esc_html_e( 'Saved design as JSON', 'daily-scripture' ); ?></button> <button class="button" name="kind" value="settings"><?php esc_html_e( 'All saved settings as JSON', 'daily-scripture' ); ?></button></form>
 		<div class="ds-import"><label for="ds-settings-file"><?php esc_html_e( 'Import JSON file (up to 64 KiB)', 'daily-scripture' ); ?></label> <input id="ds-settings-file" type="file" accept=".json,application/json"><button id="ds-import-settings" type="button" class="button"><?php esc_html_e( 'Validate & load into form', 'daily-scripture' ); ?></button><p id="ds-import-status" role="status" aria-live="polite"></p>
-		<p class="ds-help"><?php esc_html_e( 'Imports load into the form first. Review them before saving. Full imports can also change the uninstall deletion option.', 'daily-scripture' ); ?></p></div></section><?php PageChrome::footer(); ?></div>
+		<p class="ds-help"><?php esc_html_e( 'Imports load into the form first. Review them before saving. Full imports can also change the uninstall deletion option.', 'daily-scripture' ); ?></p></div></section><?php endif; ?><?php PageChrome::footer(); ?></div>
 		<?php
 	}
 }

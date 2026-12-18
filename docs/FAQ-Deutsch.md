@@ -216,7 +216,7 @@ Plugin-, WordPress- und PHP-Version, Editor und Theme, betroffene Quelle/Jahr od
 
 ## Wie wähle ich Widget-Lesungen und ihre Website?
 
-Lege unter **Daily Scripture → Gestaltung → Dashboard** die angebotenen Lesungen fest: Die Losungen, Bible 2.0 und bis zu sechs Bibelstellen aus lokal installierten Ausgaben (bis zu 50 Verse innerhalb eines Kapitels). Speichere die Website-Einstellungen und öffne im Widget **Ansicht anpassen**. Wähle eine oder mehrere Lesungen und ändere ihre Reihenfolge mit **Nach oben / Nach unten**. Ohne JavaScript stehen Positionsfelder bereit. Ohne eingerichtete Lesungen erscheint ein zurückhaltender Hinweis; fehlende Jahresdaten oder Bibelausgaben werden je Lesung angezeigt. Persönliche Auswahl und Reihenfolge ändern die öffentliche Ausgabe nicht. Vollständige JSON-Sicherungen enthalten die Lesungsdefinitionen; reine Designs und ältere Sicherungen lassen sie unverändert. Installiere benötigte Ausgaben auf der Zielwebsite, bevor du importierte Bibelstellen speicherst.
+Lege unter **Daily Scripture → Dashboard** die angebotenen Lesungen fest: Die Losungen, Bible 2.0 und bis zu sechs Bibelstellen aus lokal installierten Ausgaben (bis zu 50 Verse innerhalb eines Kapitels). Speichere die Website-Einstellungen und öffne im Widget **Ansicht anpassen**. Wähle eine oder mehrere Lesungen und ändere ihre Reihenfolge mit **Nach oben / Nach unten**. Ohne JavaScript stehen Positionsfelder bereit. Ohne eingerichtete Lesungen erscheint ein zurückhaltender Hinweis; fehlende Jahresdaten oder Bibelausgaben werden je Lesung angezeigt. Persönliche Auswahl und Reihenfolge ändern die öffentliche Ausgabe nicht. Vollständige JSON-Sicherungen enthalten die Lesungsdefinitionen; reine Designs und ältere Sicherungen lassen sie unverändert. Installiere benötigte Ausgaben auf der Zielwebsite, bevor du importierte Bibelstellen speicherst.
 
 Das Network-Admin-Widget verwendet eine persönlich gewählte aktive Website des aktuellen Netzwerks und nennt diese sichtbar. Ist nur die Hauptwebsite aktiv, wird sie automatisch verwendet. Bei mehreren aktiven Websites oder Netzwerkaktivierung kannst du die Bezugswebsite wählen: Speichere nach dem Wechsel einmal, um deren Lesungen zu laden, und triff danach deine persönliche Auswahl. Ist die bisherige Website nicht mehr verfügbar, folgt ein Hinweis und eine Ersatzwebsite. Das Widget steht im Network Admin bei Aktivierung auf der Hauptwebsite oder im Netzwerk bereit; eine ausschließliche Unterwebsite-Aktivierung lädt es dort nicht. Der Website-Widget-Schalter betrifft das Dashboard dieser Website; die Netzwerk-Leseansicht ist unabhängig. Die Website-Auswahl wird in Gruppen von 50 angeboten. Es entsteht keine zusätzliche Netzwerk-Bibeltextdatenhaltung.
 
@@ -264,3 +264,9 @@ AO Lab wählt **eine Stelle pro Tag**. Die beiden Plätze zeigen sie in untersch
 ### Kann ich ein englisches Losungenpaket hochladen?
 
 Ein englischer Losungen-Download oder freigegebenes englisches Paket wird nicht angeboten. Die ausgabenbezogene Speicherung erteilt keine Textrechte. Verwende nur unterstützte Originalpakete, deren Bedingungen die beabsichtigte Nutzung erlauben. Die englischen Bibeln BSB und WEB British sind eigene Quellen, keine Übersetzungen der Herrnhuter Losungen. [Sprachen und Quellengrenzen](Mehrsprachige-Seiten.md).
+
+## Bibelstellen und Vorschau
+
+### Ändert die automatische Verlinkung meine gespeicherten Texte?
+
+Nein. Sie verlinkt geeignete Referenzen erst bei der Ausgabe von Beiträgen und Seiten, bleibt zunächst ausgeschaltet und lässt sich pro Beitrag oder Textbereich ausschließen. Die Vorschau nutzt installierte Bibelausgaben dieser Website. Siehe [Bibelstellen und Vorschau](Bibelstellen-und-Vorschau.md).

@@ -25,7 +25,7 @@ final class DataDownloads {
 			 * @return void
 			 */
 			function () {
-				add_submenu_page( 'daily-scripture', __( 'Bible library', 'daily-scripture' ), __( 'Bible library', 'daily-scripture' ), 'manage_options', 'daily-scripture-bibles', array( $this, 'page' ), 2 );
+				add_submenu_page( 'daily-scripture', __( 'Bible library', 'daily-scripture' ), __( 'Bible library', 'daily-scripture' ), 'manage_options', 'daily-scripture-bibles', array( $this, 'page' ), 5 );
 			},
 			11
 		);

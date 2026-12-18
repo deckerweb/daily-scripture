@@ -176,7 +176,7 @@ final class DailyVerse {
 			$day    = new \DateTimeImmutable( $date->format( 'Y-m-d' ) . ' 12:00:00', wp_timezone() );
 			$time   = '<time class="daily-scripture__date" datetime="' . esc_attr( $date->format( 'Y-m-d' ) ) . '">' . esc_html( wp_date( $style['format'], $day->getTimestamp(), wp_timezone() ) ) . '</time>';
 			$html   = str_replace( 'data-source="passage"', 'data-source="aolab"', $html );
-			$html   = str_replace( '</h3></header>', '</h3>' . $time . '</header>', $html );
+			$html   = str_replace( '</header>', $time . '</header>', $html );
 			$credit = null === $credits ? ReadingCredits::selection_html() : '';
 			return str_replace( '</footer>', $credit . '</footer>', $html );
 		} catch ( \RuntimeException $error ) {

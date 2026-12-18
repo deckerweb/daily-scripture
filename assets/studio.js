@@ -90,6 +90,11 @@ function () {
    var match = /^daily_scripture_settings\[([a-z_]+)\]$/.exec(name);
    if (match) { data.set('settings[' + match[1] + ']', value); }
   });
+  // Checked and unchecked values must both override saved preview settings.
+  form.querySelectorAll('input[type=checkbox][name^="daily_scripture_settings["]:not(:disabled)').forEach(/** Send an explicit boolean override for a visible setting. @param {HTMLInputElement} field Checkbox in the active settings area. @returns {void} */ function (field) {
+   var match = /^daily_scripture_settings\[([a-z_]+)\]$/.exec(field.name);
+   if (match) data.set('settings[' + match[1] + ']', field.checked ? '1' : '0');
+  });
   status.textContent = config.loading;
   frame.setAttribute('aria-busy', 'true');
   fetch(config.url, { method: 'POST', credentials: 'same-origin', body: data, signal: pending.signal })
@@ -155,7 +160,7 @@ function () {
   * Refresh preview-only controls without marking website settings as changed.
   * @returns {void} No return value.
   */
- function queuePreview() { clearTimeout(timer); timer = setTimeout(preview, 300); updateControls(); }
+ function queuePreview() { clearTimeout(timer); if (!document.querySelector('.ds-preview-panel').hidden) timer = setTimeout(preview, 300); updateControls(); }
  document.querySelectorAll('[data-ds-scale]').forEach(/**
   * Attach a preset scale button to the preview scheduler.
   * @param {HTMLButtonElement} button Copy or preset control.
@@ -191,7 +196,7 @@ function () {
   if (event.data.lowContrast === true) { status.textContent = config.contrast; }
  });
  var importButton = document.getElementById('ds-import-settings');
- importButton.addEventListener('click', /**
+ if (importButton) importButton.addEventListener('click', /**
   * Read an import file and request validation without saving settings.
   * @returns {void} No return value.
   */
@@ -221,6 +226,10 @@ function () {
   function (result) {
    if (!result.success) { throw new Error(result.data && result.data.message ? result.data.message : config.fileError); }
    var values = result.data.settings;
+   form.querySelectorAll('[data-ds-settings-group]').forEach(group => { group.disabled = false; group.hidden = false; });
+   document.getElementById('ds-import-all').value = '1';
+   document.querySelector('.ds-preview-panel').hidden = false;
+   document.querySelector('.ds-studio__grid').classList.remove('ds-studio__grid--single');
    Object.keys(values).forEach(/**
     * Locate controls for one validated setting.
     * @param {string} key Selected property or setting identifier.
@@ -267,5 +276,5 @@ function () {
    */
   function () { importButton.disabled = false; });
  });
- preview();
+ if (!document.querySelector('.ds-preview-panel').hidden) preview();
 })();

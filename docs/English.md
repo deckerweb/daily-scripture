@@ -1,6 +1,17 @@
-# User guide · Daily Scripture 1.2.0
+# User guide · Daily Scripture 1.3.0
 
 **Words to brighten your day.** Daily readings and Bible passages for WordPress.
+
+## Settings by task
+
+- **Readings & references:** daily sources, headings, external link translation, optional local previews and automatic reference links.
+- **Design:** layout, heading level, type, colors and the live preview.
+- **Dashboard:** available widget readings. Personal order and sizes remain in the widget; the Network Admin uses its selected reference website.
+- **Settings & backup:** JSON import/export and the optional uninstall cleanup.
+- **Data sources** and **Bible library:** annual packages, language assignments and installed Bible editions.
+
+Saving one area preserves the others. Full JSON imports display all imported settings for review before saving.
+
 
 Daily Scripture works on a single WordPress website and is Multisite compatible. Choose **Die Losungen (Herrnhuter Losungen)**, Bible 2.0, an independent AO Lab daily reference or your own passages. The Bible library offers four German and **two English editions: Berean Standard Bible (BSB) and World English Bible British Edition**. Text language is independent of the interface.
 
@@ -38,3 +49,5 @@ Complete copyable examples are available under **Shortcodes** in the admin. Auto
 Texts are installed separately from the plugin. Downloads start only on request; each source's permissions and complete attribution remain applicable. Only the official German Losungen download is currently offered.
 
 [FAQ](FAQ-English.md) · [Complete changelog](Changelog-English.md) · [Plugin website](https://deckerwebplugins.com/en/plugins/daily-scripture/)
+
+[Bible references and local previews](Bible-references-and-previews.md)
