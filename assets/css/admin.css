@@ -1,6 +1,6 @@
 /* Shared identity is scoped to plugin screens, never the surrounding admin. */
-.ds-admin { max-width:1600px; color:#202b36; }
-.ds-admin .ds-admin-header { display:flex; align-items:flex-start; gap:24px; background:#e9f0ef; border:1px solid #d4e1de; border-radius:14px; padding:28px 32px; margin:22px 0 16px; }
+.ds-admin { --ds-admin-space:24px; --ds-admin-radius:12px; --ds-admin-border:#d5dce0; max-width:1600px; color:#202b36; }
+.ds-admin .ds-admin-header { display:flex; align-items:flex-start; gap:24px; background:transparent; border:0; border-radius:0; box-shadow:none; padding:24px 0; margin:22px 0 16px; }
 .ds-admin .ds-admin-logo { flex:0 0 72px; width:72px; height:72px; margin:4px 0 0; }
 .ds-admin .ds-admin-eyebrow { font-size:11px; letter-spacing:.14em; font-weight:700; color:#35616a; margin:0; text-transform:uppercase; }
 .ds-admin .ds-admin-eyebrow span { letter-spacing:.08em; }
@@ -16,14 +16,14 @@
 .ds-admin .ds-admin-footer p { font-size:13px; margin:4px 0 0; }
 .ds-admin-footer > div:last-child { display:flex; flex-wrap:wrap; gap:8px 20px; }
 .ds-admin-footer a { color:#245c73; text-underline-offset:3px; }
-.ds-admin .card,.ds-admin .ds-docs-card { border:1px solid #d5dce0; border-radius:12px; padding:24px; box-shadow:none; }
-.ds-admin .card { box-sizing:border-box; width:100%; max-width:100%; margin:16px 0; }
+.ds-admin .card,.ds-admin .ds-docs-card { border:1px solid var(--ds-admin-border); border-radius:var(--ds-admin-radius); padding:var(--ds-admin-space); box-shadow:none; }
+.ds-admin .card { box-sizing:border-box; width:100%; max-width:100%; margin:var(--ds-admin-space) 0; }
 .ds-admin .card p { line-height:1.65; }
 .ds-admin input[type=file] { max-width:100%; }
 .ds-admin-table { overflow-x:auto; margin:16px 0 24px; }
 .ds-admin .widefat { border-color:#d5dce0; }
 @media(max-width:600px) {
- .ds-admin .ds-admin-header { padding:20px 16px; gap:14px; }
+ .ds-admin .ds-admin-header { padding:16px 0; gap:14px; }
  .ds-admin .ds-admin-logo { width:48px; height:48px; flex-basis:48px; }
  .ds-admin .ds-admin-header h1 { font-size:24px; }
  .ds-admin .ds-admin-eyebrow span { display:block; margin-top:4px; }
@@ -49,3 +49,11 @@
 .ds-admin .ds-admin-logo{border-radius:20%}.ds-changelog__header form{margin:0}
 
 .ds-download-diagnostic [role="status"] { margin-inline-start:.5em; }
+
+/* Content cards share one type scale without changing the page title or dialogs. */
+.ds-admin .card h2,.ds-admin .ds-docs-card h2 { font-size:20px; line-height:1.3; margin:0 0 12px; color:#202b36; }
+.ds-admin .card h3,.ds-admin .ds-docs-card h3 { font-size:16px; line-height:1.4; margin:20px 0 10px; }
+.ds-admin .card p,.ds-admin .ds-docs-card p { font-size:14px; line-height:1.6; }
+
+/* Long edition names must fit narrow admin screens; tables scroll independently. */
+.ds-admin select,.ds-admin input[type=text],.ds-admin input[type=url],.ds-admin input[type=number],.ds-admin textarea { box-sizing:border-box; max-width:100%; }

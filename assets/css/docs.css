@@ -1,8 +1,8 @@
 .ds-docs { max-width: 1600px; }
 .ds-docs .ds-docs-intro { font-size: 16px; max-width: 78ch; line-height: 1.6; }
 .ds-docs-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
-.ds-docs-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr)); gap: 16px; margin: 16px 0 28px; }
-.ds-docs-card { background: #fff; border: 1px solid #c3c4c7; border-radius: 8px; padding: 20px; margin: 0 0 12px; min-width: 0; }
+.ds-docs-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr)); gap: var(--ds-admin-space,24px); margin: var(--ds-admin-space,24px) 0; }
+.ds-docs-card { background: #fff; border: 1px solid var(--ds-admin-border,#d5dce0); border-radius: var(--ds-admin-radius,12px); padding: var(--ds-admin-space,24px); margin: 0 0 var(--ds-admin-space,24px); min-width: 0; }
 .ds-docs-grid .ds-docs-card { margin: 0; }
 .ds-docs-card h2, .ds-docs-card h3 { margin: 0 0 10px; }
 .ds-docs-card p { line-height: 1.65; }
