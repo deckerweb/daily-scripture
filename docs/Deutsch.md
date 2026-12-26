@@ -51,3 +51,7 @@ Texte werden getrennt vom Plugin installiert. Downloads starten nur auf ausdrüc
 [FAQ](FAQ-Deutsch.md) · [Vollständiger Änderungsverlauf](Changelog-Deutsch.md) · [Plugin-Website](https://deckerwebplugins.com/de/plugins/daily-scripture/)
 
 [Bibelstellen und lokale Vorschau](Bibelstellen-und-Vorschau.md)
+
+## Assistenzzugriff
+
+Die optionale kontogebundene Einstellungsanbindung erklärt [KI- und Assistenzzugriff](KI-und-Assistenzzugriff.md). Lesen, Vorschau und Schreiben sind getrennt freizugeben; Zugriffsfreigaben und Textdateien lassen sich darüber nicht ändern.

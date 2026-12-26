@@ -270,3 +270,7 @@ Ein englischer Losungen-Download oder freigegebenes englisches Paket wird nicht 
 ### Ändert die automatische Verlinkung meine gespeicherten Texte?
 
 Nein. Sie verlinkt geeignete Referenzen erst bei der Ausgabe von Beiträgen und Seiten, bleibt zunächst ausgeschaltet und lässt sich pro Beitrag oder Textbereich ausschließen. Die Vorschau nutzt installierte Bibelausgaben dieser Website. Siehe [Bibelstellen und Vorschau](Bibelstellen-und-Vorschau.md).
+
+## Assistenzzugriff
+
+Die optionale kontogebundene Einstellungsanbindung erklärt [KI- und Assistenzzugriff](KI-und-Assistenzzugriff.md). Lesen, Vorschau und Schreiben sind getrennt freizugeben; Zugriffsfreigaben und Textdateien lassen sich darüber nicht ändern.

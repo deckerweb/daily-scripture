@@ -136,6 +136,12 @@ final class SiteHealth {
 			'label' => 'deckerweb Updater V2',
 			'value' => is_string( $updater_class ) && defined( $updater_class . '::IMPLEMENTATION_VERSION' ) ? constant( $updater_class . '::IMPLEMENTATION_VERSION' ) : __( 'Not loaded', 'daily-scripture' ),
 		);
+		$abilities             = function_exists( 'deckerweb_abilities_runtime_v1' ) ? deckerweb_abilities_runtime_v1() : null;
+		$fields['abilities']   = array(
+			'label' => 'deckerweb Abilities',
+			'value' => is_object( $abilities ) && defined( get_class( $abilities ) . '::VERSION' ) ? constant( get_class( $abilities ) . '::VERSION' ) : __( 'Not loaded', 'daily-scripture' ),
+		);
+
 		foreach ( array(
 			'DOM/XML' => class_exists( '\DOMDocument' ),
 			'ZIP'     => class_exists( '\ZipArchive' ),

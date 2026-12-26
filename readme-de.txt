@@ -24,7 +24,11 @@ Daily Scripture ergänzt deine WordPress-Website um tägliche Lesungen, ausgewä
 
 [Download](https://github.com/deckerweb/daily-scripture/releases/latest) · [Anleitung](https://deckerwebplugins.com/docs/de/daily-scripture/guide/) · [English](README.md)
 
-== Neu in 1.2.0 ==
+== Neu in 1.3.0 ==
+
+Getrennte Einstellungsbereiche, lokale Versvorschau, automatische deutsche/englische Bibelstellen-Links und schnelle Referenzeingabe. Der optionale kontogebundene Assistenzzugriff kann ausgewählte Einstellungen lesen, als Vorschau prüfen und ändern; seine getrennten Freigaben sind anfangs ausgeschaltet. Nur diese Funktion benötigt WordPress 6.9/PHP 8.2. Siehe [KI- und Assistenzzugriff](docs/KI-und-Assistenzzugriff.md).
+
+== Tageslesungen auf Deutsch und Englisch ==
 
 Deutsche und englische Jahrespakete parallel nutzen, Ausgaben ausdrücklich der Seitensprache zuordnen und optional mit Polylang/WPML anzeigen. Die Bibelbibliothek enthält **vier deutsche sowie zwei englische Bibeln: BSB und WEB British**. Der unabhängige **AO-Lab-Tagesvers** verwendet eine wählbare lokale Bibelausgabe; zwei Dashboard-Ausgaben zeigen dieselbe Tagesstelle in unterschiedlichen Übersetzungen.
 
@@ -203,6 +207,8 @@ Auswahldaten und Verfahren: [AO Lab](https://bible.helloao.org/docs/reference/da
 == Changelog ==
 
 = 1.3.0 =
+
+- Neu: Optionaler kontogebundener Assistenzzugriff auf Einstellungen über deckerweb Abilities 0.3.0, mit Vorschau und gesonderter Freigabe der Löschregel bei Deinstallation.
 * Neu: Optionale lokale Versvorschau und automatische Bibelstellen-Links in Beiträgen und Seiten, mit deutscher und englischer Erkennung sowie gezielten Ausschlüssen.
 * Neu: Deutsche oder englische Bibelstellen direkt im Bibelstellen-Block und Shortcode eingeben.
 * Neu: Wählbare Überschriftenebenen unabhängig von der optischen Schriftgröße.

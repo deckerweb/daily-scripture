@@ -34,7 +34,9 @@ msgstr ""
 
 #: includes/updater-translations.php:27
 #: includes/deckerweb-github-release-updater-v2.php
-msgid "The private update could not be authorized. Check the repository credentials and refresh updates."
+msgid ""
+"The private update could not be authorized. Check the repository credentials "
+"and refresh updates."
 msgstr ""
 
 #: includes/updater-translations.php:29
@@ -70,7 +72,11 @@ msgstr ""
 #: includes/updater-translations.php:41
 #: includes/deckerweb-plugin-library/src/I18n.php
 #: includes/deckerweb-github-release-updater-v2.php
-msgid "Git Updater is active. If a deckerweb installation or update fails, temporarily deactivate Git Updater and retry. Reactivate it afterwards if other plugins or themes need it. Only leave it disabled when those extensions have another reliable update provider."
+msgid ""
+"Git Updater is active. If a deckerweb installation or update fails, "
+"temporarily deactivate Git Updater and retry. Reactivate it afterwards if "
+"other plugins or themes need it. Only leave it disabled when those "
+"extensions have another reliable update provider."
 msgstr ""
 
 #: includes/updater-translations.php:43
@@ -93,7 +99,9 @@ msgstr ""
 
 #: includes/updater-translations.php:49
 #: includes/deckerweb-github-release-updater-v2.php
-msgid "Public catalog callbacks require both providers and cannot be used in private mode."
+msgid ""
+"Public catalog callbacks require both providers and cannot be used in "
+"private mode."
 msgstr ""
 
 #: includes/updater-translations.php:51
@@ -168,12 +176,15 @@ msgstr ""
 
 #: includes/updater-translations.php:77
 #: includes/deckerweb-github-release-updater-v2.php
-msgid "The package does not match the approved checksum. Installation was stopped."
+msgid ""
+"The package does not match the approved checksum. Installation was stopped."
 msgstr ""
 
 #: includes/updater-translations.php:79
 #: includes/deckerweb-github-release-updater-v2.php
-msgid "The archive or plugin identity could not be verified. Installation was stopped."
+msgid ""
+"The archive or plugin identity could not be verified. Installation was "
+"stopped."
 msgstr ""
 
 #: includes/updater-translations.php:82
@@ -205,7 +216,8 @@ msgstr ""
 
 #: includes/updater-translations.php:93
 #: includes/deckerweb-github-release-updater-v2.php
-msgid "The update package identity, version or requirements could not be verified."
+msgid ""
+"The update package identity, version or requirements could not be verified."
 msgstr ""
 
 #: src/Bible/DailyVerse.php:43 src/Bible/DailyVerse.php:50
@@ -226,11 +238,15 @@ msgid "The daily reference cannot be matched to this Bible edition."
 msgstr ""
 
 #: src/Bible/DailyVerse.php:147
-msgid "No Bible edition is assigned to this daily verse. Configure its default or page language under Data sources."
+msgid ""
+"No Bible edition is assigned to this daily verse. Configure its default or "
+"page language under Data sources."
 msgstr ""
 
 #: src/Bible/DailyVerse.php:153
-msgid "The selected daily-verse Bible edition is not installed. Install it under Bible library."
+msgid ""
+"The selected daily-verse Bible edition is not installed. Install it under "
+"Bible library."
 msgstr ""
 
 #: src/Bible/TranslationManager.php:34
@@ -250,7 +266,9 @@ msgid "License notice at eBible"
 msgstr ""
 
 #: src/Bible/TranslationManager.php:123
-msgid "Verse text unchanged from the eBible package, prepared for this edition and displayed as an excerpt."
+msgid ""
+"Verse text unchanged from the eBible package, prepared for this edition and "
+"displayed as an excerpt."
 msgstr ""
 
 #: src/Bible/TranslationManager.php:136
@@ -550,7 +568,8 @@ msgid "The Bible file is empty or unreadable."
 msgstr ""
 
 #: src/Bible/Library.php:68
-msgid "This edition is already installed. Please explicitly select replacement."
+msgid ""
+"This edition is already installed. Please explicitly select replacement."
 msgstr ""
 
 #: src/Bible/Library.php:85
@@ -558,7 +577,10 @@ msgid "The Bible file is too large."
 msgstr ""
 
 #: src/Bible/Library.php:91
-msgid "This text does not match the verified source revision. Nothing was installed. Please use the linked original package; newer revisions require a plugin update."
+msgid ""
+"This text does not match the verified source revision. Nothing was "
+"installed. Please use the linked original package; newer revisions require a "
+"plugin update."
 msgstr ""
 
 #: src/Bible/Library.php:100
@@ -627,19 +649,29 @@ msgid "This Bible edition is not installed locally yet."
 msgstr ""
 
 #: src/Bible/Library.php:301
-msgid "The Schlachter 1951 source file has no verse text for Matthew 21:44. Following verses use different numbering in the original text. Please choose a range without this empty verse or compare the source."
+msgid ""
+"The Schlachter 1951 source file has no verse text for Matthew 21:44. "
+"Following verses use different numbering in the original text. Please choose "
+"a range without this empty verse or compare the source."
 msgstr ""
 
 #: src/Bible/Library.php:305
-msgid "This Menge edition combines Ezekiel 33:14–15. Please select both verses together."
+msgid ""
+"This Menge edition combines Ezekiel 33:14–15. Please select both verses "
+"together."
 msgstr ""
 
 #: src/Bible/Library.php:314
-msgid "This edition does not contain verse text at one or more selected verse numbers. Please choose a range without these positions or compare the original source."
+msgid ""
+"This edition does not contain verse text at one or more selected verse "
+"numbers. Please choose a range without these positions or compare the "
+"original source."
 msgstr ""
 
 #: src/Bible/Library.php:317
-msgid "The selected passage is incomplete in this edition. Please check the verse numbering."
+msgid ""
+"The selected passage is incomplete in this edition. Please check the verse "
+"numbering."
 msgstr ""
 
 #: src/Bible/Library.php:344
@@ -655,7 +687,9 @@ msgid "Chapter and verse numbers must be positive integers."
 msgstr ""
 
 #: src/Core/Renderer.php:68
-msgid "No annual edition is assigned to this page language. Configure its edition under Data sources."
+msgid ""
+"No annual edition is assigned to this page language. Configure its edition "
+"under Data sources."
 msgstr ""
 
 #: src/Core/Renderer.php:68
@@ -780,11 +814,15 @@ msgid "Daily Scripture annual data"
 msgstr ""
 
 #: src/Core/SiteHealth.php:71
-msgid "The installed annual sources contain valid data for today. Optional sources and Bible editions are not checked."
+msgid ""
+"The installed annual sources contain valid data for today. Optional sources "
+"and Bible editions are not checked."
 msgstr ""
 
 #: src/Core/SiteHealth.php:72
-msgid "No annual sources are installed. There is nothing to check; using only the Bible library is fine."
+msgid ""
+"No annual sources are installed. There is nothing to check; using only the "
+"Bible library is fine."
 msgstr ""
 
 #: src/Core/SiteHealth.php:74
@@ -796,7 +834,9 @@ msgid "Check the annual data for Daily Scripture"
 msgstr ""
 
 #: src/Core/SiteHealth.php:87
-msgid "An installed source has missing or unreadable data for today. Check its current annual package on the data sources page."
+msgid ""
+"An installed source has missing or unreadable data for today. Check its "
+"current annual package on the data sources page."
 msgstr ""
 
 #: src/Core/SiteHealth.php:89
@@ -880,7 +920,11 @@ msgid "Verse of the Day · AO Lab"
 msgstr ""
 
 #: src/Core/SiteHealth.php:184
-msgid "Local support information only. Source checks use the existing temporary cache and may have expired; they do not test a new connection. Only the status test validates current annual data. Verse texts, addresses and server paths are excluded."
+msgid ""
+"Local support information only. Source checks use the existing temporary "
+"cache and may have expired; they do not test a new connection. Only the "
+"status test validates current annual data. Verse texts, addresses and server "
+"paths are excluded."
 msgstr ""
 
 #: src/Core/SiteHealth.php:198
@@ -896,11 +940,17 @@ msgid "Failed"
 msgstr ""
 
 #: src/Core/GitHubUpdates.php:35
-msgid "Daily verses from Die Losungen and Bible 2.0, plus selected passages from German and English local Bible editions. Includes live previews, ten layouts, flexible typography, Gutenberg, Elementor, Bricks, shortcodes, a compact dashboard widget and JSON settings transfer."
+msgid ""
+"Daily verses from Die Losungen and Bible 2.0, plus selected passages from "
+"German and English local Bible editions. Includes live previews, ten "
+"layouts, flexible typography, Gutenberg, Elementor, Bricks, shortcodes, a "
+"compact dashboard widget and JSON settings transfer."
 msgstr ""
 
 #: src/Core/GitHubUpdates.php:55
-msgid "Daily Scripture updates require a newer deckerweb Updater. Update the other deckerweb plugins or install the Daily Scripture ZIP manually."
+msgid ""
+"Daily Scripture updates require a newer deckerweb Updater. Update the other "
+"deckerweb plugins or install the Daily Scripture ZIP manually."
 msgstr ""
 
 #: src/Core/GitHubUpdates.php:129
@@ -912,7 +962,9 @@ msgid "The GitHub package does not contain the Daily Scripture plugin file."
 msgstr ""
 
 #: src/Core/GitHubUpdates.php:131
-msgid "The GitHub package could not be prepared. The installed version has been kept."
+msgid ""
+"The GitHub package could not be prepared. The installed version has been "
+"kept."
 msgstr ""
 
 #: src/Core/GitHubUpdates.php:138 src/Core/GitHubUpdates.php:142
@@ -921,11 +973,15 @@ msgid "The update package could not be checked."
 msgstr ""
 
 #: src/Core/GitHubUpdates.php:153
-msgid "The package identity or version does not match a newer Daily Scripture release."
+msgid ""
+"The package identity or version does not match a newer Daily Scripture "
+"release."
 msgstr ""
 
 #: src/Core/GitHubUpdates.php:158
-msgid "The package version differs from the offered update. Please check for updates again."
+msgid ""
+"The package version differs from the offered update. Please check for "
+"updates again."
 msgstr ""
 
 #: src/Core/GitHubUpdates.php:162
@@ -933,7 +989,9 @@ msgid "The update package has missing or invalid WordPress/PHP requirements."
 msgstr ""
 
 #: src/Core/GitHubUpdates.php:166
-msgid "This release requires a newer WordPress or PHP version. The installed version has been kept."
+msgid ""
+"This release requires a newer WordPress or PHP version. The installed "
+"version has been kept."
 msgstr ""
 
 #: src/Admin/Documentation.php:33
@@ -953,7 +1011,9 @@ msgid "Help, tips & ideas"
 msgstr ""
 
 #: src/Admin/Documentation.php:58
-msgid "Set it up once and enjoy daily readings. Find the steps for your daily verse display here."
+msgid ""
+"Set it up once and enjoy daily readings. Find the steps for your daily verse "
+"display here."
 msgstr ""
 
 #: src/Admin/Documentation.php:60
@@ -961,7 +1021,11 @@ msgid "Ready in three steps"
 msgstr ""
 
 #: src/Admin/Documentation.php:60
-msgid "1. Check the download source and import an annual package under Data sources, or upload an official annual file. 2. Choose a layout under Design. 3. Insert the “Daily Scripture” block or builder element. The dashboard uses the same daily data."
+msgid ""
+"1. Check the download source and import an annual package under Data "
+"sources, or upload an official annual file. 2. Choose a layout under Design. "
+"3. Insert the “Daily Scripture” block or builder element. The dashboard uses "
+"the same daily data."
 msgstr ""
 
 #: src/Admin/Documentation.php:61
@@ -969,7 +1033,11 @@ msgid "Your selected Bible passage"
 msgstr ""
 
 #: src/Admin/Documentation.php:61
-msgid "Install an edition in the Bible library first. Then insert “Bible passage · Daily Scripture” in Gutenberg, Elementor or Bricks. Choose edition, book, chapter and verse range. Up to 50 verses within one chapter are supported. A blank heading displays the Bible reference."
+msgid ""
+"Install an edition in the Bible library first. Then insert “Bible passage · "
+"Daily Scripture” in Gutenberg, Elementor or Bricks. Choose edition, book, "
+"chapter and verse range. Up to 50 verses within one chapter are supported. A "
+"blank heading displays the Bible reference."
 msgstr ""
 
 #: src/Admin/Documentation.php:63
@@ -977,7 +1045,10 @@ msgid "Design with confidence"
 msgstr ""
 
 #: src/Admin/Documentation.php:63
-msgid "Start with a layout and adjust the overall size to keep type balanced. Use compact spacing for sidebars and footers. Check light and dark surfaces in the preview. Expert mode lets you fine-tune individual text areas."
+msgid ""
+"Start with a layout and adjust the overall size to keep type balanced. Use "
+"compact spacing for sidebars and footers. Check light and dark surfaces in "
+"the preview. Expert mode lets you fine-tune individual text areas."
 msgstr ""
 
 #: src/Admin/Documentation.php:64
@@ -985,7 +1056,11 @@ msgid "Design with Elementor and Bricks"
 msgstr ""
 
 #: src/Admin/Documentation.php:64
-msgid "Elementor and Bricks have native typography, color, border and spacing controls. Blank values inherit plugin defaults; custom values affect only this element. Use device previews for responsive settings. Set outer margins in the general Layout or Advanced section."
+msgid ""
+"Elementor and Bricks have native typography, color, border and spacing "
+"controls. Blank values inherit plugin defaults; custom values affect only "
+"this element. Use device previews for responsive settings. Set outer margins "
+"in the general Layout or Advanced section."
 msgstr ""
 
 #: src/Admin/Documentation.php:65
@@ -993,7 +1068,10 @@ msgid "The right verses each morning"
 msgstr ""
 
 #: src/Admin/Documentation.php:65
-msgid "Dates and year changes follow the WordPress timezone. Check that next year is installed in time. Refresh page and CDN caches at the day change. Missing data displays a notice rather than old verses."
+msgid ""
+"Dates and year changes follow the WordPress timezone. Check that next year "
+"is installed in time. Refresh page and CDN caches at the day change. Missing "
+"data displays a notice rather than old verses."
 msgstr ""
 
 #: src/Admin/Documentation.php:66
@@ -1001,7 +1079,12 @@ msgid "Plugin updates through GitHub"
 msgstr ""
 
 #: src/Admin/Documentation.php:66
-msgid "Daily Scripture uses the deckerweb Updater. New public GitHub releases appear in standard WordPress update management. Automatic updates are not enabled automatically. Successful checks are cached for up to 30 minutes, failures for 10 minutes. If no release is available, the installed version stays usable; manual ZIP updates remain possible."
+msgid ""
+"Daily Scripture uses the deckerweb Updater. New public GitHub releases "
+"appear in standard WordPress update management. Automatic updates are not "
+"enabled automatically. Successful checks are cached for up to 30 minutes, "
+"failures for 10 minutes. If no release is available, the installed version "
+"stays usable; manual ZIP updates remain possible."
 msgstr ""
 
 #: src/Admin/Documentation.php:67
@@ -1009,7 +1092,11 @@ msgid "Texts with attribution"
 msgstr ""
 
 #: src/Admin/Documentation.php:67
-msgid "Losung and Lehrtext belong together and remain unchanged. Source and license notices stay accessible. Observe the edition’s terms. The freely licensed Bible library is independent of official daily readings. Bibleserver is linked only; its target translation can be chosen separately."
+msgid ""
+"Losung and Lehrtext belong together and remain unchanged. Source and license "
+"notices stay accessible. Observe the edition’s terms. The freely licensed "
+"Bible library is independent of official daily readings. Bibleserver is "
+"linked only; its target translation can be chosen separately."
 msgstr ""
 
 #: src/Admin/Documentation.php:72
@@ -1021,7 +1108,11 @@ msgid "The download is unavailable"
 msgstr ""
 
 #: src/Admin/Documentation.php:74
-msgid "Losungen downloads retry a missing-issuer certificate error once using verified official intermediate certificates. HTTPS checks stay enabled. If the download still fails, upload the original package manually or ask your hosting provider to check the connection. Existing data is preserved."
+msgid ""
+"Losungen downloads retry a missing-issuer certificate error once using "
+"verified official intermediate certificates. HTTPS checks stay enabled. If "
+"the download still fails, upload the original package manually or ask your "
+"hosting provider to check the connection. Existing data is preserved."
 msgstr ""
 
 #: src/Admin/Documentation.php:75
@@ -1029,7 +1120,10 @@ msgid "The Bible passage does not appear"
 msgstr ""
 
 #: src/Admin/Documentation.php:75
-msgid "Is the selected edition installed? Are the chapter and verse range correct? Verse numbering varies. In Menge, select Ezekiel 33:14–15 together. The displayed notice helps identify the issue."
+msgid ""
+"Is the selected edition installed? Are the chapter and verse range correct? "
+"Verse numbering varies. In Menge, select Ezekiel 33:14–15 together. The "
+"displayed notice helps identify the issue."
 msgstr ""
 
 #: src/Admin/Documentation.php:76
@@ -1037,7 +1131,10 @@ msgid "The editor looks different after an update"
 msgstr ""
 
 #: src/Admin/Documentation.php:76
-msgid "Reload the editor completely and clear browser and builder caches if needed. Then check the preview on the site. Normal updates preserve saved blocks and settings."
+msgid ""
+"Reload the editor completely and clear browser and builder caches if needed. "
+"Then check the preview on the site. Normal updates preserve saved blocks and "
+"settings."
 msgstr ""
 
 #: src/Admin/Documentation.php:77
@@ -1045,7 +1142,10 @@ msgid "Reuse a design"
 msgstr ""
 
 #: src/Admin/Documentation.php:76
-msgid "Export your design or plugin settings as JSON in the design section. Save builder styles with the builder’s own templates. JSON settings do not include Bible texts or annual packages."
+msgid ""
+"Export your design or plugin settings as JSON in the design section. Save "
+"builder styles with the builder’s own templates. JSON settings do not "
+"include Bible texts or annual packages."
 msgstr ""
 
 #: src/Admin/Documentation.php:80
@@ -1053,7 +1153,10 @@ msgid "Support diagnostics"
 msgstr ""
 
 #: src/Admin/Documentation.php:80
-msgid "Copy this local report when asking for support. It contains technical status only, without verse texts, website addresses, user data or server paths. No new connection is tested and no report is sent automatically."
+msgid ""
+"Copy this local report when asking for support. It contains technical status "
+"only, without verse texts, website addresses, user data or server paths. No "
+"new connection is tested and no report is sent automatically."
 msgstr ""
 
 #: src/Admin/Documentation.php:80
@@ -1073,7 +1176,9 @@ msgid "Shortcodes to copy"
 msgstr ""
 
 #: src/Admin/Documentation.php:102
-msgid "Paste the code into a WordPress Shortcode block or your builder’s shortcode element. You can also select and copy it directly in the field."
+msgid ""
+"Paste the code into a WordPress Shortcode block or your builder’s shortcode "
+"element. You can also select and copy it directly in the field."
 msgstr ""
 
 #: src/Admin/Documentation.php:103
@@ -1101,7 +1206,8 @@ msgid "Compact Die Losungen"
 msgstr ""
 
 #: src/Admin/Documentation.php:106
-msgid "Losung and Lehrtext together with less spacing, for example in a sidebar."
+msgid ""
+"Losung and Lehrtext together with less spacing, for example in a sidebar."
 msgstr ""
 
 #: src/Admin/Documentation.php:107
@@ -1117,7 +1223,9 @@ msgid "Selected Bible passages"
 msgstr ""
 
 #: src/Admin/Documentation.php:108
-msgid "The selected edition must be installed in the Bible library. Up to 50 verses within one chapter."
+msgid ""
+"The selected edition must be installed in the Bible library. Up to 50 verses "
+"within one chapter."
 msgstr ""
 
 #: src/Admin/Documentation.php:109
@@ -1125,7 +1233,9 @@ msgid "Daily verse in the page language"
 msgstr ""
 
 #: src/Admin/Documentation.php:109
-msgid "Uses the German or English Bible edition assigned under Data sources. The daily reference is selected locally by the AO Lab convention."
+msgid ""
+"Uses the German or English Bible edition assigned under Data sources. The "
+"daily reference is selected locally by the AO Lab convention."
 msgstr ""
 
 #: src/Admin/Documentation.php:110
@@ -1133,7 +1243,9 @@ msgid "Daily verse from a fixed Bible edition"
 msgstr ""
 
 #: src/Admin/Documentation.php:110
-msgid "The same daily reference with an explicitly selected installed Bible edition; no automatic language switch."
+msgid ""
+"The same daily reference with an explicitly selected installed Bible "
+"edition; no automatic language switch."
 msgstr ""
 
 #: src/Admin/Documentation.php:111
@@ -1165,7 +1277,9 @@ msgid "English passage from the Berean Standard Bible"
 msgstr ""
 
 #: src/Admin/Documentation.php:115
-msgid "English verse text and references remain English, including on a German website. Install the edition in the Bible library first."
+msgid ""
+"English verse text and references remain English, including on a German "
+"website. Install the edition in the Bible library first."
 msgstr ""
 
 #: src/Admin/Documentation.php:116
@@ -1181,7 +1295,9 @@ msgid "Schlachter 1951 with attribution"
 msgstr ""
 
 #: src/Admin/Documentation.php:117
-msgid "Freely usable under CC BY 4.0. Author, source and license notices appear automatically in the output."
+msgid ""
+"Freely usable under CC BY 4.0. Author, source and license notices appear "
+"automatically in the output."
 msgstr ""
 
 #: src/Admin/Documentation.php:118
@@ -1205,27 +1321,41 @@ msgid "Values and effects"
 msgstr ""
 
 #: src/Admin/Documentation.php:121
-msgid "Daily verses only: herrnhuter = Die Losungen, bible2 = Bible 2.0, both = both annual sources, aolab = AO Lab daily verse. Without a value, the plugin setting applies."
+msgid ""
+"Daily verses only: herrnhuter = Die Losungen, bible2 = Bible 2.0, both = "
+"both annual sources, aolab = AO Lab daily verse. Without a value, the plugin "
+"setting applies."
 msgstr ""
 
 #: src/Admin/Documentation.php:122
-msgid "AO Lab only: an edition ID, auto for the page-language assignment, or blank for its configured default. Install the Bible edition separately."
+msgid ""
+"AO Lab only: an edition ID, auto for the page-language assignment, or blank "
+"for its configured default. Install the Bible edition separately."
 msgstr ""
 
 #: src/Admin/Documentation.php:123
-msgid "AO Lab heading override. Leave blank to inherit the heading from plugin settings."
+msgid ""
+"AO Lab heading override. Leave blank to inherit the heading from plugin "
+"settings."
 msgstr ""
 
 #: src/Admin/Documentation.php:124
-msgid "Passages only: luther-1912 (default), elberfelder-1905, menge-1939, schlachter-1951 (CC BY 4.0), bsb-2026 (English), or webbritish-2020 (British English)."
+msgid ""
+"Passages only: luther-1912 (default), elberfelder-1905, menge-1939, "
+"schlachter-1951 (CC BY 4.0), bsb-2026 (English), or webbritish-2020 (British "
+"English)."
 msgstr ""
 
 #: src/Admin/Documentation.php:125
-msgid "Passages only: book code, chapter, first and last verse. Default: JOH / 3 / 16 / 16. Without “to”, the last verse equals the first."
+msgid ""
+"Passages only: book code, chapter, first and last verse. Default: JOH / 3 / "
+"16 / 16. Without “to”, the last verse equals the first."
 msgstr ""
 
 #: src/Admin/Documentation.php:128
-msgid "Passages only: custom heading up to 160 characters. Blank displays the Bible reference. Daily verses inherit global source headings."
+msgid ""
+"Passages only: custom heading up to 160 characters. Blank displays the Bible "
+"reference. Daily verses inherit global source headings."
 msgstr ""
 
 #: src/Admin/Documentation.php:129
@@ -1233,7 +1363,9 @@ msgid "standard or compact. Without a value, the site setting applies."
 msgstr ""
 
 #: src/Admin/Documentation.php:130
-msgid "light, dark, auto (device setting), or custom (custom colors). Without a value, the site setting applies."
+msgid ""
+"light, dark, auto (device setting), or custom (custom colors). Without a "
+"value, the site setting applies."
 msgstr ""
 
 #: src/Admin/Documentation.php:148
@@ -1241,12 +1373,13 @@ msgid "Look up all book codes"
 msgstr ""
 
 #: src/Admin/Documentation.php:151
-msgid "Tip: omit presentation options to inherit later changes to your global design."
+msgid ""
+"Tip: omit presentation options to inherit later changes to your global "
+"design."
 msgstr ""
 
-#: src/Admin/DataDownloads.php:28 src/Admin/DataDownloads.php:28
-#: src/Admin/DataDownloads.php:153 src/Admin/PageChrome.php:55
-#: src/Admin/DailyVerseSettings.php:36
+#: src/Admin/DataDownloads.php:28 src/Admin/DataDownloads.php:153
+#: src/Admin/PageChrome.php:55 src/Admin/DailyVerseSettings.php:36
 msgid "Bible library"
 msgstr ""
 
@@ -1255,7 +1388,9 @@ msgid "Your annual data at a glance"
 msgstr ""
 
 #: src/Admin/DataDownloads.php:53
-msgid "Only the sources you use need annual data. This overview reads local files and the last source check; it does not download anything."
+msgid ""
+"Only the sources you use need annual data. This overview reads local files "
+"and the last source check; it does not download anything."
 msgstr ""
 
 #: src/Admin/DataDownloads.php:53
@@ -1316,7 +1451,10 @@ msgid "Annual packages directly from the provider"
 msgstr ""
 
 #: src/Admin/DataDownloads.php:112
-msgid "Check the official directory, then download and import an available package. Results are cached for six hours; a download may still be temporarily unavailable. Manual upload is always available."
+msgid ""
+"Check the official directory, then download and import an available package. "
+"Results are cached for six hours; a download may still be temporarily "
+"unavailable. Manual upload is always available."
 msgstr ""
 
 #: src/Admin/DataDownloads.php:119
@@ -1340,7 +1478,9 @@ msgid "Annual package"
 msgstr ""
 
 #: src/Admin/DataDownloads.php:135
-msgid "I have reviewed the source and Bible edition terms and may publish these texts here."
+msgid ""
+"I have reviewed the source and Bible edition terms and may publish these "
+"texts here."
 msgstr ""
 
 #: src/Admin/DataDownloads.php:136
@@ -1352,7 +1492,9 @@ msgid "Download & import"
 msgstr ""
 
 #: src/Admin/DataDownloads.php:141
-msgid "Missing next year? Once the provider publishes it, it appears after another check."
+msgid ""
+"Missing next year? Once the provider publishes it, it appears after another "
+"check."
 msgstr ""
 
 #: src/Admin/DataDownloads.php:146
@@ -1366,15 +1508,23 @@ msgid "You do not have permission."
 msgstr ""
 
 #: src/Admin/DataDownloads.php:153
-msgid "Install German and English translations and display selected Bible passages on your site."
+msgid ""
+"Install German and English translations and display selected Bible passages "
+"on your site."
 msgstr ""
 
 #: src/Admin/DataDownloads.php:155
-msgid "Six freely usable German and English editions for selected passages. They are installed only on request and stored entirely locally. Official Losungen and Bible 2.0 daily readings stay unchanged."
+msgid ""
+"Six freely usable German and English editions for selected passages. They "
+"are installed only on request and stored entirely locally. Official Losungen "
+"and Bible 2.0 daily readings stay unchanged."
 msgstr ""
 
 #: src/Admin/DataDownloads.php:155
-msgid "Each edition includes the 66 books of the Old and New Testaments. Additional apocrypha and editorial headings are not imported. Verse numbering may differ between translations."
+msgid ""
+"Each edition includes the 66 books of the Old and New Testaments. Additional "
+"apocrypha and editorial headings are not imported. Verse numbering may "
+"differ between translations."
 msgstr ""
 
 #: src/Admin/DataDownloads.php:158
@@ -1390,7 +1540,10 @@ msgid "British/International English; 66-book edition."
 msgstr ""
 
 #: src/Admin/DataDownloads.php:163
-msgid "Some verse numbers have no text in this edition. A selection containing these positions shows a notice; the plugin never fills them from another translation."
+msgid ""
+"Some verse numbers have no text in this edition. A selection containing "
+"these positions shows a notice; the plugin never fills them from another "
+"translation."
 msgstr ""
 
 #: src/Admin/DataDownloads.php:167
@@ -1418,11 +1571,15 @@ msgid "Publisher usage terms"
 msgstr ""
 
 #: src/Admin/DataDownloads.php:179
-msgid "This source file leaves Matthew 21:44 empty and numbers the following verses differently. Selecting the empty verse displays a notice."
+msgid ""
+"This source file leaves Matthew 21:44 empty and numbers the following verses "
+"differently. Selecting the empty verse displays a notice."
 msgstr ""
 
 #: src/Admin/DataDownloads.php:182
-msgid "This edition combines Ezekiel 33:14–15. Please select both verses together; verse parts are joined in full."
+msgid ""
+"This edition combines Ezekiel 33:14–15. Please select both verses together; "
+"verse parts are joined in full."
 msgstr ""
 
 #: src/Admin/DataDownloads.php:183
@@ -1438,7 +1595,10 @@ msgid "Optional: upload the original package manually"
 msgstr ""
 
 #: src/Admin/DataDownloads.php:186
-msgid "Without an uploaded file, the package is downloaded from the linked source. ZIP or its original TXT/XML file, up to 10 MB. Only the verified text revision is accepted; other revisions are rejected safely."
+msgid ""
+"Without an uploaded file, the package is downloaded from the linked source. "
+"ZIP or its original TXT/XML file, up to 10 MB. Only the verified text "
+"revision is accepted; other revisions are rejected safely."
 msgstr ""
 
 #: src/Admin/DataDownloads.php:188
@@ -1458,7 +1618,10 @@ msgid "Your first Bible passage"
 msgstr ""
 
 #: src/Admin/DataDownloads.php:193
-msgid "In Gutenberg, Elementor and Bricks, choose “Bible passage · Daily Scripture”. Select your edition and passage. Source notices stay visible; presentation follows your settings."
+msgid ""
+"In Gutenberg, Elementor and Bricks, choose “Bible passage · Daily "
+"Scripture”. Select your edition and passage. Source notices stay visible; "
+"presentation follows your settings."
 msgstr ""
 
 #: src/Admin/DataDownloads.php:193
@@ -1534,15 +1697,15 @@ msgstr ""
 msgid "Design"
 msgstr ""
 
-#: src/Admin/PageChrome.php:54 src/Admin/Admin.php:118 src/Admin/Admin.php:118
+#: src/Admin/PageChrome.php:54 src/Admin/Admin.php:118
 msgid "Data sources"
 msgstr ""
 
-#: src/Admin/PageChrome.php:56 src/Admin/Admin.php:119 src/Admin/Admin.php:119
+#: src/Admin/PageChrome.php:56 src/Admin/Admin.php:119
 msgid "Shortcodes"
 msgstr ""
 
-#: src/Admin/PageChrome.php:57 src/Admin/Admin.php:120 src/Admin/Admin.php:120
+#: src/Admin/PageChrome.php:57 src/Admin/Admin.php:120
 msgid "Help"
 msgstr ""
 
@@ -1575,7 +1738,9 @@ msgid "Plugin website"
 msgstr ""
 
 #: src/Admin/DashboardReadings.php:112
-msgid "Choose a Bible edition for the enabled daily verse. The previous reading has been retained."
+msgid ""
+"Choose a Bible edition for the enabled daily verse. The previous reading has "
+"been retained."
 msgstr ""
 
 #: src/Admin/DashboardReadings.php:132
@@ -1593,11 +1758,17 @@ msgid "Previously selected edition is unavailable"
 msgstr ""
 
 #: src/Admin/DashboardReadings.php:179
-msgid "Define the readings available to your dashboard users. Each user chooses their own selection and order in the widget. These settings do not change public output."
+msgid ""
+"Define the readings available to your dashboard users. Each user chooses "
+"their own selection and order in the widget. These settings do not change "
+"public output."
 msgstr ""
 
 #: src/Admin/DashboardReadings.php:186
-msgid "AO Lab selects one Bible passage per day. These two slots show that same passage in different editions, for example German and English. Identical editions are displayed only once in the widget."
+msgid ""
+"AO Lab selects one Bible passage per day. These two slots show that same "
+"passage in different editions, for example German and English. Identical "
+"editions are displayed only once in the widget."
 msgstr ""
 
 #: src/Admin/DashboardReadings.php:191
@@ -1634,7 +1805,9 @@ msgid "Choose an installed edition"
 msgstr ""
 
 #: src/Admin/DashboardReadings.php:231
-msgid "Selected passages use locally installed Bible editions. Annual sources may be configured before importing their yearly data."
+msgid ""
+"Selected passages use locally installed Bible editions. Annual sources may "
+"be configured before importing their yearly data."
 msgstr ""
 
 #: src/Admin/DashboardReadings.php:243
@@ -1681,7 +1854,11 @@ msgid "Annual editions and page languages"
 msgstr ""
 
 #: src/Admin/AnnualEditionControls.php:46
-msgid "Keep several editions of the same year. Existing blocks keep the default edition; choose “Use page language” in a block to use the German or English assignment below. Missing assignments never fall back to a different language."
+msgid ""
+"Keep several editions of the same year. Existing blocks keep the default "
+"edition; choose “Use page language” in a block to use the German or English "
+"assignment below. Missing assignments never fall back to a different "
+"language."
 msgstr ""
 
 #: src/Admin/AnnualEditionControls.php:63 src/Admin/DailyVerseSettings.php:21
@@ -1697,7 +1874,9 @@ msgid "English page"
 msgstr ""
 
 #: src/Admin/AnnualEditionControls.php:84
-msgid "For an older edition without language metadata, assign its language explicitly. Stored original files are not rewritten."
+msgid ""
+"For an older edition without language metadata, assign its language "
+"explicitly. Stored original files are not rewritten."
 msgstr ""
 
 #: src/Admin/AnnualEditionControls.php:85
@@ -1705,19 +1884,31 @@ msgid "Save annual edition assignments"
 msgstr ""
 
 #: src/Admin/AnnualEditionControls.php:88
-msgid "Only German official Losungen packages are currently offered. No English Losungen download or automatic translation is provided."
+msgid ""
+"Only German official Losungen packages are currently offered. No English "
+"Losungen download or automatic translation is provided."
 msgstr ""
 
 #: src/Admin/DailyVerseSettings.php:18
-msgid "A separate daily selection, with the unchanged text from your chosen Bible edition. The reference list is included locally; no daily provider request or annual import is needed. Losungen and Bible 2.0 remain independent."
+msgid ""
+"A separate daily selection, with the unchanged text from your chosen Bible "
+"edition. The reference list is included locally; no daily provider request "
+"or annual import is needed. Losungen and Bible 2.0 remain independent."
 msgstr ""
 
 #: src/Admin/DailyVerseSettings.php:18
-msgid "Choose editions here, then select this source in a block, shortcode or builder. “Use page language” uses the German/English assignment; missing assignments never switch to another language."
+msgid ""
+"Choose editions here, then select this source in a block, shortcode or "
+"builder. “Use page language” uses the German/English assignment; missing "
+"assignments never switch to another language."
 msgstr ""
 
 #: src/Admin/DailyVerseSettings.php:34
-msgid "Install the selected Bible editions under Bible library. Choices may be prepared beforehand; missing texts show a notice. Verse numbering follows the source references; missing verses are never replaced by a different translation."
+msgid ""
+"Install the selected Bible editions under Bible library. Choices may be "
+"prepared beforehand; missing texts show a notice. Verse numbering follows "
+"the source references; missing verses are never replaced by a different "
+"translation."
 msgstr ""
 
 #: src/Admin/DailyVerseSettings.php:35
@@ -1749,7 +1940,9 @@ msgid "The preview could not be loaded. Please try again."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:61
-msgid "Import loaded into the form, but not saved. Please check the preview and settings."
+msgid ""
+"Import loaded into the form, but not saved. Please check the preview and "
+"settings."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:62
@@ -1773,11 +1966,15 @@ msgid "Sample text, not a Bible translation"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:171
-msgid "The imported source’s complete copyright and license notices will appear here."
+msgid ""
+"The imported source’s complete copyright and license notices will appear "
+"here."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:174
-msgid "A quiet moment for the word of the day. See how longer lines and their spacing look in your chosen layout."
+msgid ""
+"A quiet moment for the word of the day. See how longer lines and their "
+"spacing look in your chosen layout."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:175
@@ -1785,7 +1982,8 @@ msgid "Sample Bible reference"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:178
-msgid "The second text has its own place too. Both texts stay together as a pair."
+msgid ""
+"The second text has its own place too. Both texts stay together as a pair."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:179
@@ -1797,7 +1995,9 @@ msgid "A good place for the daily word."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:306
-msgid "Daily readings for your WordPress website, also in Multisite. Choose your sources, shape the design and preview the result."
+msgid ""
+"Daily readings for your WordPress website, also in Multisite. Choose your "
+"sources, shape the design and preview the result."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:307
@@ -1849,7 +2049,9 @@ msgid "1 · Sources & daily readings"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:317
-msgid "Which words will accompany your visitors? Original texts stay unchanged in every design."
+msgid ""
+"Which words will accompany your visitors? Original texts stay unchanged in "
+"every design."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:321
@@ -1877,7 +2079,10 @@ msgid "Heading for Verse of the Day · AO Lab"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:334
-msgid "Leave blank to use the displayed default. These headings apply to the dashboard and serve as defaults for Gutenberg and shortcodes. Blocks can use their own headings. Source and license notices stay visible."
+msgid ""
+"Leave blank to use the displayed default. These headings apply to the "
+"dashboard and serve as defaults for Gutenberg and shortcodes. Blocks can use "
+"their own headings. Source and license notices stay visible."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:335
@@ -1897,7 +2102,9 @@ msgid "2 · A layout that fits"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:356
-msgid "From quiet and simple to a distinctive reading card. Every layout keeps both verses together."
+msgid ""
+"From quiet and simple to a distinctive reading card. Every layout keeps both "
+"verses together."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:357
@@ -1909,7 +2116,9 @@ msgid "Spacing"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:363
-msgid "Compact reduces space while keeping text readable. Good for sidebars and footers. Gutenberg blocks can override the layout for each placement."
+msgid ""
+"Compact reduces space while keeping text readable. Good for sidebars and "
+"footers. Gutenberg blocks can override the layout for each placement."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:343
@@ -1917,7 +2126,10 @@ msgid "3 · Typography with a steady rhythm"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:364
-msgid "One slider keeps everything in proportion: move right for larger type, left for smaller. Headings, verses and notices scale together with balanced size ratios."
+msgid ""
+"One slider keeps everything in proportion: move right for larger type, left "
+"for smaller. Headings, verses and notices scale together with balanced size "
+"ratios."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:365
@@ -1945,7 +2157,9 @@ msgid "Aa · Larger"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:368
-msgid "Choose a size → check the preview → save at the top. At 120%, all type is one fifth larger. You can return to 100% at any time."
+msgid ""
+"Choose a size → check the preview → save at the top. At 120%, all type is "
+"one fifth larger. You can return to 100% at any time."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:369
@@ -1953,7 +2167,9 @@ msgid "Custom date format (optional)"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:370
-msgid "Leave blank to use WordPress. Examples: m/d/Y or F j, Y. The preview shows the result."
+msgid ""
+"Leave blank to use WordPress. Examples: m/d/Y or F j, Y. The preview shows "
+"the result."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:371
@@ -1961,7 +2177,11 @@ msgid "Expert mode: adjust individual sizes and colors"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:372
-msgid "Set each text size separately. Blank fields keep your previous pixel size. Examples: 28px, 1.75rem, 1.2em, 110%, or var(--text-xxl, 28px). These values are also multiplied by the overall size. Blank color fields inherit the color scheme."
+msgid ""
+"Set each text size separately. Blank fields keep your previous pixel size. "
+"Examples: 28px, 1.75rem, 1.2em, 110%, or var(--text-xxl, 28px). These values "
+"are also multiplied by the overall size. Blank color fields inherit the "
+"color scheme."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:375 src/Integrations/BuilderStyles.php:22
@@ -2009,11 +2229,18 @@ msgid "em and %: refer to the inherited font size of the surrounding element."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:383
-msgid "var(--text-xxl): uses an existing theme or builder CSS variable. Set a fallback with var(--text-xxl, 28px)."
+msgid ""
+"var(--text-xxl): uses an existing theme or builder CSS variable. Set a "
+"fallback with var(--text-xxl, 28px)."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:383
-msgid "The CSS variable must contain a valid font size. Relative units adapt to their surroundings but do not automatically shrink at narrower widths. A responsive CSS variable can do that. The isolated preview does not load Bricks or framework variables and shows their fallback instead. Check these values on your site too. The dashboard widget uses its own font sizes."
+msgid ""
+"The CSS variable must contain a valid font size. Relative units adapt to "
+"their surroundings but do not automatically shrink at narrower widths. A "
+"responsive CSS variable can do that. The isolated preview does not load "
+"Bricks or framework variables and shows their fallback instead. Check these "
+"values on your site too. The dashboard widget uses its own font sizes."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:363
@@ -2038,7 +2265,10 @@ msgid "Links & accent"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:396
-msgid "Custom colors apply in the custom scheme. Automatic follows the device’s light or dark mode. The dashboard keeps the WordPress surface and your personal admin accent."
+msgid ""
+"Custom colors apply in the custom scheme. Automatic follows the device’s "
+"light or dark mode. The dashboard keeps the WordPress surface and your "
+"personal admin accent."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:376
@@ -2050,7 +2280,9 @@ msgid "Also display daily verses in the dashboard"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:400
-msgid "Save your settings first. Then choose your personal readings and their order in the dashboard widget."
+msgid ""
+"Save your settings first. Then choose your personal readings and their order "
+"in the dashboard widget."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:401
@@ -2062,11 +2294,15 @@ msgid "6 · Other settings & data cleanup"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:403
-msgid "Delete this site’s settings, personal dashboard preferences, annual data and Bible editions when uninstalling"
+msgid ""
+"Delete this site’s settings, personal dashboard preferences, annual data and "
+"Bible editions when uninstalling"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:404
-msgid "Deactivation preserves data. Day and year changes follow the WordPress timezone; import new years on the data sources page."
+msgid ""
+"Deactivation preserves data. Day and year changes follow the WordPress "
+"timezone; import new years on the data sources page."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:406
@@ -2078,7 +2314,9 @@ msgid "How your verses look"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:407
-msgid "Local readings for the selected day. Without today’s data, a clearly labeled design sample is shown."
+msgid ""
+"Local readings for the selected day. Without today’s data, a clearly labeled "
+"design sample is shown."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:408
@@ -2130,7 +2368,9 @@ msgid "Preview date"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:412
-msgid "Preview only: no downloads or saved changes. Missing data for tomorrow or a chosen date is shown as a notice."
+msgid ""
+"Preview only: no downloads or saved changes. Missing data for tomorrow or a "
+"chosen date is shown as a notice."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:413
@@ -2138,7 +2378,10 @@ msgid "Simulate strict theme rules"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:414
-msgid "The preview shows the plugin’s design. Your theme may affect the available width. The simulation checks common spacing problems. The dashboard preview shows admin colors; choose your personal reading size in the widget itself."
+msgid ""
+"The preview shows the plugin’s design. Your theme may affect the available "
+"width. The simulation checks common spacing problems. The dashboard preview "
+"shows admin colors; choose your personal reading size in the widget itself."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:415
@@ -2150,7 +2393,9 @@ msgid "Refresh preview"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:308
-msgid "Live preview and JSON import require JavaScript. Settings can also be saved without JavaScript."
+msgid ""
+"Live preview and JSON import require JavaScript. Settings can also be saved "
+"without JavaScript."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:398
@@ -2158,7 +2403,11 @@ msgid "7 · Transfer, back up, reuse"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:422
-msgid "A design includes layout, colors, font sizes and date format. A full backup also includes the source selection and other site settings. Bible texts, annual packages, personal dashboard preferences and builder styles are not included."
+msgid ""
+"A design includes layout, colors, font sizes and date format. A full backup "
+"also includes the source selection and other site settings. Bible texts, "
+"annual packages, personal dashboard preferences and builder styles are not "
+"included."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:424
@@ -2178,7 +2427,9 @@ msgid "Validate & load into form"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:426
-msgid "Imports load into the form first. Review them before saving. Full imports can also change the uninstall deletion option."
+msgid ""
+"Imports load into the form first. Review them before saving. Full imports "
+"can also change the uninstall deletion option."
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:31 src/Admin/DashboardWidget.php:108
@@ -2197,7 +2448,9 @@ msgid "Readings from: %s"
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:223
-msgid "Your previous website is unavailable. A currently active website is shown instead."
+msgid ""
+"Your previous website is unavailable. A currently active website is shown "
+"instead."
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:228
@@ -2213,11 +2466,15 @@ msgid "Plugin settings"
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:261
-msgid "These choices apply only to you in this network dashboard; site dashboards and public output stay unchanged."
+msgid ""
+"These choices apply only to you in this network dashboard; site dashboards "
+"and public output stay unchanged."
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:261
-msgid "Your dashboard, your reading size. These choices apply only to you on this site; public verse output stays unchanged."
+msgid ""
+"Your dashboard, your reading size. These choices apply only to you on this "
+"site; public verse output stays unchanged."
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:262
@@ -2277,11 +2534,11 @@ msgstr ""
 msgid "Order"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:339 src/Admin/DashboardWidget.php:339
+#: src/Admin/DashboardWidget.php:339
 msgid "Move up"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:339 src/Admin/DashboardWidget.php:339
+#: src/Admin/DashboardWidget.php:339
 msgid "Move down"
 msgstr ""
 
@@ -2290,7 +2547,9 @@ msgid "Website supplying the readings"
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:354
-msgid "After changing the website, save once to load its available readings, then choose your selection."
+msgid ""
+"After changing the website, save once to load its available readings, then "
+"choose your selection."
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:373
@@ -2318,11 +2577,17 @@ msgid "Data sources and annual data"
 msgstr ""
 
 #: src/Admin/Admin.php:256
-msgid "Ready for the year: download daily readings, check your sources and manage annual packages."
+msgid ""
+"Ready for the year: download daily readings, check your sources and manage "
+"annual packages."
 msgstr ""
 
 #: src/Admin/Admin.php:260
-msgid "Verse data is stored exclusively under wp-content/uploads/daily-scripture/. Several editions of the same source and year can coexist. Replacement and deletion affect only the selected edition. Existing files and default output are preserved."
+msgid ""
+"Verse data is stored exclusively under wp-content/uploads/daily-scripture/. "
+"Several editions of the same source and year can coexist. Replacement and "
+"deletion affect only the selected edition. Existing files and default output "
+"are preserved."
 msgstr ""
 
 #: src/Admin/Admin.php:262
@@ -2354,7 +2619,9 @@ msgid "Complete / available"
 msgstr ""
 
 #: src/Admin/Admin.php:286
-msgid "Outside the permitted year range; display is blocked. Please delete this year."
+msgid ""
+"Outside the permitted year range; display is blocked. Please delete this "
+"year."
 msgstr ""
 
 #: src/Admin/Admin.php:291
@@ -2369,7 +2636,7 @@ msgstr ""
 msgid "Import an official annual file"
 msgstr ""
 
-#: src/Admin/Admin.php:302 src/Admin/Admin.php:302
+#: src/Admin/Admin.php:302
 msgid "Download"
 msgstr ""
 
@@ -2378,11 +2645,18 @@ msgid "Bible 2.0 file directory (alternative)"
 msgstr ""
 
 #: src/Admin/Admin.php:303
-msgid "Supported: official Losungen XML/ZIP and Bible 2.0 TWD 1.1/XML/ZIP, up to 8 MiB. The entire file is checked before saving. No texts are fetched from Bibleserver."
+msgid ""
+"Supported: official Losungen XML/ZIP and Bible 2.0 TWD 1.1/XML/ZIP, up to 8 "
+"MiB. The entire file is checked before saving. No texts are fetched from "
+"Bibleserver."
 msgstr ""
 
 #: src/Admin/Admin.php:304
-msgid "Die Losungen: use only original files from losungen.de, unchanged verse pairs, free noncommercial use and the permitted year range. Notify the publisher of publication. Bible 2.0: also observe the rights of the respective Bible edition."
+msgid ""
+"Die Losungen: use only original files from losungen.de, unchanged verse "
+"pairs, free noncommercial use and the permitted year range. Notify the "
+"publisher of publication. Bible 2.0: also observe the rights of the "
+"respective Bible edition."
 msgstr ""
 
 #: src/Admin/Admin.php:304
@@ -2398,7 +2672,9 @@ msgid "Annual file"
 msgstr ""
 
 #: src/Admin/Admin.php:316
-msgid "This file comes from the official provider. I have reviewed the source and Bible edition terms and may publish these texts here."
+msgid ""
+"This file comes from the official provider. I have reviewed the source and "
+"Bible edition terms and may publish these texts here."
 msgstr ""
 
 #: src/Admin/Admin.php:317
@@ -2522,7 +2798,8 @@ msgid "Data source"
 msgstr ""
 
 #: src/Data/Importer.php:34
-msgid "Die Losungen may only be imported for the previous, current and next year."
+msgid ""
+"Die Losungen may only be imported for the previous, current and next year."
 msgstr ""
 
 #: src/Data/Importer.php:37
@@ -2538,7 +2815,9 @@ msgid "The PHP DOM/XML extension is required."
 msgstr ""
 
 #: src/Data/Importer.php:52
-msgid "XML with DTDs, entities or UTF-16 encoding is not supported. Please use an official UTF-8 file."
+msgid ""
+"XML with DTDs, entities or UTF-16 encoding is not supported. Please use an "
+"official UTF-8 file."
 msgstr ""
 
 #: src/Data/Importer.php:55
@@ -2730,7 +3009,9 @@ msgid "The normalized annual data is too large."
 msgstr ""
 
 #: src/Data/YearStore.php:229
-msgid "This year is already installed. Please select the replacement option to replace it."
+msgid ""
+"This year is already installed. Please select the replacement option to "
+"replace it."
 msgstr ""
 
 #: src/Data/YearStore.php:234
@@ -2738,7 +3019,9 @@ msgid "A temporary annual file could not be created."
 msgstr ""
 
 #: src/Data/YearStore.php:243
-msgid "The annual file could not be saved completely. Existing data has been preserved."
+msgid ""
+"The annual file could not be saved completely. Existing data has been "
+"preserved."
 msgstr ""
 
 #: src/Data/YearStore.php:281
@@ -2794,31 +3077,45 @@ msgid "This download address is not approved."
 msgstr ""
 
 #: src/Downloads/DownloadError.php:37
-msgid "The provider did not respond in time. Try again later or upload the file manually."
+msgid ""
+"The provider did not respond in time. Try again later or upload the file "
+"manually."
 msgstr ""
 
 #: src/Downloads/DownloadError.php:38
-msgid "The secure connection could not be verified. Certificate checks remain enabled; manual upload is still available."
+msgid ""
+"The secure connection could not be verified. Certificate checks remain "
+"enabled; manual upload is still available."
 msgstr ""
 
 #: src/Downloads/DownloadError.php:39
-msgid "The provider returned an unexpected HTTP response. Try again later or upload the file manually."
+msgid ""
+"The provider returned an unexpected HTTP response. Try again later or upload "
+"the file manually."
 msgstr ""
 
 #: src/Downloads/DownloadError.php:40
-msgid "The provider returned an empty file. Please try again later or upload the original file manually."
+msgid ""
+"The provider returned an empty file. Please try again later or upload the "
+"original file manually."
 msgstr ""
 
 #: src/Downloads/DownloadError.php:41
-msgid "The download exceeds the permitted size. Please check the original package before uploading it manually."
+msgid ""
+"The download exceeds the permitted size. Please check the original package "
+"before uploading it manually."
 msgstr ""
 
 #: src/Downloads/DownloadError.php:42
-msgid "The downloaded content is not a supported provider directory or annual file. Existing data has not been replaced."
+msgid ""
+"The downloaded content is not a supported provider directory or annual file. "
+"Existing data has not been replaced."
 msgstr ""
 
 #: src/Downloads/DownloadError.php:43
-msgid "The provider could not be reached. Check the server connection or upload the file manually."
+msgid ""
+"The provider could not be reached. Check the server connection or upload the "
+"file manually."
 msgstr ""
 
 #: src/Downloads/AnnualPackages.php:71
@@ -2830,7 +3127,9 @@ msgid "The provider directory is unreadable."
 msgstr ""
 
 #: src/Downloads/AnnualPackages.php:124
-msgid "No matching annual packages were found in the provider directory. Manual upload is still available."
+msgid ""
+"No matching annual packages were found in the provider directory. Manual "
+"upload is still available."
 msgstr ""
 
 #: src/Downloads/AnnualPackages.php:142
@@ -2853,7 +3152,8 @@ msgstr ""
 
 #: src/Integrations/Bricks/PassageElement.php:92
 #: src/Integrations/Elementor/PassageWidget.php:95
-msgid "Leave blank to use the Bible reference as the heading. Up to 160 characters."
+msgid ""
+"Leave blank to use the Bible reference as the heading. Up to 160 characters."
 msgstr ""
 
 #: src/Integrations/Bricks/PassageElement.php:92
@@ -2863,7 +3163,10 @@ msgstr ""
 
 #: src/Integrations/Bricks/PassageElement.php:104
 #: src/Integrations/Elementor/PassageWidget.php:107
-msgid "Plugin defaults are your starting point. Under Style, adjust typography, colors and spacing for this element. Install the selected edition under Daily Scripture → Bible library first."
+msgid ""
+"Plugin defaults are your starting point. Under Style, adjust typography, "
+"colors and spacing for this element. Install the selected edition under "
+"Daily Scripture → Bible library first."
 msgstr ""
 
 #: src/Integrations/Bricks/ScriptureElement.php:63
@@ -2873,12 +3176,17 @@ msgstr ""
 
 #: src/Integrations/Bricks/ScriptureElement.php:92
 #: src/Integrations/Elementor/ScriptureWidget.php:95
-msgid "Leave blank to inherit the global heading. Applies only to the matching source; up to 160 characters."
+msgid ""
+"Leave blank to inherit the global heading. Applies only to the matching "
+"source; up to 160 characters."
 msgstr ""
 
 #: src/Integrations/Bricks/ScriptureElement.php:100
 #: src/Integrations/Elementor/ScriptureWidget.php:103
-msgid "Plugin defaults are your starting point. Under Style, adjust typography, colors and spacing for this element. Daily data and license notices stay unchanged."
+msgid ""
+"Plugin defaults are your starting point. Under Style, adjust typography, "
+"colors and spacing for this element. Daily data and license notices stay "
+"unchanged."
 msgstr ""
 
 #: src/Integrations/Bricks/BricksStyles.php:31
@@ -2904,7 +3212,10 @@ msgid "Padding"
 msgstr ""
 
 #: src/Integrations/Bricks/BricksStyles.php:127
-msgid "Blank values inherit plugin defaults. Custom values apply only to this element. Use Bricks breakpoints for responsive settings. Outer margins remain in general layout settings."
+msgid ""
+"Blank values inherit plugin defaults. Custom values apply only to this "
+"element. Use Bricks breakpoints for responsive settings. Outer margins "
+"remain in general layout settings."
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorStyles.php:72
@@ -2940,19 +3251,26 @@ msgid "Rounded corners"
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorStyles.php:157
-msgid "Blank values inherit plugin defaults. Custom values apply only to this element. Use the device icon for responsive values; outer margins are under Advanced."
+msgid ""
+"Blank values inherit plugin defaults. Custom values apply only to this "
+"element. Use the device icon for responsive values; outer margins are under "
+"Advanced."
 msgstr ""
 
 #: assets/passage-block.js:15
-msgid "Selected passages from freely licensed Bible editions installed locally."
+msgid ""
+"Selected passages from freely licensed Bible editions installed locally."
 msgstr ""
 
 #: assets/passage-block.js:46
-msgid "Install the edition under Daily Scripture → Bible library first. Until then, the preview displays a notice."
+msgid ""
+"Install the edition under Daily Scripture → Bible library first. Until then, "
+"the preview displays a notice."
 msgstr ""
 
 #: assets/passage-block.js:52
-msgid "Up to 50 verses in one chapter. Verse numbering follows the selected edition."
+msgid ""
+"Up to 50 verses in one chapter. Verse numbering follows the selected edition."
 msgstr ""
 
 #: assets/passage-block.js:53
@@ -2972,7 +3290,9 @@ msgid "Leave blank to inherit the heading from plugin settings."
 msgstr ""
 
 #: assets/block.js:126
-msgid "Font sizes, custom colors and date format follow plugin settings. The preview shows today’s local verses."
+msgid ""
+"Font sizes, custom colors and date format follow plugin settings. The "
+"preview shows today’s local verses."
 msgstr ""
 
 #: assets/color-picker.js:45 assets/color-picker.js:49
@@ -3021,7 +3341,9 @@ msgid "Activate"
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "Activate Bricks QuickNav per site after selecting the Bricks parent or child theme."
+msgid ""
+"Activate Bricks QuickNav per site after selecting the Bricks parent or child "
+"theme."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
@@ -3061,11 +3383,15 @@ msgid "Another action for this plugin is running. Please wait."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "Another component interrupted the request. If Git Updater is active, temporarily deactivate it and retry."
+msgid ""
+"Another component interrupted the request. If Git Updater is active, "
+"temporarily deactivate it and retry."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "Another updater provides a different release. Refresh updates before continuing."
+msgid ""
+"Another updater provides a different release. Refresh updates before "
+"continuing."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
@@ -3141,7 +3467,9 @@ msgid "Catalog refreshed."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "Catalog retrieval does not limit updates of installed plugins. Those use their normal WordPress update provider."
+msgid ""
+"Catalog retrieval does not limit updates of installed plugins. Those use "
+"their normal WordPress update provider."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
@@ -3237,7 +3565,9 @@ msgid "Filesystem credentials are required."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "Filesystem credentials are required. Use the catalog with JavaScript enabled or the native Plugins screen."
+msgid ""
+"Filesystem credentials are required. Use the catalog with JavaScript enabled "
+"or the native Plugins screen."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
@@ -3305,7 +3635,9 @@ msgid "Installed plugin identity does not match the approved release."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "Installed plugins use their normal update provider. Reload the update information and try again."
+msgid ""
+"Installed plugins use their normal update provider. Reload the update "
+"information and try again."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
@@ -3545,7 +3877,11 @@ msgid "October"
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "Off by default. Applies only when no other host is installed, including inactive hosts. Removes Library settings, installation records and introduction status. Installed plugins, their content and other plugin settings remain unchanged. Network data is shared across sites."
+msgid ""
+"Off by default. Applies only when no other host is installed, including "
+"inactive hosts. Removes Library settings, installation records and "
+"introduction status. Installed plugins, their content and other plugin "
+"settings remain unchanged. Network data is shared across sites."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
@@ -3553,7 +3889,9 @@ msgid "Online catalog"
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "Only HTTPS on raw.githubusercontent.com/deckerweb. The server receives the requesting IP address. GitHub is contacted when installing a release."
+msgid ""
+"Only HTTPS on raw.githubusercontent.com/deckerweb. The server receives the "
+"requesting IP address. GitHub is contacted when installing a release."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
@@ -3565,7 +3903,9 @@ msgid "Open catalog"
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "Optional. The bundled catalog works immediately. Catalog requests are cached for 24 hours. No site URL, plugin list or usage data is sent."
+msgid ""
+"Optional. The bundled catalog works immediately. Catalog requests are cached "
+"for 24 hours. No site URL, plugin list or usage data is sent."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
@@ -3613,11 +3953,15 @@ msgid "Refresh catalog"
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "Release 1.0.0 is being prepared. Installation will be available after package verification."
+msgid ""
+"Release 1.0.0 is being prepared. Installation will be available after "
+"package verification."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "Release checksum is verified before installation. Activation is a separate step."
+msgid ""
+"Release checksum is verified before installation. Activation is a separate "
+"step."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
@@ -3637,7 +3981,8 @@ msgid "Repository & documentation"
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "Requirements shown are preliminary until the stable release is verified."
+msgid ""
+"Requirements shown are preliminary until the stable release is verified."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
@@ -3709,7 +4054,10 @@ msgid "Show deckerweb under Add Plugins"
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "Shows plugins whose platform and dependency requirements are met in this site or network. Without this filter, plugins with missing requirements remain visible."
+msgid ""
+"Shows plugins whose platform and dependency requirements are met in this "
+"site or network. Without this filter, plugins with missing requirements "
+"remain visible."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
@@ -3781,19 +4129,26 @@ msgid "The connection timed out. Please try again later."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "The deckerweb catalog could not load. Check platform requirements and the complete Library integration in the host plugin."
+msgid ""
+"The deckerweb catalog could not load. Check platform requirements and the "
+"complete Library integration in the host plugin."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "The installed plugin identity could not be verified for this catalog update."
+msgid ""
+"The installed plugin identity could not be verified for this catalog update."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "The installed plugin identity could not be verified. Use the Plugins screen to review it."
+msgid ""
+"The installed plugin identity could not be verified. Use the Plugins screen "
+"to review it."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "The online catalog is unavailable. Showing cached or bundled entries; online approval is checked again before installation."
+msgid ""
+"The online catalog is unavailable. Showing cached or bundled entries; online "
+"approval is checked again before installation."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
@@ -3801,11 +4156,15 @@ msgid "The online catalog source is not trusted."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "The package checksum does not match the approved release. Installation was stopped."
+msgid ""
+"The package checksum does not match the approved release. Installation was "
+"stopped."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "The package did not pass the archive or plugin identity checks. Installation was stopped."
+msgid ""
+"The package did not pass the archive or plugin identity checks. Installation "
+"was stopped."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
@@ -3813,11 +4172,15 @@ msgid "The release checksum does not match. Installation stopped."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "The request could not be completed. Check the plugin status before trying again."
+msgid ""
+"The request could not be completed. Check the plugin status before trying "
+"again."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "The requirements below describe the catalog version for first installation, not an installed-plugin update."
+msgid ""
+"The requirements below describe the catalog version for first installation, "
+"not an installed-plugin update."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
@@ -3841,7 +4204,9 @@ msgid "The update has not been confirmed. You can try again."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "These details contain component versions and catalog status, without credentials or site content."
+msgid ""
+"These details contain component versions and catalog status, without "
+"credentials or site content."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
@@ -3849,7 +4214,9 @@ msgid "This catalog requires a newer Library."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "This plugin directory already exists. Use the installed plugin; it will not be overwritten."
+msgid ""
+"This plugin directory already exists. Use the installed plugin; it will not "
+"be overwritten."
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
@@ -3949,7 +4316,9 @@ msgid "WordPress"
 msgstr ""
 
 #: includes/deckerweb-plugin-library/src/I18n.php
-msgid "You already use one of my plugins. Find selected additions in the deckerweb tab."
+msgid ""
+"You already use one of my plugins. Find selected additions in the deckerweb "
+"tab."
 msgstr ""
 
 #: src/Bible/VersePreview.php:61
@@ -3973,15 +4342,27 @@ msgid "Preview limited to the first six verses."
 msgstr ""
 
 #: src/Bible/VersePreview.php:178
-msgid "The selected passage is unavailable in this local edition. Check the installed edition and verse numbering."
+msgid ""
+"The selected passage is unavailable in this local edition. Check the "
+"installed edition and verse numbering."
 msgstr ""
 
 #: src/Bible/VersePreview.php:185
-msgid "Daily Scripture stores Bible texts and annual reading packages locally. Ordinary verse display does not contact the text providers. When local verse previews are enabled, opening a preview requests a short excerpt from this website; normal web-server logs may record that request. Automatic reference detection is optional."
+msgid ""
+"Daily Scripture stores Bible texts and annual reading packages locally. "
+"Ordinary verse display does not contact the text providers. When local verse "
+"previews are enabled, opening a preview requests a short excerpt from this "
+"website; normal web-server logs may record that request. Automatic reference "
+"detection is optional."
 msgstr ""
 
 #: src/Bible/VersePreview.php:185
-msgid "Provider connections occur when an administrator explicitly checks or downloads a package. Reference, source and license links lead to external websites only when followed. The plugin also uses the configured deckerweb update and catalog services. Review your hosting logs and enabled services when adapting this text to your privacy policy."
+msgid ""
+"Provider connections occur when an administrator explicitly checks or "
+"downloads a package. Reference, source and license links lead to external "
+"websites only when followed. The plugin also uses the configured deckerweb "
+"update and catalog services. Review your hosting logs and enabled services "
+"when adapting this text to your privacy policy."
 msgstr ""
 
 #: src/Bible/ReferenceLinks.php:103
@@ -3997,7 +4378,7 @@ msgid "Enter a reference such as Joh 3,16–18 or John 3:16–18 (one chapter)."
 msgstr ""
 
 #: src/Admin/PageChrome.php:50 src/Admin/DesignStudio.php:295
-#: src/Admin/Admin.php:110 src/Admin/Admin.php:110
+#: src/Admin/Admin.php:110
 msgid "Readings & references"
 msgstr ""
 
@@ -4031,7 +4412,11 @@ msgid "Automatically link Bible references in posts and pages"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:340
-msgid "Both features are optional. Previews load only when opened and never download a Bible. Existing links, code, headings and Daily Scripture readings are excluded from automatic linking. Use the editor checkbox to exclude a post, or the CSS class ds-no-references for a text area."
+msgid ""
+"Both features are optional. Previews load only when opened and never "
+"download a Bible. Existing links, code, headings and Daily Scripture "
+"readings are excluded from automatic linking. Use the editor checkbox to "
+"exclude a post, or the CSS class ds-no-references for a text area."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:343
@@ -4043,7 +4428,10 @@ msgid "Preview Bible · English content"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:354
-msgid "Install the chosen editions in the Bible library. The content language follows Polylang/WPML when available, otherwise the website language. External Bibleserver links keep their own translation setting."
+msgid ""
+"Install the chosen editions in the Bible library. The content language "
+"follows Polylang/WPML when available, otherwise the website language. "
+"External Bibleserver links keep their own translation setting."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:361 src/Integrations/PassageSettings.php:71
@@ -4053,7 +4441,9 @@ msgid "Heading level"
 msgstr ""
 
 #: src/Admin/DesignStudio.php:361
-msgid "Choose a heading level that fits the page structure. Font size stays unchanged."
+msgid ""
+"Choose a heading level that fits the page structure. Font size stays "
+"unchanged."
 msgstr ""
 
 #: src/Admin/DesignStudio.php:397
@@ -4093,21 +4483,423 @@ msgid "Apply reference"
 msgstr ""
 
 #: src/Admin/Documentation.php:62
-msgid "Enable previews or automatic linking under Readings & references. Install the selected German and English preview editions first. Focus or hover opens a local preview; Escape closes it, and the down arrow moves focus into it. On touch screens, the first tap opens the preview and the second follows the link. Posts and text areas can be excluded from automatic linking."
+msgid ""
+"Enable previews or automatic linking under Readings & references. Install "
+"the selected German and English preview editions first. Focus or hover opens "
+"a local preview; Escape closes it, and the down arrow moves focus into it. "
+"On touch screens, the first tap opens the preview and the second follows the "
+"link. Posts and text areas can be excluded from automatic linking."
 msgstr ""
 
 #: src/Admin/Documentation.php:77
-msgid "Export your design or plugin settings as JSON under Settings & backup. Save builder styles with the builder’s own templates. JSON settings do not include Bible texts or annual packages."
+msgid ""
+"Export your design or plugin settings as JSON under Settings & backup. Save "
+"builder styles with the builder’s own templates. JSON settings do not "
+"include Bible texts or annual packages."
 msgstr ""
 
 #: src/Admin/Documentation.php:112
-msgid "Resolve one reference in German or English, with a heading level matching your page structure."
+msgid ""
+"Resolve one reference in German or English, with a heading level matching "
+"your page structure."
 msgstr ""
 
 #: src/Admin/Documentation.php:126
-msgid "Passages only: an explicit German or English reference within one chapter. When supplied, it replaces book, chapter, from and to."
+msgid ""
+"Passages only: an explicit German or English reference within one chapter. "
+"When supplied, it replaces book, chapter, from and to."
 msgstr ""
 
 #: src/Admin/Documentation.php:127
-msgid "Both shortcodes: h2, h3, h4, h5 or h6. Leave blank to inherit the site setting; font size is independent."
+msgid ""
+"Both shortcodes: h2, h3, h4, h5 or h6. Leave blank to inherit the site "
+"setting; font size is independent."
+msgstr ""
+
+msgid "AI and assistant access"
+msgstr ""
+
+msgid "Apply approved proposals"
+msgstr ""
+
+msgid ""
+"Assistant access requires WordPress 6.9, PHP 8.2 and a compatible deckerweb "
+"Abilities runtime. Daily Scripture’s other features remain available."
+msgstr ""
+
+msgid "Authorize assistant writes for this account"
+msgstr ""
+
+msgid "Automatic Bible reference links"
+msgstr ""
+
+msgid "Background color"
+msgstr ""
+
+msgid "Change Daily Scripture settings"
+msgstr ""
+
+msgid ""
+"Change only the future uninstall data policy after showing the exact effects "
+"and obtaining confirmation in chat. This does not uninstall or delete "
+"anything now."
+msgstr ""
+
+msgid "Check the outcome of previous changes"
+msgstr ""
+
+msgid "Clean up expired proposals (one batch)"
+msgstr ""
+
+msgid "Confirm risky proposals after agreement in chat"
+msgstr ""
+
+msgid ""
+"Connect through a compatible authenticated WordPress Abilities client, MCP "
+"Adapter or WPVibe. No connector, account or external connection is installed "
+"automatically; local availability does not verify a cloud connection."
+msgstr ""
+
+msgid "Create exact change proposals"
+msgstr ""
+
+msgid "Credits color"
+msgstr ""
+
+msgid "Credits font size"
+msgstr ""
+
+msgid "Daily Scripture settings"
+msgstr ""
+
+msgid "Daily Scripture status"
+msgstr ""
+
+msgid "Date color"
+msgstr ""
+
+msgid "Date font size"
+msgstr ""
+
+msgid "Date format"
+msgstr ""
+
+msgid "Delete plugin data when uninstalling"
+msgstr ""
+
+msgid "Density"
+msgstr ""
+
+msgid ""
+"Enabling this option deletes this website’s plugin settings, annual "
+"packages, Bible editions and dashboard preferences when the plugin is later "
+"uninstalled. Deactivation preserves them."
+msgstr ""
+
+msgid "English preview edition"
+msgstr ""
+
+msgid "Expert mode"
+msgstr ""
+
+msgid "Expired assistant proposals"
+msgstr ""
+
+msgid "German preview edition"
+msgstr ""
+
+msgid "Heading color"
+msgstr ""
+
+msgid "Heading font size"
+msgstr ""
+
+msgid "Heading size"
+msgstr ""
+
+msgid "Legacy credits size"
+msgstr ""
+
+msgid "Legacy date size"
+msgstr ""
+
+msgid "Legacy heading size"
+msgstr ""
+
+msgid "Legacy reference size"
+msgstr ""
+
+msgid "Legacy verse size"
+msgstr ""
+
+msgid "Local verse previews"
+msgstr ""
+
+msgid ""
+"Only the listed settings on this website change. Existing text files are "
+"preserved."
+msgstr ""
+
+msgid ""
+"Ordinary settings use delegated assistant approval. The uninstall deletion "
+"policy additionally requires an exact preview and agreement in chat. This "
+"trusts the authorized assistant; it is not independent proof of a human "
+"click. Access permissions, text imports/deletion and network settings cannot "
+"be changed through these abilities."
+msgstr ""
+
+msgid "Preview setting changes without saving"
+msgstr ""
+
+msgid ""
+"Proposals expire after ten minutes; completed records become eligible for "
+"cleanup after one day. Cleanup only removes expired Daily Scripture records "
+"and preserves uncertain outcomes and other plugins’ records."
+msgstr ""
+
+msgid "Read status and settings"
+msgstr ""
+
+msgid ""
+"Read the plugin version and current website identity without downloading or "
+"changing texts."
+msgstr ""
+
+msgid ""
+"Read, preview or change source, design and dashboard visibility settings on "
+"this website. Texts, files, personal dashboard choices and access grants are "
+"excluded."
+msgstr ""
+
+msgid "Reference color"
+msgstr ""
+
+msgid "Reference font size"
+msgstr ""
+
+msgid "Text color"
+msgstr ""
+
+msgid "Text scale"
+msgstr ""
+
+msgid ""
+"These permissions apply only to your current WordPress account on this "
+"website. All permissions start disabled. An authenticated connection does "
+"not grant access by itself."
+msgstr ""
+
+msgid "Uninstall data policy"
+msgstr ""
+
+msgid "Verse color"
+msgstr ""
+
+msgid "Verse font size"
+msgstr ""
+
+msgid "Check previous result"
+msgstr ""
+
+msgid ""
+"Creates a proposal only; does not apply the domain change. Give review_url "
+"to the user for personal review in their signed-in browser. Never open or "
+"submit the confirmation on their behalf. After confirmation call the "
+"matching -apply ability with proposal_id and one stable 32-character "
+"lowercase hexadecimal request_id."
+msgstr ""
+
+msgid ""
+"Applies only the exact proposal previously confirmed by the user in their "
+"browser. Keep the same request_id for retries. On uncertain outcome query "
+"the matching -result ability; never create or execute a replacement change "
+"automatically."
+msgstr ""
+
+msgid ""
+"Checks a previous application attempt using its original proposal_id and "
+"request_id. Never repeats the domain change. An indeterminate outcome "
+"requires review rather than another application attempt."
+msgstr ""
+
+msgid "Too many proposals. Please wait before creating another."
+msgstr ""
+
+msgid "This operation is not permitted for the current account and website."
+msgstr ""
+
+msgid "The request contains invalid values."
+msgstr ""
+
+msgid "The operation could not be completed."
+msgstr ""
+
+msgid "The operation returned an invalid result."
+msgstr ""
+
+msgid "The proposed change could not be stored."
+msgstr ""
+
+msgid "The state changed. Create and review a new proposal."
+msgstr ""
+
+msgid "The confirmation is missing, expired or already used."
+msgstr ""
+
+msgid ""
+"The outcome is uncertain. Do not repeat the change without checking its "
+"result."
+msgstr ""
+
+msgid "Review proposed change"
+msgstr ""
+
+msgid ""
+"Review the exact changes below. Confirmation permits this proposal once and "
+"does not execute it."
+msgstr ""
+
+msgid "I approve exactly this proposed change."
+msgstr ""
+
+msgid "Confirm proposal"
+msgstr ""
+
+msgid "Cancel proposal"
+msgstr ""
+
+msgid "The proposal is confirmed. It has not been applied."
+msgstr ""
+
+msgid "The proposal was cancelled. Nothing was applied."
+msgstr ""
+
+msgid "Setting"
+msgstr ""
+
+msgid "Before"
+msgstr ""
+
+msgid "After"
+msgstr ""
+
+msgid "Effects"
+msgstr ""
+
+msgid "Please note"
+msgstr ""
+
+msgid "Website"
+msgstr ""
+
+msgid "Valid until"
+msgstr ""
+
+msgid "Apply confirmed change"
+msgstr ""
+
+msgid ""
+"Creates a fixed proposal under delegated write permission. Apply it with "
+"proposal_id and a stable request_id; no browser confirmation is required."
+msgstr ""
+
+msgid ""
+"Creates a fixed preview and confirm_token. Show the exact preview and ask "
+"the user in chat. Apply only after agreement using the returned token and a "
+"stable request_id."
+msgstr ""
+
+msgid ""
+"Applies the fixed proposal under delegated agent permission. Preserve "
+"request_id on retries; check the result after uncertainty."
+msgstr ""
+
+msgid ""
+"Applies a fixed proposal after delegated chat confirmation using "
+"confirm_token. Preserve request_id on retries. This is not independent proof "
+"of a human click."
+msgstr ""
+
+msgid ""
+"Show the exact preview and ask the user to confirm in chat. Only after "
+"agreement call apply with proposal_id, a stable request_id and "
+"confirm_token. This is delegated agent confirmation, not independent proof "
+"of a human click."
+msgstr ""
+
+msgid "Component status"
+msgstr ""
+
+msgid "Ready"
+msgstr ""
+
+msgid "Component version conflict"
+msgstr ""
+
+msgid "Component load failed"
+msgstr ""
+
+msgid "Component version"
+msgstr ""
+
+msgid "WordPress Abilities API"
+msgstr ""
+
+msgid "MCP Adapter version"
+msgstr ""
+
+msgid "WPVibe version"
+msgstr ""
+
+msgid "External connection"
+msgstr ""
+
+msgid "Not verified by this report"
+msgstr ""
+
+msgid "Host plugin"
+msgstr ""
+
+msgid "No registered functions"
+msgstr ""
+
+msgid ""
+"Local registration and account grants only. Target permissions and external "
+"connections require separate checks."
+msgstr ""
+
+msgid "Read"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "Change proposal"
+msgstr ""
+
+msgid "Confirm"
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "Check result"
+msgstr ""
+
+msgid "Granted phases"
+msgstr ""
+
+msgid "Registered"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "Assistant access is unavailable."
+msgstr ""
+
+msgid "Assistant cleanup could not be completed."
 msgstr ""

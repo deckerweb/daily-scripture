@@ -90,3 +90,6 @@
 .ds-actionbar .ds-save-dot[hidden] { display:none; }
 
 .ds-studio fieldset[data-ds-settings-group]{border:0;margin:0;padding:0;min-width:0}.ds-studio [hidden]{display:none!important}.ds-studio__grid--single{display:block}.ds-studio__grid--single #ds-settings-form{max-width:1050px}
+
+/* Translated maintenance labels wrap within the same card on narrow screens. */
+#ds-assistance-maintenance .button { white-space:normal; max-width:100%; height:auto; min-height:32px; line-height:1.5; }

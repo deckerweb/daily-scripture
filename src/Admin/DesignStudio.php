@@ -399,7 +399,7 @@ final class DesignStudio {
 		<?php DashboardReadings::fields(); ?>
 		<p class="ds-help"><?php esc_html_e( 'Save your settings first. Then choose your personal readings and their order in the dashboard widget.', 'daily-scripture' ); ?></p>
 		<p><a class="button" href="<?php echo esc_url( admin_url( 'index.php#daily_scripture_widget' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open dashboard (new tab)', 'daily-scripture' ); ?></a></p></section>
-		</fieldset><fieldset data-ds-settings-group="settings" <?php echo 'settings' !== $section ? 'hidden disabled' : ''; ?>><section class="ds-panel" id="ds-other"><h2><?php esc_html_e( 'Data cleanup', 'daily-scripture' ); ?></h2>
+		</fieldset><fieldset data-ds-settings-group="settings" <?php echo 'settings' !== $section ? 'hidden disabled' : ''; ?>><?php \Deckerweb\DailyScripture\Core\Abilities::fields(); ?><section class="ds-panel" id="ds-other"><h2><?php esc_html_e( 'Data cleanup', 'daily-scripture' ); ?></h2>
 		<label class="ds-check"><input type="checkbox" name="daily_scripture_settings[remove_data_on_uninstall]" value="1" <?php checked( $s['remove_data_on_uninstall'] ); ?>> <?php esc_html_e( 'Delete this site’s settings, personal dashboard preferences, annual data and Bible editions when uninstalling', 'daily-scripture' ); ?></label>
 		<p class="ds-help"><?php esc_html_e( 'Deactivation preserves data. Day and year changes follow the WordPress timezone; import new years on the data sources page.', 'daily-scripture' ); ?></p></section>
 		</fieldset></form>
@@ -418,6 +418,7 @@ final class DesignStudio {
 		</aside></div>
 		<?php
 		if ( 'settings' === $section ) :
+			\Deckerweb\DailyScripture\Core\Abilities::maintenance_form();
 			?>
 			<section class="ds-panel" id="ds-transfer"><h2><?php esc_html_e( 'Import, export & backup', 'daily-scripture' ); ?></h2><p><?php esc_html_e( 'A design includes layout, colors, font sizes and date format. A full backup also includes the source selection and other site settings. Bible texts, annual packages, personal dashboard preferences and builder styles are not included.', 'daily-scripture' ); ?></p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"><input type="hidden" name="action" value="daily_scripture_export_settings"><?php wp_nonce_field( 'daily_scripture_export_settings' ); ?>

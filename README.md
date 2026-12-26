@@ -153,6 +153,10 @@ Dashboard sources and a clearly labelled design preview on a WordPress website.
 For network activation, use **Network Admin → Plugins → Daily Scripture → Network Activate**. Website data stays separate.
 
 
+## AI and assistant access
+
+Optional, account-bound read, preview and settings changes under **Settings & backup**. Requires WordPress 6.9/PHP 8.2 for this feature only. Initially disabled; no connector is installed automatically. [Setup and permissions](docs/AI-and-assistant-access.md).
+
 ## FAQ
 
 **Do I need Elementor or Bricks?** No. Gutenberg, shortcodes and the dashboard widget work independently of either builder.
@@ -196,6 +200,8 @@ Selection data and convention: [AO Lab](https://bible.helloao.org/docs/reference
 ## Changelog
 
 ### 1.3.0
+
+- **New:** Optional account-bound assistant access to settings through deckerweb Abilities 0.3.0, with previews and separate approval for the uninstall policy.
 - **New:** Optional local verse previews and automatic Bible reference links in posts and pages, with German and English recognition and editorial exclusions.
 - **New:** Quick German/English reference entry in the Bible passage block and shortcode.
 - **New:** Selectable heading levels independent of visual font size.
@@ -265,3 +271,5 @@ Leading `/…:/` introduction markers in Die Losungen are displayed in italics w
 
 
 [Newsletter](https://deckerwebplugins.com/newsletter/?source=daily-scripture&platform=github&lang=en)
+
+Includes deckerweb Abilities 0.3.0 and its official settings/Site Health integration helpers by David Decker – DECKERWEB, GPL-2.0-or-later; component runtime unchanged.

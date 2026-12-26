@@ -51,3 +51,7 @@ Texts are installed separately from the plugin. Downloads start only on request;
 [FAQ](FAQ-English.md) · [Complete changelog](Changelog-English.md) · [Plugin website](https://deckerwebplugins.com/en/plugins/daily-scripture/)
 
 [Bible references and local previews](Bible-references-and-previews.md)
+
+## Assistant access
+
+For optional account-bound setting changes, see [AI and assistant access](AI-and-assistant-access.md). Read, preview and write permissions are separate; access grants and text files cannot be changed through these functions.

@@ -51,6 +51,8 @@ spl_autoload_register(
 	}
 );
 
+Deckerweb\DailyScripture\Core\Abilities::bootstrap();
+
 register_activation_hook( __FILE__, array( 'Deckerweb\\DailyScripture\\Core\\Activator', 'activate' ) );
 register_deactivation_hook(
 	__FILE__,

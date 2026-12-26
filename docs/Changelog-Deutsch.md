@@ -3,6 +3,8 @@
 [ Deutsch ](Deutsch.md) · [ English ](Changelog-English.md)
 
 ### 1.3.0
+
+- **Neu:** Optionaler kontogebundener Assistenzzugriff auf Einstellungen über deckerweb Abilities 0.3.0, mit Vorschau und gesonderter Freigabe der Löschregel bei Deinstallation.
 - **Neu:** Optionale lokale Versvorschau und automatische Bibelstellen-Links in Beiträgen und Seiten, mit deutscher und englischer Erkennung sowie gezielten Ausschlüssen.
 - **Neu:** Deutsche oder englische Bibelstellen direkt im Bibelstellen-Block und Shortcode eingeben.
 - **Neu:** Wählbare Überschriftenebenen unabhängig von der optischen Schriftgröße.

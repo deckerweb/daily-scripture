@@ -22,7 +22,11 @@ Daily Scripture adds daily readings, selected Bible passages and personal dashbo
 
 [Download](https://github.com/deckerweb/daily-scripture/releases/latest) · [User guide](https://deckerwebplugins.com/docs/en/daily-scripture/guide/) · [Deutsch](README-de.md)
 
-== New in 1.2.0 ==
+== New in 1.3.0 ==
+
+Separate settings areas, local reference previews, automatic German/English reference links and quick passage entry. Optional account-bound assistant access can read, preview and change selected settings; its separate permissions are initially disabled. Only this feature requires WordPress 6.9/PHP 8.2. See [AI and assistant access](docs/AI-and-assistant-access.md).
+
+== German and English daily readings ==
 
 Use German and English annual packages side by side, assign editions explicitly to the page language and optionally integrate with Polylang/WPML. The Bible library includes **four German and two English Bibles: BSB and WEB British**. The independent **AO Lab daily verse** uses a selectable local Bible edition; two dashboard editions show the same daily reference in different translations.
 
@@ -202,6 +206,8 @@ Selection data and convention: [AO Lab](https://bible.helloao.org/docs/reference
 == Changelog ==
 
 = 1.3.0 =
+
+- New: Optional account-bound assistant access to settings through deckerweb Abilities 0.3.0, with previews and separate approval for the uninstall policy.
 * New: Optional local verse previews and automatic Bible reference links in posts and pages, with German and English recognition and editorial exclusions.
 * New: Quick German/English reference entry in the Bible passage block and shortcode.
 * New: Selectable heading levels independent of visual font size.

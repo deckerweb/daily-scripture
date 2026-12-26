@@ -24,3 +24,6 @@
 - [FAQ](FAQ-Deutsch.md)
 - [Änderungsverlauf](Changelog-Deutsch.md)
 
+
+- [AI and assistant access](AI-and-assistant-access.md)
+- [KI- und Assistenzzugriff](KI-und-Assistenzzugriff.md)

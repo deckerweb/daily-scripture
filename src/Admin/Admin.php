@@ -179,7 +179,7 @@ final class Admin {
 		$input   = is_array( $input ) ? $input : array();
 		$section = self::posted_section();
 		if ( '' === $section || 'all' === $section ) {
-			return $this->sanitize( $input ); }
+			return self::retain_receipt( $this->sanitize( $input ) ); }
 		$source  = array( 'default_source', 'title_herrnhuter', 'title_bible2', 'title_aolab', 'bibleserver_translation', 'verse_preview', 'auto_references', 'preview_edition_de', 'preview_edition_en' );
 		$keys    = array(
 			'readings'  => $source,
@@ -189,7 +189,22 @@ final class Admin {
 		);
 		$allowed = array_fill_keys( $keys[ $section ] ?? array(), true );
 		$clean   = $this->sanitize( $input );
-		return array_merge( Settings::all(), array_intersect_key( $clean, $allowed ) );
+		return self::retain_receipt( array_merge( Settings::all(), array_intersect_key( $clean, $allowed ) ) );
+	}
+
+	/**
+	 * Preserve server-owned recovery evidence across normal saves and imports.
+	 *
+	 * @param array $clean Domain settings, never accepting a posted receipt.
+	 * @return array Settings with the existing server-owned receipt, when present.
+	 */
+	private static function retain_receipt( array $clean ): array {
+		$saved = get_option( 'daily_scripture_settings', array() );
+		unset( $clean['_ddwa_receipt'] );
+		if ( is_array( $saved ) && isset( $saved['_ddwa_receipt'] ) ) {
+			$clean['_ddwa_receipt'] = $saved['_ddwa_receipt'];
+		}
+		return $clean;
 	}
 
 	/**

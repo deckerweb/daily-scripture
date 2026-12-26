@@ -269,3 +269,7 @@ No English Losungen download or approved English package is offered. The multi-e
 ### Does automatic linking change my saved text?
 
 No. It changes eligible references only in the rendered post/page output, remains off until enabled and can be excluded per post or text area. Preview requests use this website’s installed Bible editions. See [references and previews](Bible-references-and-previews.md).
+
+## Assistant access
+
+For optional account-bound setting changes, see [AI and assistant access](AI-and-assistant-access.md). Read, preview and write permissions are separate; access grants and text files cannot be changed through these functions.

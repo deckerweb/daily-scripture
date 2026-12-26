@@ -7,6 +7,10 @@
          Host integration files remain covered; do not reformat vendored components. -->
     <exclude-pattern>*/includes/deckerweb-plugin-library/*</exclude-pattern>
     <exclude-pattern>*/includes/deckerweb-github-release-updater-v2.php</exclude-pattern>
+    <!-- Original Abilities 0.3.0 runtime and its two original integration helpers are hash-verified separately; PCP includes them. -->
+    <exclude-pattern>*/includes/deckerweb-abilities/*</exclude-pattern>
+    <exclude-pattern>*/includes/abilities-integration/site-option.php</exclude-pattern>
+    <exclude-pattern>*/includes/abilities-integration/site-health.php</exclude-pattern>
     <file>includes</file>
     <file>daily-scripture.php</file>
     <file>uninstall.php</file>

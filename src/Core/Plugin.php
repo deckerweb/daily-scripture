@@ -24,6 +24,7 @@ final class Plugin {
 	public function boot(): void {
 		load_plugin_textdomain( 'daily-scripture', false, dirname( plugin_basename( DAILY_SCRIPTURE_FILE ) ) . '/languages' );
 		( new Admin() )->register();
+		( new Abilities() )->register();
 		( new \Deckerweb\DailyScripture\Bible\VersePreview() )->register();
 		( new \Deckerweb\DailyScripture\Bible\ReferenceLinks() )->register();
 		( new \Deckerweb\DailyScripture\Bible\Passage() )->register();

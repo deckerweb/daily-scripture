@@ -197,6 +197,8 @@ Auswahldaten und Verfahren: [AO Lab](https://bible.helloao.org/docs/reference/da
 ## Changelog
 
 ### 1.3.0
+
+- **Neu:** Optionaler kontogebundener Assistenzzugriff auf Einstellungen über deckerweb Abilities 0.3.0, mit Vorschau und gesonderter Freigabe der Löschregel bei Deinstallation.
 - **Neu:** Optionale lokale Versvorschau und automatische Bibelstellen-Links in Beiträgen und Seiten, mit deutscher und englischer Erkennung sowie gezielten Ausschlüssen.
 - **Neu:** Deutsche oder englische Bibelstellen direkt im Bibelstellen-Block und Shortcode eingeben.
 - **Neu:** Wählbare Überschriftenebenen unabhängig von der optischen Schriftgröße.
@@ -266,3 +268,5 @@ Losungen-Einleitungen mit führenden `/…:/`-Markierungen werden kursiv und ohn
 
 
 [Newsletter](https://deckerwebplugins.com/newsletter/?source=daily-scripture&platform=github&lang=de)
+
+Enthält deckerweb Abilities 0.3.0 und die offiziellen Einstellungs-/Website-Zustand-Hilfen von David Decker – DECKERWEB, GPL-2.0-or-later; Komponenten-Runtime unverändert.
