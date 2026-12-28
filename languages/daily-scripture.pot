@@ -4519,7 +4519,7 @@ msgstr ""
 msgid "AI and assistant access"
 msgstr ""
 
-msgid "Apply approved proposals"
+msgid "Apply prepared changes"
 msgstr ""
 
 msgid ""

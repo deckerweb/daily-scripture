@@ -388,7 +388,7 @@ final class Abilities {
 			'preview' => __( 'Preview setting changes without saving', 'daily-scripture' ),
 			'write'   => __( 'Create exact change proposals', 'daily-scripture' ),
 			'confirm' => __( 'Confirm risky proposals after agreement in chat', 'daily-scripture' ),
-			'apply'   => __( 'Apply approved proposals', 'daily-scripture' ),
+			'apply'   => __( 'Apply prepared changes', 'daily-scripture' ),
 			'recover' => __( 'Check the outcome of previous changes', 'daily-scripture' ),
 			'agent'   => __( 'Authorize assistant writes for this account', 'daily-scripture' ),
 		);

@@ -5029,8 +5029,8 @@ msgid "AI and assistant access"
 msgstr "KI- und Assistenzzugriff"
 
 #: src/Core/Abilities.php
-msgid "Apply approved proposals"
-msgstr "Freigegebene Vorschläge anwenden"
+msgid "Apply prepared changes"
+msgstr "Vorbereitete Änderungen anwenden"
 
 #: src/Core/Abilities.php
 msgid ""
