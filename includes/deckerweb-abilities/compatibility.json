@@ -9,8 +9,8 @@
     "src/AtomicOption.php": "92cef17bcaf18f846a709b336d24394b8c2c1325ce8162c074495bd74aab0514",
     "src/Confirmation.php": "f911b2989a572e97775dc317e9fc9a2d9532577e005790b9dc2bcb06a2b36fca",
     "src/Data.php": "00d1b3b0b6df65d42a924cd019f6d8cc3d649c19ef3bdb3819031ae83ddd7d8c",
-    "src/Messages.php": "d4822d4e19c40bf0e290a5de2eed7e5047419231b768fc4f4a92a80694bfd9a9",
-    "src/Runtime.php": "c5c7f6809b69aac515a01617714c174582c5a91cb33b7961982b521eee53e2aa",
+    "src/Messages.php": "fb0770678aa690469ba3754f6eca31e3f215aadac7d2e062828836e947951e30",
+    "src/Runtime.php": "81e0943ad1c0306d0b02e4d00cc25a6f1fbf02efcd8001e04cfdbae434e7c6c6",
     "src/Store.php": "9b5ce98ec3654812bb154dce2ed587ac83438f20d3367678e8606f80e668f9cc"
   }
 }

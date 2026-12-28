@@ -404,7 +404,7 @@ final class Abilities {
 			return;
 		}
 
-		echo '<section class="ds-panel" id="ds-assistance-maintenance"><h2>' . esc_html__( 'Expired assistant proposals', 'daily-scripture' ) . '</h2><p>' . esc_html__( 'Proposals expire after ten minutes; completed records become eligible for cleanup after one day. Cleanup only removes expired Daily Scripture records and preserves uncertain outcomes and other plugins’ records.', 'daily-scripture' ) . '</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="daily_scripture_abilities_maintain">';
+		echo '<section class="ds-panel" id="ds-assistance-maintenance"><h2>' . esc_html__( 'Expired assistant proposals', 'daily-scripture' ) . '</h2><p>' . esc_html__( 'Prepared changes expire 30 minutes after creation; completed records become eligible for cleanup after one day. Cleanup only removes expired Daily Scripture records and preserves uncertain outcomes and other plugins’ records.', 'daily-scripture' ) . '</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="daily_scripture_abilities_maintain">';
 		wp_nonce_field( 'daily_scripture_abilities_maintain' );
 		echo '<button class="button">' . esc_html__( 'Clean up expired proposals (one batch)', 'daily-scripture' ) . '</button></form></section>';
 	}

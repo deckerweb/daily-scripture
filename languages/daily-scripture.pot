@@ -4651,10 +4651,12 @@ msgstr ""
 msgid "Preview setting changes without saving"
 msgstr ""
 
+#: src/Core/Abilities.php
 msgid ""
-"Proposals expire after ten minutes; completed records become eligible for "
-"cleanup after one day. Cleanup only removes expired Daily Scripture records "
-"and preserves uncertain outcomes and other plugins’ records."
+"Prepared changes expire 30 minutes after creation; completed records become "
+"eligible for cleanup after one day. Cleanup only removes expired Daily "
+"Scripture records and preserves uncertain outcomes and other plugins’ "
+"records."
 msgstr ""
 
 msgid "Read status and settings"
@@ -4752,11 +4754,6 @@ msgid ""
 msgstr ""
 
 msgid "Review proposed change"
-msgstr ""
-
-msgid ""
-"Review the exact changes below. Confirmation permits this proposal once and "
-"does not execute it."
 msgstr ""
 
 msgid "I approve exactly this proposed change."
@@ -4902,4 +4899,10 @@ msgid "Assistant access is unavailable."
 msgstr ""
 
 msgid "Assistant cleanup could not be completed."
+msgstr ""
+
+msgid ""
+"Review the exact changes below. Confirmation permits this proposal once and "
+"does not execute it. New proposals are valid for 30 minutes from creation; "
+"confirmation does not extend this deadline."
 msgstr ""

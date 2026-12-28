@@ -25,7 +25,7 @@ final class Messages {
 		'ddwa_confirmation_invalid' => 'The confirmation is missing, expired or already used.',
 		'ddwa_indeterminate' => 'The outcome is uncertain. Do not repeat the change without checking its result.',
 		'review' => 'Review proposed change',
-		'review_help' => 'Review the exact changes below. Confirmation permits this proposal once and does not execute it.',
+		'review_help' => 'Review the exact changes below. Confirmation permits this proposal once and does not execute it. New proposals are valid for 30 minutes from creation; confirmation does not extend this deadline.',
 		'approve' => 'I approve exactly this proposed change.',
 		'confirm' => 'Confirm proposal',
 		'cancel' => 'Cancel proposal',

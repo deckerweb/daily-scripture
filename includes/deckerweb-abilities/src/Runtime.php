@@ -281,7 +281,7 @@ final class Runtime {
 		$policy = $d['confirmation'] ?? 'browser';
 		if ( 'browser' !== $policy && ! $this->agent_allowed( $name, $context ) ) { return $this->error( $host, 'rest_forbidden', 403 ); }
 		$token = 'chat' === $policy ? bin2hex( random_bytes( 32 ) ) : '';
-		$immutable = array( 'confirmation' => $policy, 'token_hash' => $token ? hash( 'sha256', $token ) : '', 'binding' => $context + array( 'host' => $host, 'ability' => $name, 'contract' => $d['contract_version'], 'target' => $target ), 'revision' => $revision, 'payload' => $plan['payload'], 'view' => $plan['view'], 'expires' => time() + 600 );
+		$immutable = array( 'confirmation' => $policy, 'token_hash' => $token ? hash( 'sha256', $token ) : '', 'binding' => $context + array( 'host' => $host, 'ability' => $name, 'contract' => $d['contract_version'], 'target' => $target ), 'revision' => $revision, 'payload' => $plan['payload'], 'view' => $plan['view'], 'expires' => time() + 1800 );
 		$record = array( 'immutable' => $immutable, 'binding' => $immutable['binding'], 'digest' => hash_hmac( 'sha256', Data::json( $immutable ), wp_salt( 'auth' ) ), 'state' => 'agent' === $policy ? 'confirmed' : 'pending', 'request_id' => '', 'result' => null, 'retain_until' => time() + DAY_IN_SECONDS );
 		if ( ! $this->store->create( $id, $record ) ) { return $this->error( $host, 'ddwa_storage_failed', 503 ); }
 		$this->observe( $host, $name, 'write', $record['state'] );

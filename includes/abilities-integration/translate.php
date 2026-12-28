@@ -25,7 +25,7 @@ return static function ( string $source ): string {
 		'The confirmation is missing, expired or already used.' => __( 'The confirmation is missing, expired or already used.', 'daily-scripture' ),
 		'The outcome is uncertain. Do not repeat the change without checking its result.' => __( 'The outcome is uncertain. Do not repeat the change without checking its result.', 'daily-scripture' ),
 		'Review proposed change' => __( 'Review proposed change', 'daily-scripture' ),
-		'Review the exact changes below. Confirmation permits this proposal once and does not execute it.' => __( 'Review the exact changes below. Confirmation permits this proposal once and does not execute it.', 'daily-scripture' ),
+		'Review the exact changes below. Confirmation permits this proposal once and does not execute it. New proposals are valid for 30 minutes from creation; confirmation does not extend this deadline.' => __( 'Review the exact changes below. Confirmation permits this proposal once and does not execute it. New proposals are valid for 30 minutes from creation; confirmation does not extend this deadline.', 'daily-scripture' ),
 		'I approve exactly this proposed change.' => __( 'I approve exactly this proposed change.', 'daily-scripture' ),
 		'Confirm proposal' => __( 'Confirm proposal', 'daily-scripture' ),
 		'Cancel proposal' => __( 'Cancel proposal', 'daily-scripture' ),
