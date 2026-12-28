@@ -4,6 +4,9 @@
 
 ![Readings and reference settings](https://raw.githubusercontent.com/deckerweb/daily-scripture/main/assets/screenshots/references-en.png)
 
+
+![Local Bible reference preview](https://raw.githubusercontent.com/deckerweb/daily-scripture/main/assets/screenshots/verse-preview-en.png)
+
 ## Enable only what you need
 
 Under **Daily Scripture → Readings & references**, separately enable **local Bible reference previews** and **automatic reference links**. Both are off on new installations and after upgrading from an earlier version. Install your selected German and English preview editions under **Bible library** first. Four German editions and two English editions (Berean Standard Bible and WEB British) are available.
@@ -17,6 +20,8 @@ Hover or focus a reference. Press the down arrow to move focus into the preview,
 Only opening a preview requests data from this website. The preview contains up to six verses and complete source/license notices; longer selections are labeled. Repeated openings use a bounded browser-memory cache. No Bible edition is downloaded automatically. Missing local data leaves the normal external link usable. Without JavaScript, ordinary links still work.
 
 ## German and English input
+
+![Quick reference input in Gutenberg](https://raw.githubusercontent.com/deckerweb/daily-scripture/main/assets/screenshots/passage-editor-en.png)
 
 Use `Joh 3,16–18`, `John 3:16–18`, `1. Kor 13,4–7` or `1 Corinthians 13:4–7`. Explicit chapter and verse are required; chapter-only references, verse lists and ranges crossing chapters are not resolved. A selected passage may contain up to 50 verses within one chapter. The selected installed edition validates its verse numbering; missing verses are never borrowed from another translation.
 

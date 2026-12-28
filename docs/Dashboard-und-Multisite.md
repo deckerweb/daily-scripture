@@ -12,8 +12,6 @@ Im Dashboard wählt jeder Benutzer unter **Ansicht anpassen** seine eigene Versg
 
 Die Standardüberschrift lautet **Die Losungen** beziehungsweise auf deutschsprachigen Websites **Das Wort für heute**. Auf englischsprachigen Websites verwendet Bible 2.0 **The Word for Today**. Eigene globale Überschriften gelten auch im Dashboard; Blöcke und Builder-Elemente können sie überschreiben. Ein leeres Datumsformat übernimmt WordPress.
 
-
-
 Zusätzlich sind sechs Jahreslesungen mit fester Ausgabe und zwei AO-Lab-Ausgaben derselben Tagesstelle verfügbar. Identische AO-Ausgaben erscheinen einmal; unterschiedliche deutsche/englische Übersetzungen bleiben parallel erhalten.
 
 ## Persönliche Lesungen
@@ -24,5 +22,4 @@ Das Network-Admin-Widget verwendet eine persönlich gewählte aktive Website des
 
 Farben wählst du über den modernen WordPress-Farbwähler in einem WordPress-Modal; direkte Hex-Eingabe und geerbte Textfarben bleiben möglich. Änderungen werden erst mit dem Speichern der Einstellungen wirksam.
 
-
-Falls ein älterer Library-Katalog die Karte bei der ersten Netzwerkaktivierung noch sperrt, öffne **Network Admin → Plugins → Daily Scripture → Netzwerkweit aktivieren**. Dabei übernimmt die neue Library. Hosts mit Library 1.2.0 bieten die Aktivierung direkt im Katalog an.
+Für die Netzwerkaktivierung öffne **Network Admin → Plugins → Daily Scripture → Netzwerkweit aktivieren**. Die eingebundene Library 1.3.0 unterstützt sie. Texte und Einstellungen bleiben je Website getrennt; der Network Admin nutzt nur die gewählte Bezugswebsite.

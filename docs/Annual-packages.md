@@ -47,8 +47,6 @@ In the design preview choose **Today**, **Tomorrow** or **Choose a date**. Tomor
 
 Leading `/…:/` introduction markers in Die Losungen are displayed in italics without visible slashes; wording and stored originals remain unchanged. **Help → Support diagnostics** offers a copyable local technical report. The same information appears under **Tools → Site Health → Info**: component versions, installation mode, extensions, installed years and safe codes from source checks still in the temporary cache. No new connection is tested and nothing is sent automatically. Since WordPress 6.9, the native Command Palette automatically includes accessible plugin menus; no extra Daily Scripture commands are registered. WordPress 6.6–6.8 retains the regular plugin menus.
 
-
-
 ## Reading existing text files
 
 Reading installed annual data and Bible editions does not create directories, protection files or temporary files. Existing readable data remains usable when DS parent directories are write-protected or lack newer index/guard files. Path, symlink, file-format and PHP-exit-prefix validation remain active. Imports, replacements and deletions still require suitable filesystem permissions; import/saving prepares local protection and never widens permissions automatically.
@@ -68,5 +66,3 @@ location ^~ /wp-content/uploads/daily-scripture/ {
 ```
 
 Keep PHP/upload handling and public backup/CDN mappings configured appropriately. Direct readability of a text file is distinct from executable-code injection. Source-specific usage rights remain applicable. No encryption, database relocation or automatic server configuration changes are introduced.
-
-

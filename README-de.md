@@ -18,35 +18,32 @@ Daily Scripture ergänzt deine WordPress-Website um tägliche Lesungen, ausgewä
 
 Lokale Bibelvorschau, optionale Bibelstellen-Links im Fließtext und schnelle deutsche/englische Referenzeingabe. Lesungen, Gestaltung, Dashboard und Sicherungen haben eigene Einstellungsbereiche. [Bibelstellen und Vorschau verwenden](docs/Bibelstellen-und-Vorschau.md).
 
-Tageslesungen auf Deutsch und Englisch:
-
-Deutsche und englische Jahrespakete parallel nutzen, Ausgaben ausdrücklich der Seitensprache zuordnen und optional mit Polylang/WPML anzeigen. Die Bibelbibliothek enthält **vier deutsche sowie zwei englische Bibeln: BSB und WEB British**. Der unabhängige **AO-Lab-Tagesvers** verwendet eine wählbare lokale Bibelausgabe; zwei Dashboard-Ausgaben zeigen dieselbe Tagesstelle in unterschiedlichen Übersetzungen.
-
 ![Gestaltung und Vorschau](assets/screenshots/settings-de.png)
 
 **Dieselbe Tagesstelle auf Deutsch und Englisch:**
 
 ![Zweisprachiges Dashboard](assets/screenshots/dashboard-de.png)
 
-[Anleitung nach Themen](docs/Deutsch.md) · [FAQ](docs/FAQ-Deutsch.md)
+![Lokale Bibelstellen-Vorschau](assets/screenshots/verse-preview-de.png)
 
+[Anleitung nach Themen](docs/Deutsch.md) · [FAQ](docs/FAQ-Deutsch.md)
 
 ## Inhaltsverzeichnis
 
 - [Auf einen Blick](#auf-einen-blick)
 - [Installation und erste Verse](#installation-und-erste-verse)
 - [Tagesverse und Bibelbibliothek](#tagesverse-und-bibelbibliothek)
-- [Layouts und Schriftgrößen](#layouts-und-schriftgroessen)
+- [Tagesvers · AO Lab](#tagesvers--ao-lab)
+- [Layouts und Schriftgrößen](#layouts-und-schriftgrößen)
 - [Editoren, Shortcodes und Dashboard](#editoren-shortcodes-und-dashboard)
+- [Bibelstellen und lokale Vorschau](#bibelstellen-und-lokale-vorschau)
 - [Daten und Einstellungstransfer](#daten-und-einstellungstransfer)
 - [Updates und Dokumentation](#updates-und-dokumentation)
-- [Dashboard-Lesungen und Farbwähler](#dashboard-lesungen-und-farbwähler)
-- [Einstellungen im Überblick](#einstellungen-im-überblick)
-- [Häufige Fragen](#haeufige-fragen)
+- [Dashboard und Multisite](#dashboard-und-multisite)
+- [KI- und Assistenzzugriff](#ki--und-assistenzzugriff)
+- [Häufige Fragen](#häufige-fragen)
 - [Changelog](#changelog)
 - [Autor und Projekt](#autor-und-projekt)
-
-<a name="auf-einen-blick"></a>
 
 ## Auf einen Blick
 
@@ -58,8 +55,6 @@ Deutsche und englische Jahrespakete parallel nutzen, Ausgaben ausdrücklich der 
 - **Ein kleiner Begleiter im Alltag:** Dashboard-Widget mit persönlichen Schriftgrößen und Abständen, eigenen Quellenüberschriften und der WordPress-Adminfarbe.
 - **Für weitere Projekte vorbereitet:** geprüfter JSON-Einstellungstransfer, lokale Textspeicherung und Updates über das reguläre WordPress-Updatesystem.
 
-<a name="installation-und-erste-verse"></a>
-
 ## Installation und erste Verse
 
 1. Lade das **Plugin-ZIP** aus den [GitHub-Releases](https://github.com/deckerweb/daily-scripture/releases/latest).
@@ -70,17 +65,15 @@ Deutsche und englische Jahrespakete parallel nutzen, Ausgaben ausdrücklich der 
 
 Vorausgesetzt werden WordPress 6.6+, PHP 8.1+ und DOM/XML. ZIP-Pakete benötigen ZipArchive. Elementor und Bricks sind optional. Der Pluginname bleibt auch auf Deutsch **Daily Scripture**.
 
-<a name="tagesverse-und-bibelbibliothek"></a>
-
 ## Tagesverse und Bibelbibliothek
+
+Deutsche und englische Jahrespakete parallel nutzen, Ausgaben ausdrücklich der Seitensprache zuordnen und optional mit Polylang/WPML anzeigen. Die Bibelbibliothek enthält **vier deutsche sowie zwei englische Bibeln: BSB und WEB British**. Der unabhängige **AO-Lab-Tagesvers** verwendet eine wählbare lokale Bibelausgabe; zwei Dashboard-Ausgaben zeigen dieselbe Tagesstelle in unterschiedlichen Übersetzungen.
 
 Tagesverse und selbst gewählte Bibelstellen sind getrennte Ausgaben. Das offizielle Losungen-Paar bleibt zusammen und unverändert; die Wahl einer lokalen Bibelausgabe schreibt diese Texte nicht um. Bible 2.0 verwendet die Texte und Hinweise des importierten Jahrespakets.
 
 In der unabhängigen Bibelbibliothek wählst du Übersetzung, Buch, Kapitel und bis zu 50 Verse innerhalb eines Kapitels. Die Volltexte werden separat installiert. Englische BSB- und WEB-British-Ausgaben ergänzen die deutschen Ausgaben. Luther 1912, Elberfelder 1905 und Menge 1939 verwenden die geprüften gemeinfreien Quellen; die verwendete Schlachter-1951-Quelle steht unter **CC BY 4.0**. Quellen- und Lizenzhinweise bleiben zugänglich.
 
 Bibleserver wird nur für Bibelstellen-Links verwendet. Die separat gewählte Zielübersetzung verändert das Linkziel, nicht den auf deiner Website angezeigten Text.
-
-<a name="layouts-und-schriftgroessen"></a>
 
 ### Englische Bibelausgaben
 
@@ -96,13 +89,31 @@ Quellen und Nutzungsbedingungen: [BSB](https://berean.bible/terms.htm), [WEB Bri
 
 [Plugin-Website](https://deckerwebplugins.com/de/plugins/daily-scripture/)
 
+## Tagesvers · AO Lab
+
+Eine eigenständige Tagesquelle wählt eine Stelle aus den 750 AO-Lab-Kandidaten und zeigt den **unveränderten Text aus Deiner gewählten lokalen Bibelausgabe**. Sie ist unabhängig vom offiziellen Losungen-Paar und Bible 2.0. Die kleine Stellenliste ist lokal enthalten; Bibeltexte bleiben separate Downloads. Für diese Quelle brauchst Du weder Konto noch API-Schlüssel, täglichen Anbieterabruf oder Jahrespaket-Import.
+
+1. Installiere die gewünschten Ausgaben unter **Daily Scripture → Bibelbibliothek**.
+2. Wähle unter **Datenquellen → Tagesvers · AO Lab** eine Standardausgabe und bei Bedarf die Zuordnungen für deutsche/englische Seiten. Du kannst die Auswahl vor der Installation vorbereiten; bei fehlenden Texten erscheint ein Hinweis.
+3. Wähle im vorhandenen Daily-Scripture-Block **Tagesvers · AO Lab** als Quelle. Als Bibelausgabe sind eine feste Ausgabe, die eingestellte Standardausgabe oder **Seitensprache verwenden** möglich. Polylang-/WPML-Seiten verwenden die ausdrückliche deutsche/englische Zuordnung; ohne eines dieser Plugins gilt die Website-Sprache. Ohne passende Zuordnung wird keine andere Sprache eingesetzt.
+
+Shortcodes: `[daily_scripture source="aolab" translation_aolab="auto"]` oder `[daily_scripture source="aolab" translation_aolab="bsb-2026"]`. Dieselbe Quellen- und Ausgabenwahl gibt es in den gemeinsamen Builder-Steuerelementen. Die Gestaltungsvorschau unterstützt heute, morgen und ein anderes Datum. Bestehende Quellenstandards ändern sich nicht automatisch; „Die Losungen + Bible 2.0“ bedeutet weiterhin Losungen plus Bible 2.0.
+
+Die Standardüberschrift stellst du unter **Lesungen & Bibelstellen → Quellen & Tageslesungen** ein. Block, Shortcode (`title_aolab`) und Builder können sie überschreiben; ein leeres Feld übernimmt die Website-Einstellung.
+
+AO Lab wählt eine Bibelstelle pro Tag aus. Die beiden optionalen Lesungen **AO-Lab-Tagesvers · Ausgabe 1/2** zeigen dieselbe Stelle in verschiedenen Bibelausgaben, auch Deutsch und Englisch zusammen. Identische Ausgaben erscheinen im Widget nur einmal. Vollständige wiederholte Bibelnachweise und der AO-Lab-Auswahlhinweis werden innerhalb dieses Widgets zusammengefasst; einzelne Blöcke behalten ihre eigenen Nachweise. Jeder Benutzer wählt Auswahl und Reihenfolge selbst. Der Network Admin nutzt die gewählte Referenz-Website und deren installierte Ausgaben. Die Lesungsdefinitionen sind im bisherigen Einstellungs-JSON enthalten; Quellen-/Standard-/Sprachzuordnungen werden auf der Zielwebsite separat eingerichtet.
+
+Das Datum richtet sich nach der Website-Zeitzone. Die Auswahl folgt dem dokumentierten AO-Lab-Standardverfahren einschließlich der dort vorgegebenen Feiertagstermine. Die Stellenliste ist ein fester lokaler Stand, keine laufende Online-Synchronisierung; aktualisierte Stände kommen mit Plugin-Updates. Die Verszählung wird der geprüften Ausgabe zugeordnet: Menge 1939 verwendet eine separate Tabelle, etwa englisch Jesaja 9:6 → Jesaja 9:5 in dieser Ausgabe. Der Bibelwortlaut wird nicht umgeschrieben. Fehlende, leere oder nicht unterstützte Versbereiche ergeben einen Hinweis statt einer anderen Übersetzung.
+
+Auswahldaten und Verfahren: [AO Lab](https://bible.helloao.org/docs/reference/datasets/verse-of-the-day-convention.html), **MIT**, Copyright (c) 2022 AO Lab. [Mitgelieferter Lizenztext](resources/licenses/AO-Lab-MIT.txt). Die Menge-Zuordnung verwendet die einschlägigen englischen/Original-BHS-Zähldaten aus SIL Global libpalaso, **MIT**, Copyright (c) 2007–2026 SIL Global; [mitgelieferter Lizenztext](resources/licenses/SIL-MIT.txt). Diese Freigaben gelten für die Auswahl-/Zuordnungsdaten, nicht pauschal für alle Bibelübersetzungen. Jede Bibelausgabe behält ihre eigenen Bedingungen, einschließlich der CC-BY-4.0-Quellenangaben für Schlachter 1951.
+
 ## Layouts und Schriftgrößen
 
 Beginne mit einem Layout und dem Regler für die Gesamtgröße: Überschrift, Vers, Bibelstelle, Datum und Quellenhinweise bleiben im Verhältnis zueinander. Wähle normale oder kompakte Abstände und anschließend helle, dunkle, geräteabhängige oder eigene Farben. Der Expertenmodus ergänzt individuelle Schriftgrößen und Farben.
 
 Vorhandene CSS-Variablen wie `var(--text-xxl, 28px)` sind möglich. Gib einen Ersatzwert an: Die abgeschirmte Adminvorschau kann die Variablen deines Themes oder Builders nicht einlesen. Prüfe breite und schmale Ansichten und danach die veröffentlichte Seite. Der Vers steht im Mittelpunkt, mit klarer Überschrift und dezenteren Bibelstellen- und Lizenzangaben.
 
-<a name="editoren-shortcodes-und-dashboard"></a>
+Farben wählst du über den modernen WordPress-Farbwähler in einem WordPress-Modal; direkte Hex-Eingabe und geerbte Textfarben bleiben möglich. Änderungen werden erst mit dem Speichern der Einstellungen wirksam.
 
 ## Editoren, Shortcodes und Dashboard
 
@@ -112,7 +123,13 @@ Gutenberg zeigt die Einstellungen in der Seitenleiste und eine serverseitig erze
 
 Im Dashboard kann jeder Benutzer über **Ansicht anpassen** kompakte Abstände und eine Versgröße von 14, 16 oder 18 px wählen. Das gilt nur für diesen Benutzer auf dieser Website. Quellenüberschriften und das Standard-Datumsformat folgen den Website-Einstellungen.
 
-<a name="daten-und-einstellungstransfer"></a>
+## Bibelstellen und lokale Vorschau
+
+Unter **Lesungen & Bibelstellen** kannst du lokale Bibelvorschauen und automatische Bibelstellen-Links getrennt einschalten. Beide Optionen sind zunächst ausgeschaltet. Die Erkennung unterstützt Deutsch und Englisch; vorhandene Links, Code, Überschriften und gezielt ausgeschlossene Inhalte bleiben unberührt. Installiere die gewünschten Vorschauausgaben zuerst in der Bibelbibliothek.
+
+Öffne eine Vorschau per Maus, Tastatur oder Touch. Escape schließt sie; ohne lokale Daten oder JavaScript bleibt der normale externe Link nutzbar. Die schnelle Referenzeingabe im Bibelstellen-Block und Shortcode unterstützt etwa `Joh 3,16–18` und `John 3:16–18`. Überschriftenebenen H2–H6 sind unabhängig von der Schriftgröße wählbar.
+
+[Bibelstellen, Bedienung und Ausschlüsse](docs/Bibelstellen-und-Vorschau.md) · [Gestaltung und Editoren](docs/Gestaltung-und-Editoren.md)
 
 ## Daten und Einstellungstransfer
 
@@ -122,35 +139,25 @@ Du startest die Jahresdownloads selbst. Die Quellenprüfung zeigt verfügbare Pa
 
 Alle verwalteten Textdateien bleiben unter `wp-content/uploads/daily-scripture/`. JSON-Exporte enthalten die gespeicherte Gestaltung oder Website-Einstellungen, aber keine Bibeltexte, Jahrespakete, persönlichen Dashboard-Werte oder Builder-Stile. Importierte Einstellungen erscheinen zunächst zur Prüfung im Formular und gelten nach dem Speichern. Nimm die Textdateien in dein normales Website-Backup auf.
 
-<a name="updates-und-dokumentation"></a>
-
 ## Updates und Dokumentation
 
 Updates kommen direkt aus dem [DECKERWEB-Repository auf GitHub](https://github.com/deckerweb/daily-scripture/releases) und erscheinen bei aktivem Daily Scripture im **regulären WordPress-Updatesystem**. Aktualisiere wie gewohnt über Plugins oder Dashboard → Aktualisierungen; ein zusätzliches Updater-Plugin ist nicht nötig. Automatische Updates bleiben deine Entscheidung.
 
 Die [deutsche Anleitung](https://deckerwebplugins.com/docs/de/daily-scripture/guide/), die [englische Anleitung](https://deckerwebplugins.com/docs/en/daily-scripture/guide/) und die thematischen FAQs erklären Einstellungen, Quellen und häufige Fragen. Eine [lokale Kopie](docs/Deutsch.md) liegt im Plugin. Im Admin-Footer findest du die Dokumentation und den Changelog-Dialog. Zwischengespeicherte Updateprüfungen können ein neues Angebot bis zu 30 Minuten verzögern; ein manuelles ZIP-Update ist ebenfalls möglich.
 
-<a name="haeufige-fragen"></a>
-
-## Dashboard-Lesungen und Farbwähler
+## Dashboard und Multisite
 
 Lege unter **Daily Scripture → Dashboard** die angebotenen Lesungen fest: Die Losungen, Bible 2.0 und bis zu sechs Bibelstellen aus lokal installierten Ausgaben (bis zu 50 Verse innerhalb eines Kapitels). Speichere die Website-Einstellungen und öffne im Widget **Ansicht anpassen**. Wähle eine oder mehrere Lesungen und ändere ihre Reihenfolge mit **Nach oben / Nach unten**. Ohne JavaScript stehen Positionsfelder bereit. Ohne eingerichtete Lesungen erscheint ein zurückhaltender Hinweis; fehlende Jahresdaten oder Bibelausgaben werden je Lesung angezeigt. Persönliche Auswahl und Reihenfolge ändern die öffentliche Ausgabe nicht. Vollständige JSON-Sicherungen enthalten die Lesungsdefinitionen; reine Designs und ältere Sicherungen lassen sie unverändert. Installiere benötigte Ausgaben auf der Zielwebsite, bevor du importierte Bibelstellen speicherst.
 
 Das Network-Admin-Widget verwendet eine persönlich gewählte aktive Website des aktuellen Netzwerks und nennt diese sichtbar. Ist nur die Hauptwebsite aktiv, wird sie automatisch verwendet. Bei mehreren aktiven Websites oder Netzwerkaktivierung kannst du die Bezugswebsite wählen: Speichere nach dem Wechsel einmal, um deren Lesungen zu laden, und triff danach deine persönliche Auswahl. Ist die bisherige Website nicht mehr verfügbar, folgt ein Hinweis und eine Ersatzwebsite. Das Widget steht im Network Admin bei Aktivierung auf der Hauptwebsite oder im Netzwerk bereit; eine ausschließliche Unterwebsite-Aktivierung lädt es dort nicht. Der Website-Widget-Schalter betrifft das Dashboard dieser Website; die Netzwerk-Leseansicht ist unabhängig. Die Website-Auswahl wird in Gruppen von 50 angeboten. Es entsteht keine zusätzliche Netzwerk-Bibeltextdatenhaltung.
 
-Farben wählst du über den modernen WordPress-Farbwähler in einem WordPress-Modal; direkte Hex-Eingabe und geerbte Textfarben bleiben möglich. Änderungen werden erst mit dem Speichern der Einstellungen wirksam.
-
 Netzwerkaktivierung wird mit der eingebundenen Library 1.3.0 unterstützt, auch bei erstmaliger Aktivierung neben einer älteren Library-Kopie. Seiten-/CDN-Caches sollten nach Mitternacht in der Website-Zeitzone erneuert werden.
 
-## Einstellungen im Überblick
+## KI- und Assistenzzugriff
 
-![Dashboard-Quellen und eine klar gekennzeichnete Gestaltungsvorschau auf einer WordPress-Website.](assets/screenshots/settings-de.png)
+Optional unter **Einstellungen & Sicherung**: sieben getrennte, zunächst ausgeschaltete Freigaben gelten jeweils für das aktuelle Konto auf der aktuellen Website. Lesen, Vorschau, vorbereitete Änderungen und Anwenden bleiben getrennt. Neue vorbereitete Änderungen gelten fest **30 Minuten ab Erstellung**, ohne Verlängerung durch Aufrufe. Die künftige Löschregel bei Deinstallation benötigt eine eigene Freigabe.
 
-Dashboard-Quellen und eine klar gekennzeichnete Gestaltungsvorschau auf einer WordPress-Website.
-
-
-Netzwerkweit aktivieren unter **Network Admin → Plugins → Daily Scripture → Netzwerkweit aktivieren**. Die Daten jeder Website bleiben getrennt.
-
+Nur diese Zusatzfunktion benötigt WordPress 6.9 / PHP 8.2; das übrige Plugin bleibt ab WordPress 6.6 / PHP 8.1 nutzbar. Ein Connector wird nicht automatisch installiert. [Einrichtung, Berechtigungen und Grenzen](docs/KI-und-Assistenzzugriff.md).
 
 ## Häufige Fragen
 
@@ -170,30 +177,6 @@ Netzwerkweit aktivieren unter **Network Admin → Plugins → Daily Scripture �
 
 [Alle Fragen nach Themen](https://github.com/deckerweb/daily-scripture/wiki/FAQ-Deutsch)
 
-
-
-
-<a name="changelog"></a>
-
-### Tagesvers · AO Lab
-
-Eine eigenständige Tagesquelle wählt eine Stelle aus den 750 AO-Lab-Kandidaten und zeigt den **unveränderten Text aus Deiner gewählten lokalen Bibelausgabe**. Sie ist unabhängig vom offiziellen Losungen-Paar und Bible 2.0. Die kleine Stellenliste ist lokal enthalten; Bibeltexte bleiben separate Downloads. Für diese Quelle brauchst Du weder Konto noch API-Schlüssel, täglichen Anbieterabruf oder Jahrespaket-Import.
-
-1. Installiere die gewünschten Ausgaben unter **Daily Scripture → Bibelbibliothek**.
-2. Wähle unter **Datenquellen → Tagesvers · AO Lab** eine Standardausgabe und bei Bedarf die Zuordnungen für deutsche/englische Seiten. Du kannst die Auswahl vor der Installation vorbereiten; bei fehlenden Texten erscheint ein Hinweis.
-3. Wähle im vorhandenen Daily-Scripture-Block **Tagesvers · AO Lab** als Quelle. Als Bibelausgabe sind eine feste Ausgabe, die eingestellte Standardausgabe oder **Seitensprache verwenden** möglich. Polylang-/WPML-Seiten verwenden die ausdrückliche deutsche/englische Zuordnung; ohne eines dieser Plugins gilt die Website-Sprache. Ohne passende Zuordnung wird keine andere Sprache eingesetzt.
-
-Shortcodes: `[daily_scripture source="aolab" translation_aolab="auto"]` oder `[daily_scripture source="aolab" translation_aolab="bsb-2026"]`. Dieselbe Quellen- und Ausgabenwahl gibt es in den gemeinsamen Builder-Steuerelementen. Die Gestaltungsvorschau unterstützt heute, morgen und ein anderes Datum. Bestehende Quellenstandards ändern sich nicht automatisch; „Die Losungen + Bible 2.0“ bedeutet weiterhin Losungen plus Bible 2.0.
-
-Die Standardüberschrift stellst du unter **Gestaltung → Quellen & Tagesauswahl** ein. Block, Shortcode (`title_aolab`) und Builder können sie überschreiben; ein leeres Feld übernimmt die Website-Einstellung.
-
-AO Lab wählt eine Bibelstelle pro Tag aus. Die beiden optionalen Lesungen **AO-Lab-Tagesvers · Ausgabe 1/2** zeigen dieselbe Stelle in verschiedenen Bibelausgaben, auch Deutsch und Englisch zusammen. Identische Ausgaben erscheinen im Widget nur einmal. Vollständige wiederholte Bibelnachweise und der AO-Lab-Auswahlhinweis werden innerhalb dieses Widgets zusammengefasst; einzelne Blöcke behalten ihre eigenen Nachweise. Jeder Benutzer wählt Auswahl und Reihenfolge selbst. Der Network Admin nutzt die gewählte Referenz-Website und deren installierte Ausgaben. Die Lesungsdefinitionen sind im bisherigen Einstellungs-JSON enthalten; Quellen-/Standard-/Sprachzuordnungen werden auf der Zielwebsite separat eingerichtet.
-
-Das Datum richtet sich nach der Website-Zeitzone. Die Auswahl folgt dem dokumentierten AO-Lab-Standardverfahren einschließlich der dort vorgegebenen Feiertagstermine. Die Stellenliste ist ein fester lokaler Stand, keine laufende Online-Synchronisierung; aktualisierte Stände kommen mit Plugin-Updates. Die Verszählung wird der geprüften Ausgabe zugeordnet: Menge 1939 verwendet eine separate Tabelle, etwa englisch Jesaja 9:6 → Jesaja 9:5 in dieser Ausgabe. Der Bibelwortlaut wird nicht umgeschrieben. Fehlende, leere oder nicht unterstützte Versbereiche ergeben einen Hinweis statt einer anderen Übersetzung.
-
-Auswahldaten und Verfahren: [AO Lab](https://bible.helloao.org/docs/reference/datasets/verse-of-the-day-convention.html), **MIT**, Copyright (c) 2022 AO Lab. [Mitgelieferter Lizenztext](resources/licenses/AO-Lab-MIT.txt). Die Menge-Zuordnung verwendet die einschlägigen englischen/Original-BHS-Zähldaten aus SIL Global libpalaso, **MIT**, Copyright (c) 2007–2026 SIL Global; [mitgelieferter Lizenztext](resources/licenses/SIL-MIT.txt). Diese Freigaben gelten für die Auswahl-/Zuordnungsdaten, nicht pauschal für alle Bibelübersetzungen. Jede Bibelausgabe behält ihre eigenen Bedingungen, einschließlich der CC-BY-4.0-Quellenangaben für Schlachter 1951.
-
-
 ## Changelog
 
 ### 1.3.0
@@ -207,9 +190,6 @@ Auswahldaten und Verfahren: [AO Lab](https://bible.helloao.org/docs/reference/da
 - **Verbessert:** Plugin-Details und Newsletter-Links im Admin.
 
 ### 1.2.0
-
-
-
 
 - **Neu:** Zwei optionale englische Bibelausgaben: Berean Standard Bible und World English Bible British Edition, zusätzlich zu den vier deutschen Ausgaben.
 - **Neu:** Parallele deutsche/englische Jahrespakete, ausdrückliche Zuordnung zur Seitensprache und optionale Polylang-/WPML-Unterstützung für Blöcke und Shortcodes; weitere Dashboard-Lesungen mit fester Jahresausgabe.
@@ -249,7 +229,6 @@ Auswahldaten und Verfahren: [AO Lab](https://bible.helloao.org/docs/reference/da
 - **Behoben:** Strengere Paketprüfung bei Sammelupdates und getrennte Datenbereinigung in Multisite; Einstellungen bleiben standardmäßig erhalten.
 - **Sonstiges:** Englische Oberfläche sowie deutsche Du-/Sie-Fassungen; aktualisierte Dokumentation und lokale Updategrafiken.
 
-
 ## Autor und Projekt
 
 Entwickelt von **David Decker – DECKERWEB**, damit tägliche Bibelverse auf Gemeinde-, Kunden- und persönlichen Websites gut lesbar ihren Platz finden.
@@ -263,9 +242,6 @@ Der Plugin-Code steht unter **GPL-2.0-or-later**. Für Bibeltexte und Jahrespake
 Gemeinsame Komponenten: deckerweb Library 1.3.0 und Updater 2.4.0, David Decker – DECKERWEB, GPL-2.0-or-later. Herkunft und Verhalten: [Komponenten](UPDATER-de.md).
 
 Banner-Schrift: **Manrope**, Copyright 2018 The Manrope Project Authors, [SIL Open Font License 1.1](resources/licenses/Manrope-OFL.txt). Die SVG-Banner verwenden Schriftpfade und enthalten keine eingebetteten Rasterbilder oder externen Schriftressourcen.
-
-Losungen-Einleitungen mit führenden `/…:/`-Markierungen werden kursiv und ohne sichtbare Schrägstriche dargestellt; Wortlaut und gespeicherte Originaldaten bleiben erhalten. Unter **Hilfe → Support-Diagnose** lässt sich ein lokaler technischer Bericht kopieren. Dieselben Angaben stehen unter **Werkzeuge → Website-Zustand → Bericht**: Komponentenstand, Betriebsmodus, Erweiterungen, Jahresbestände und sichere Codes noch zwischengespeicherter Quellenprüfungen. Kein neuer Abruf und kein automatischer Versand. Seit WordPress 6.9 führt die native Befehlspalette automatisch zu den zugänglichen Plugin-Menüs; zusätzliche Daily-Scripture-Befehle sind nicht registriert. In WordPress 6.6–6.8 bleiben die regulären Plugin-Menüs verfügbar.
-
 
 [Newsletter](https://deckerwebplugins.com/newsletter/?source=daily-scripture&platform=github&lang=de)
 

@@ -28,27 +28,16 @@ Wähle deine Sprache für Einrichtung, Tagesverse, Bibelstellen, Gestaltung, Edi
 
 ## Topics / Themen
 
-[Daily Scripture](Home.md)
-
-## English
-
-- [User guide](English.md)
-- [Sources and annual packages](Annual-packages.md)
-- [Bible library and AO Lab daily verse](Bible-library-and-daily-verse.md)
-- [Multilingual pages](Multilingual-pages.md)
-- [Dashboard and Multisite](Dashboard-and-Multisite.md)
-- [Design, editors and settings transfer](Design-and-editors.md)
-- [FAQ](FAQ-English.md)
-- [Changelog](Changelog-English.md)
-
-## Deutsch
-
-- [Anleitung](Deutsch.md)
-- [Quellen und Jahrespakete](Jahrespakete.md)
-- [Bibelbibliothek und AO-Lab-Tagesvers](Bibelbibliothek-und-Tagesvers.md)
-- [Mehrsprachige Seiten](Mehrsprachige-Seiten.md)
-- [Dashboard und Multisite](Dashboard-und-Multisite.md)
-- [Gestaltung, Editoren und Einstellungsübertragung](Gestaltung-und-Editoren.md)
-- [FAQ](FAQ-Deutsch.md)
-- [Änderungsverlauf](Changelog-Deutsch.md)
-
+| English | Deutsch |
+| --- | --- |
+| [User guide](English.md) | [Anleitung](Deutsch.md) |
+| [Sources and annual packages](Annual-packages.md) | [Quellen und Jahrespakete](Jahrespakete.md) |
+| [Bible library and AO Lab daily verse](Bible-library-and-daily-verse.md) | [Bibelbibliothek und AO-Lab-Tagesvers](Bibelbibliothek-und-Tagesvers.md) |
+| [Multilingual pages](Multilingual-pages.md) | [Mehrsprachige Seiten](Mehrsprachige-Seiten.md) |
+| [Dashboard and Multisite](Dashboard-and-Multisite.md) | [Dashboard und Multisite](Dashboard-und-Multisite.md) |
+| [Design, editors and settings transfer](Design-and-editors.md) | [Gestaltung, Editoren und Einstellungsübertragung](Gestaltung-und-Editoren.md) |
+| [Bible references and previews](Bible-references-and-previews.md) | [Bibelstellen und Vorschau](Bibelstellen-und-Vorschau.md) |
+| [AI and assistant access](AI-and-assistant-access.md) | [KI- und Assistenzzugriff](KI-und-Assistenzzugriff.md) |
+| [FAQ](FAQ-English.md) | [FAQ](FAQ-Deutsch.md) |
+| [Changelog](Changelog-English.md) | [Änderungsverlauf](Changelog-Deutsch.md) |
+| [Help and security](Help-and-security.md) | [Hilfe und Sicherheit](Hilfe-und-Sicherheit.md) |

@@ -47,8 +47,6 @@ In der Gestaltungsvorschau wählst du **Heute**, **Morgen** oder **Datum wählen
 
 Losungen-Einleitungen mit führenden `/…:/`-Markierungen werden kursiv und ohne sichtbare Schrägstriche dargestellt; Wortlaut und gespeicherte Originaldaten bleiben erhalten. Unter **Hilfe → Support-Diagnose** lässt sich ein lokaler technischer Bericht kopieren. Dieselben Angaben stehen unter **Werkzeuge → Website-Zustand → Bericht**: Komponentenstand, Betriebsmodus, Erweiterungen, Jahresbestände und sichere Codes noch zwischengespeicherter Quellenprüfungen. Kein neuer Abruf und kein automatischer Versand. Seit WordPress 6.9 führt die native Befehlspalette automatisch zu den zugänglichen Plugin-Menüs; zusätzliche Daily-Scripture-Befehle sind nicht registriert. In WordPress 6.6–6.8 bleiben die regulären Plugin-Menüs verfügbar.
 
-
-
 Die Losungen sind die Herrnhuter Losungen der Evangelischen Brüder-Unität. Quelle, Wortlaut und Nutzungshinweise bleiben erhalten; Daily Scripture ist ein unabhängiges Plugin.
 
 ## Vorhandene Texte lesen
@@ -70,5 +68,3 @@ location ^~ /wp-content/uploads/daily-scripture/ {
 ```
 
 PHP-/Upload-Auslieferung und öffentliche Backup-/CDN-Zuordnungen müssen passend konfiguriert bleiben. Die Lesbarkeit einer Textdatei ist von der Einschleusung ausführbaren Codes zu unterscheiden. Quellenbezogene Nutzungsrechte gelten weiterhin. Es gibt keine Verschlüsselung, Datenbankverlagerung oder automatische Änderung der Serverkonfiguration.
-
-

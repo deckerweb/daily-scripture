@@ -7,11 +7,10 @@
 - **Readings & references:** daily sources, headings, external link translation, optional local previews and automatic reference links.
 - **Design:** layout, heading level, type, colors and the live preview.
 - **Dashboard:** available widget readings. Personal order and sizes remain in the widget; the Network Admin uses its selected reference website.
-- **Settings & backup:** JSON import/export and the optional uninstall cleanup.
+- **Settings & backup:** JSON import/export, the optional uninstall cleanup and account-bound assistant permissions.
 - **Data sources** and **Bible library:** annual packages, language assignments and installed Bible editions.
 
 Saving one area preserves the others. Full JSON imports display all imported settings for review before saving.
-
 
 ![Design settings and preview](https://raw.githubusercontent.com/deckerweb/daily-scripture/main/assets/screenshots/settings-en.png)
 
@@ -23,8 +22,9 @@ At 100%, the default sizes are balanced: headings 28 px, verses 22 px, reference
 
 CSS variables must exist on your website and resolve to a valid font size. The isolated admin preview does not load variables from Bricks or other frameworks, so it uses the fallback. Relative units alone do not create viewport breakpoints; a responsive CSS variable can provide that behavior. The preview offers several widths and a strict theme-spacing simulation. Also check the published page in your actual theme.
 
-
 ## Shortcodes
+
+![Copyable shortcodes](https://raw.githubusercontent.com/deckerweb/daily-scripture/main/assets/screenshots/shortcodes-en.png)
 
 Daily verses with saved defaults:
 
@@ -53,7 +53,6 @@ Both shortcodes support `layout`, `density` (`standard`, `compact`) and `theme` 
 Updates come directly from the [DECKERWEB repository on GitHub](https://github.com/deckerweb/daily-scripture/releases) and appear in the **regular WordPress plugin update system** while Daily Scripture is active. Update through Plugins or Dashboard → Updates as usual; no additional updater plugin is needed. Automatic updates remain your choice.
 
 The [English guide](https://deckerwebplugins.com/docs/en/daily-scripture/guide/), [German guide](https://deckerwebplugins.com/docs/de/daily-scripture/guide/) and themed FAQs explain settings, sources and common problems. A [local copy](English.md) is included in the plugin. The admin footer links to the documentation and opens the changelog in a dialog. Cached update checks can delay a new offer by up to 30 minutes; a manual ZIP update is also available.
-
 
 ## Backups and uninstallation
 

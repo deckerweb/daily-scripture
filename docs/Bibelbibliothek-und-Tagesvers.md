@@ -26,7 +26,6 @@ location ^~ /wp-content/uploads/daily-scripture/ {
 
 PHP-/Upload-Auslieferung und öffentliche Backup-/CDN-Zuordnungen müssen passend konfiguriert bleiben. Die Lesbarkeit einer Textdatei ist von der Einschleusung ausführbaren Codes zu unterscheiden. Quellenbezogene Nutzungsrechte gelten weiterhin. Es gibt keine Verschlüsselung, Datenbankverlagerung oder automatische Änderung der Serverkonfiguration.
 
-
 ## Bibelbibliothek und Quellen
 
 Volltexte und Jahrespakete werden **nicht im Plugin-ZIP mitgeliefert**. Die Bibliothek akzeptiert die verlinkten, anhand ihres Fingerabdrucks geprüften Textfassungen. Andere Revisionen benötigen eine neue Quellenprüfung. Importiert werden jeweils 66 Bücher ohne zusätzliche Apokryphen und redaktionelle Überschriften.
@@ -70,7 +69,7 @@ Eine eigenständige Tagesquelle wählt eine Stelle aus den 750 AO-Lab-Kandidaten
 
 Shortcodes: `[daily_scripture source="aolab" translation_aolab="auto"]` oder `[daily_scripture source="aolab" translation_aolab="bsb-2026"]`. Dieselbe Quellen- und Ausgabenwahl gibt es in den gemeinsamen Builder-Steuerelementen. Die Gestaltungsvorschau unterstützt heute, morgen und ein anderes Datum. Bestehende Quellenstandards ändern sich nicht automatisch; „Die Losungen + Bible 2.0“ bedeutet weiterhin Losungen plus Bible 2.0.
 
-Die Standardüberschrift stellst du unter **Gestaltung → Quellen & Tagesauswahl** ein. Block, Shortcode (`title_aolab`) und Builder können sie überschreiben; ein leeres Feld übernimmt die Website-Einstellung.
+Die Standardüberschrift stellst du unter **Lesungen & Bibelstellen → Quellen & Tageslesungen** ein. Block, Shortcode (`title_aolab`) und Builder können sie überschreiben; ein leeres Feld übernimmt die Website-Einstellung.
 
 AO Lab wählt eine Bibelstelle pro Tag aus. Die beiden optionalen Lesungen **AO-Lab-Tagesvers · Ausgabe 1/2** zeigen dieselbe Stelle in verschiedenen Bibelausgaben, auch Deutsch und Englisch zusammen. Identische Ausgaben erscheinen im Widget nur einmal. Vollständige wiederholte Bibelnachweise und der AO-Lab-Auswahlhinweis werden innerhalb dieses Widgets zusammengefasst; einzelne Blöcke behalten ihre eigenen Nachweise. Jeder Benutzer wählt Auswahl und Reihenfolge selbst. Der Network Admin nutzt die gewählte Referenz-Website und deren installierte Ausgaben. Die Lesungsdefinitionen sind im bisherigen Einstellungs-JSON enthalten; Quellen-/Standard-/Sprachzuordnungen werden auf der Zielwebsite separat eingerichtet.
 

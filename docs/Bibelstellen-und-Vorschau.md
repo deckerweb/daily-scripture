@@ -4,6 +4,9 @@
 
 ![Einstellungen für Lesungen und Bibelstellen](https://raw.githubusercontent.com/deckerweb/daily-scripture/main/assets/screenshots/references-de.png)
 
+
+![Lokale Bibelstellen-Vorschau](https://raw.githubusercontent.com/deckerweb/daily-scripture/main/assets/screenshots/verse-preview-de.png)
+
 ## Gezielt aktivieren
 
 Unter **Daily Scripture → Lesungen & Bibelstellen** lassen sich **lokale Bibelstellen-Vorschau** und **automatische Bibelstellen-Links** getrennt aktivieren. Beide bleiben bei neuen Installationen und beim Update zunächst ausgeschaltet. Installiere zuerst die gewählten deutschen und englischen Vorschaubibeln in der **Bibelbibliothek**. Es stehen vier deutsche und zwei englische Ausgaben (Berean Standard Bible und WEB British) zur Verfügung.

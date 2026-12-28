@@ -14,7 +14,6 @@
 
 ### 1.2.0
 
-
 - **Neu:** Zwei optionale englische Bibelausgaben: Berean Standard Bible und World English Bible British Edition, zusätzlich zu den vier deutschen Ausgaben.
 - **Neu:** Parallele deutsche/englische Jahrespakete, ausdrückliche Zuordnung zur Seitensprache und optionale Polylang-/WPML-Unterstützung für Blöcke und Shortcodes; weitere Dashboard-Lesungen mit fester Jahresausgabe.
 - **Neu:** Lokale AO-Lab-Tagesstellenauswahl mit wählbarer Bibelausgabe, deutscher/englischer Sprachzuordnung und zwei optionalen Dashboard-Ausgaben derselben Tagesstelle.

@@ -26,7 +26,6 @@ location ^~ /wp-content/uploads/daily-scripture/ {
 
 Keep PHP/upload handling and public backup/CDN mappings configured appropriately. Direct readability of a text file is distinct from executable-code injection. Source-specific usage rights remain applicable. No encryption, database relocation or automatic server configuration changes are introduced.
 
-
 ## Bible library and sources
 
 Full Bible texts and annual packages are **not bundled in the plugin ZIP**. The library accepts the linked text editions verified by their fingerprints. Other revisions require a new source review. Each import includes 66 books, without additional Apocrypha or editorial headings.
@@ -70,7 +69,7 @@ A separate daily source selects a reference from AO Lab’s 750 candidates and d
 
 Shortcodes: `[daily_scripture source="aolab" translation_aolab="auto"]` or `[daily_scripture source="aolab" translation_aolab="bsb-2026"]`. The same source and edition choices are available in the shared builder controls. The design studio can preview today, tomorrow or another date. Existing source defaults do not change automatically; “Die Losungen + Bible 2.0” continues to mean Losungen plus Bible 2.0.
 
-Set its default heading under **Design → Sources & daily readings**. The block, shortcode (`title_aolab`) and builder can override it; an empty value inherits the website setting.
+Set its default heading under **Readings & references → Sources & daily readings**. The block, shortcode (`title_aolab`) and builder can override it; an empty value inherits the website setting.
 
 AO Lab selects one Bible passage per day. The two optional **AO Lab daily verse · Edition 1/2** slots show that same passage in different Bible editions, including German and English together. Identical editions appear only once in the widget; complete repeated edition notices and AO Lab selection credits are grouped within that widget. Independent blocks keep their own notices. Users choose their own selection and order. Network Admin uses the selected reference website and its installed editions. These reading definitions travel in the existing settings JSON; the website’s source/default/language assignments must be configured separately on the destination website.
 

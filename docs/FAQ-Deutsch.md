@@ -6,14 +6,28 @@
 
 Daily Scripture ergänzt deine WordPress-Website um tägliche Lesungen, ausgewählte Bibelstellen und persönliche Dashboard-Widgets. Wähle deine Quellen, gestalte die Ausgabe und zeige Lesungen mit Gutenberg, Shortcodes, Elementor oder Bricks an. Die Website-Funktionen sind auch in Multisite nutzbar, ergänzt um eine Leseansicht im Network Admin.
 
-## Neu in 1.2.0 – kurz erklärt
+## Neu in 1.3.0
+
+### Wie aktiviere ich Bibelstellen-Vorschauen?
+
+Unter **Lesungen & Bibelstellen** schaltest du lokale Vorschauen und automatische Verlinkung getrennt ein. Beide beginnen ausgeschaltet. Installiere zuerst die passende deutsche oder englische Bibelausgabe. Ohne verfügbare lokale Texte bleibt der normale externe Link nutzbar. [Bedienung und Ausschlüsse](Bibelstellen-und-Vorschau.md).
+
+### Können Assistenten sofort Einstellungen ändern?
+
+Nein. Die sieben Freigaben unter **Einstellungen & Sicherung** sind zunächst ausgeschaltet und gelten nur für dein Konto auf dieser Website. Lesen, Vorschau, Vorbereiten und Anwenden bleiben getrennt; die Löschregel bei Deinstallation erfordert eine zusätzliche ausdrückliche Bestätigung. Neue vorbereitete Änderungen gelten 30 Minuten ab Erstellung, ohne gleitende Verlängerung. Bestehende kürzere Fristen werden nicht nachträglich verlängert. Textimporte, Dateien, Benutzer und Netzwerkeinstellungen werden dadurch nicht freigegeben. [Einrichtung und Ablauf](KI-und-Assistenzzugriff.md).
+
+### Braucht das gesamte Plugin nun WordPress 6.9 und PHP 8.2?
+
+Nein. Diese Voraussetzungen gelten nur für den optionalen Assistenzzugriff. Daily Scripture bleibt ab WordPress 6.6 und PHP 8.1 nutzbar; fehlt die Zusatzvoraussetzung, erklärt der Admin die pausierte Funktion.
+
+
+## Tageslesungen – kurz erklärt
 
 - **Zwei englische Bibeln:** BSB und WEB British sind optionale lokale Vollbibeln, zusätzlich zu vier deutschen Ausgaben. Sie sind keine englischen Losungenpakete.
 - **Eine Tagesstelle, zwei Ausgaben:** AO Lab wählt eine Stelle pro Tag. Die beiden Dashboard-Slots zeigen diese in verschiedenen Übersetzungen; identische Ausgaben erscheinen einmal. Wiederholte vollständige Lizenzhinweise werden innerhalb des Widgets zusammengefasst.
 - **Parallele Jahrespakete:** Deutsche und englische Bible-2.0-Ausgaben desselben Jahres können nebeneinander installiert sein. Ersetzen und Löschen betreffen nur die gewählte Ausgabe.
 - **Seitensprache:** Polylang/WPML sind optional. Die automatische Wahl verwendet ausdrücklich zugeordnete Ausgaben; feste Ausgaben bleiben möglich. Es gibt keine automatische Textübersetzung.
 - **Herrnhuter Losungen:** Die Quelle „Die Losungen“ bezeichnet die Herrnhuter Losungen. Originalwortlaut, Verspaar und Quellenrechte bleiben erhalten. Ein englischer Losungen-Download wird nicht angeboten.
-
 
 ## Themen
 
@@ -47,16 +61,13 @@ Nein. Beginne mit einem Jahrespaket unter Datenquellen oder einer Ausgabe unter 
 
 ### Kann ich Multisite verwenden?
 
-Daily Scripture 1.2.0 enthält Library 1.3.0 mit versionsabhängiger Netzwerkfreigabe und geprüfter Übergabe bei erstmaliger Aktivierung neben einer älteren Library. Website-Daten bleiben getrennt; das Network-Admin-Widget verwendet die gewählte Bezugswebsite.
-
+Daily Scripture enthält Library 1.3.0 mit versionsabhängiger Netzwerkfreigabe und geprüfter Übergabe bei erstmaliger Aktivierung neben einer älteren Library. Website-Daten bleiben getrennt; das Network-Admin-Widget verwendet die gewählte Bezugswebsite.
 
 ## Jahresdaten und Downloads
 
 ### Brauchen manuelle Importe einen Loopback- oder Ordnerzugriffstest?
 
 Nein. Downloads und manuelle Importe funktionieren unabhängig von Loopback-Anfragen. Dateiprüfung, Berechtigungen/Nonces und die lokale Speicherabsicherung bleiben erhalten. [Ordner- und Importschutz](Jahrespakete.md#lokaler-ordner--und-importschutz).
-
-
 
 ### Importiert die Verfügbarkeitsprüfung schon etwas?
 
@@ -77,7 +88,6 @@ Das aktive Jahr folgt der WordPress-Zeitzone. Installiere das nächste Paket vor
 ### Kann ich jedes Losungen-Jahr installieren?
 
 Import und Anzeige sind auf Vorjahr, laufendes Jahr und Folgejahr begrenzt. Jahrespakete müssen das volle Jahr und vollständige Tagespaare enthalten.
-
 
 ## Bibelausgaben und Quellenhinweise
 
@@ -100,7 +110,6 @@ Die Verszählung unterscheidet sich je Ausgabe. Menge fasst Hesekiel 33,14–15 
 ### Darf ich die Copyright-Hinweise entfernen?
 
 Lass die Hinweise der jeweiligen Quelle zugänglich. Bible 2.0 kann ausführliche Angaben im Dialog zeigen, ohne JavaScript aufklappbar. Die Softwarelizenz ersetzt nicht die Nutzungsbedingungen der Texte.
-
 
 ### Wie verwende ich englische Bibelausgaben?
 
@@ -138,7 +147,6 @@ em, rem und % beziehen sich auf ihren Schriftkontext, nicht automatisch auf Ger�
 
 Die Vorschau ist von Theme-CSS und externen Variablen getrennt. Prüfe Theme- und Builder-Regeln, Element-Einstellungen und Caches. Die strenge Abstands-Simulation hilft, bildet aber nicht jedes Theme nach.
 
-
 ## Editoren, Links und Dashboard
 
 ### Wo sind die Gutenberg-Einstellungen?
@@ -161,14 +169,11 @@ Wähle im Widget unter Ansicht anpassen kompakte Abstände und eine Versgröße 
 
 Nein. Bibelstellen verlinken auf Bibleserver. Die Zielübersetzung ist unabhängig einstellbar und verändert den lokalen Text nicht.
 
-
 ## Sicherung und gespeicherte Daten
 
 ### Müssen die Textordner zum Lesen beschreibbar sein?
 
 Nein. Vorhandene gültige und lesbare Dateien werden ohne zusätzliche Schreibvorgänge gelesen. Für Import, Ersetzen und Löschen werden weiterhin passende Dateisystemrechte benötigt. Schreibrechte werden nicht automatisch aufgeweitet.
-
-
 
 ### Was enthalten JSON-Exporte?
 
@@ -189,7 +194,6 @@ Nein. Deaktivieren erhält Texte und Einstellungen. Deinstallieren bereinigt tem
 ### Genügt JSON als vollständiges Backup?
 
 Nein. Sichere auch die WordPress-Datenbank, den lokalen Textordner und gegebenenfalls Builder-Vorlagen mit deinem normalen Backupsystem. JSON erleichtert den Einstellungstransfer.
-
 
 ## Updates und Fehlersuche
 
@@ -213,7 +217,6 @@ Lade den Editor neu und leere nach Updates betroffene Browser- oder Builder-Cach
 
 Plugin-, WordPress- und PHP-Version, Editor und Theme, betroffene Quelle/Jahr oder Bibelstelle, erwartetes und tatsächliches Ergebnis und nachvollziehbare Schritte. Screenshots helfen; Passwörter, Lizenzschlüssel und private Kundendaten gehören nicht hinein.
 
-
 ## Wie wähle ich Widget-Lesungen und ihre Website?
 
 Lege unter **Daily Scripture → Dashboard** die angebotenen Lesungen fest: Die Losungen, Bible 2.0 und bis zu sechs Bibelstellen aus lokal installierten Ausgaben (bis zu 50 Verse innerhalb eines Kapitels). Speichere die Website-Einstellungen und öffne im Widget **Ansicht anpassen**. Wähle eine oder mehrere Lesungen und ändere ihre Reihenfolge mit **Nach oben / Nach unten**. Ohne JavaScript stehen Positionsfelder bereit. Ohne eingerichtete Lesungen erscheint ein zurückhaltender Hinweis; fehlende Jahresdaten oder Bibelausgaben werden je Lesung angezeigt. Persönliche Auswahl und Reihenfolge ändern die öffentliche Ausgabe nicht. Vollständige JSON-Sicherungen enthalten die Lesungsdefinitionen; reine Designs und ältere Sicherungen lassen sie unverändert. Installiere benötigte Ausgaben auf der Zielwebsite, bevor du importierte Bibelstellen speicherst.
@@ -222,9 +225,7 @@ Das Network-Admin-Widget verwendet eine persönlich gewählte aktive Website des
 
 Farben wählst du über den modernen WordPress-Farbwähler in einem WordPress-Modal; direkte Hex-Eingabe und geerbte Textfarben bleiben möglich. Änderungen werden erst mit dem Speichern der Einstellungen wirksam.
 
-
 Netzwerkweit aktivieren unter **Network Admin → Plugins → Daily Scripture → Netzwerkweit aktivieren**. Die Daten jeder Website bleiben getrennt.
-
 
 ## Warum scheitert der Losungen-Abruf, obwohl der Download im Browser funktioniert?
 
@@ -242,7 +243,6 @@ Nein. Heute, morgen und frei gewählte Termine gelten nur für die Vorschau. Fü
 
 Losungen-Einleitungen mit führenden `/…:/`-Markierungen werden kursiv und ohne sichtbare Schrägstriche dargestellt; Wortlaut und gespeicherte Originaldaten bleiben erhalten. Unter **Hilfe → Support-Diagnose** lässt sich ein lokaler technischer Bericht kopieren. Dieselben Angaben stehen unter **Werkzeuge → Website-Zustand → Bericht**: Komponentenstand, Betriebsmodus, Erweiterungen, Jahresbestände und sichere Codes noch zwischengespeicherter Quellenprüfungen. Kein neuer Abruf und kein automatischer Versand. Seit WordPress 6.9 führt die native Befehlspalette automatisch zu den zugänglichen Plugin-Menüs; zusätzliche Daily-Scripture-Befehle sind nicht registriert. In WordPress 6.6–6.8 bleiben die regulären Plugin-Menüs verfügbar.
 
-
 ## Sprachen und AO-Lab-Tagesvers
 
 ### Können deutsche und englische Jahrespakete nebeneinander bestehen?
@@ -259,7 +259,7 @@ Nein. Die lokale Auswahl verwendet eine von 750 Stellen und liest den unverände
 
 ### Warum zeigen die beiden AO-Lab-Dashboard-Ausgaben dieselbe Stelle?
 
-AO Lab wählt **eine Stelle pro Tag**. Die beiden Plätze zeigen sie in unterschiedlichen Übersetzungen, zum Beispiel Luther 1912 und BSB. Identische Ausgaben erscheinen nur einmal. Vollständige wiederholte Bibelnachweise und der Auswahlhinweis werden im Widget zusammengefasst; einzelne Blöcke behalten ihre eigenen Nachweise. Die Überschrift stellst du unter **Gestaltung → Quellen & Tagesauswahl** ein; Blöcke und Builder können sie überschreiben.
+AO Lab wählt **eine Stelle pro Tag**. Die beiden Plätze zeigen sie in unterschiedlichen Übersetzungen, zum Beispiel Luther 1912 und BSB. Identische Ausgaben erscheinen nur einmal. Vollständige wiederholte Bibelnachweise und der Auswahlhinweis werden im Widget zusammengefasst; einzelne Blöcke behalten ihre eigenen Nachweise. Die Überschrift stellst du unter **Lesungen & Bibelstellen → Quellen & Tageslesungen** ein; Blöcke und Builder können sie überschreiben.
 
 ### Kann ich ein englisches Losungenpaket hochladen?
 

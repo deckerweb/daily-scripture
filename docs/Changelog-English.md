@@ -14,7 +14,6 @@
 
 ### 1.2.0
 
-
 - **New:** Two optional English Bible editions: Berean Standard Bible and World English Bible British Edition, alongside the four German editions.
 - **New:** Parallel German/English annual packages, explicit page-language assignments and optional Polylang/WPML integration for blocks and shortcodes; additional dashboard readings with fixed annual editions.
 - **New:** Local AO Lab daily-reference selection with a selectable Bible edition, German/English assignments and two optional dashboard editions of the same daily passage.

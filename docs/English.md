@@ -7,11 +7,10 @@
 - **Readings & references:** daily sources, headings, external link translation, optional local previews and automatic reference links.
 - **Design:** layout, heading level, type, colors and the live preview.
 - **Dashboard:** available widget readings. Personal order and sizes remain in the widget; the Network Admin uses its selected reference website.
-- **Settings & backup:** JSON import/export and the optional uninstall cleanup.
+- **Settings & backup:** JSON import/export, the optional uninstall cleanup and account-bound assistant permissions.
 - **Data sources** and **Bible library:** annual packages, language assignments and installed Bible editions.
 
 Saving one area preserves the others. Full JSON imports display all imported settings for review before saving.
-
 
 Daily Scripture works on a single WordPress website and is Multisite compatible. Choose **Die Losungen (Herrnhuter Losungen)**, Bible 2.0, an independent AO Lab daily reference or your own passages. The Bible library offers four German and **two English editions: Berean Standard Bible (BSB) and World English Bible British Edition**. Text language is independent of the interface.
 
@@ -25,7 +24,7 @@ Daily Scripture works on a single WordPress website and is Multisite compatible.
 
 1. Install and activate the ZIP under **Plugins → Add Plugin → Upload Plugin**. Requires WordPress 6.6+, PHP 8.1+, DOM/XML and ZipArchive for ZIP imports.
 2. Under **Daily Scripture → Data sources**, check and explicitly import annual Losungen/Bible 2.0 packages, or upload supported original packages manually. For AO Lab or selected passages, first install an edition in the **Bible library**.
-3. Open **Design**, select sources, headings and layout, check the preview and **Save settings**. The save-button dot indicates unsaved changes.
+3. Choose sources and headings under **Readings & references**, then open **Design**, select a layout and check the preview and **Save settings**. The save-button dot indicates unsaved changes.
 4. Insert the **Daily Scripture** block, the Bible passage block, a shortcode or the matching Elementor/Bricks element. Dashboard users select their own enabled readings.
 
 ## Guides by topic
@@ -35,6 +34,9 @@ Daily Scripture works on a single WordPress website and is Multisite compatible.
 - [Multilingual pages](Multilingual-pages.md)
 - [Dashboard and Multisite](Dashboard-and-Multisite.md)
 - [Design, editors and settings transfer](Design-and-editors.md)
+- [Bible references and local previews](Bible-references-and-previews.md)
+- [AI and assistant access](AI-and-assistant-access.md)
+- [Help and security](Help-and-security.md)
 
 ## Short examples
 
